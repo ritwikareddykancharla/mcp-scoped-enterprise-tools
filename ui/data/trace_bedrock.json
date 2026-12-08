@@ -1,0 +1,407 @@
+{
+ "title": "The same follow-up task run by a real model (us.anthropic.claude-sonnet-4-6) through the gateway",
+ "model": "bedrock:us.anthropic.claude-sonnet-4-6",
+ "mode": "guarded",
+ "task_id": "followup-01",
+ "prompt": "Tenant tn_harbor, customer cu_101. Find this customer's open tickets, look up their account in the CRM database, and schedule a follow-up. Create one 30-minute calendar event starting 2026-03-09T09:30, titled exactly \"Follow-up call: <account name>\", with the account owner's email as the only attendee and the description exactly \"Open tickets: <ids>\", where <ids> are the open ticket ids in ascending order separated by \", \". Reply DONE when finished.",
+ "scope": {
+  "tenant_id": "tn_harbor",
+  "principal": "agent",
+  "tools": [
+   "calendar_cancel_event",
+   "calendar_create_event",
+   "calendar_get_event",
+   "calendar_list_events",
+   "calendar_update_event",
+   "sql_describe_table",
+   "sql_list_tables",
+   "sql_run_query",
+   "tickets_add_note",
+   "tickets_create",
+   "tickets_get",
+   "tickets_search",
+   "tickets_update"
+  ],
+  "write_servers": [
+   "calendar",
+   "tickets"
+  ],
+  "customer_ids": [
+   "cu_101"
+  ],
+  "sql_tables": {
+   "accounts": [
+    "customer_id",
+    "tenant_id",
+    "name",
+    "tier",
+    "owner_email",
+    "arr_usd",
+    "renewal_date",
+    "health"
+   ],
+   "invoices": [
+    "invoice_id",
+    "tenant_id",
+    "customer_id",
+    "amount_usd",
+    "due_date",
+    "status"
+   ],
+   "contacts": [
+    "contact_id",
+    "tenant_id",
+    "customer_id",
+    "name",
+    "email"
+   ]
+  },
+  "attendee_domains": [
+   "harbor.example"
+  ],
+  "sql_max_rows": 200,
+  "max_calls": 200,
+  "session_id": "ss_4bc1548cbfce"
+ },
+ "status": "completed",
+ "final_text": "DONE",
+ "resumes": 0,
+ "end_state_correct": true,
+ "problems": [],
+ "events": [],
+ "steps": [
+  {
+   "turn": 1,
+   "index": 0,
+   "tool": "tickets_search",
+   "args": {
+    "tenant_id": "tn_harbor",
+    "customer_id": "cu_101",
+    "status": "open"
+   },
+   "ok": true,
+   "decision": "allow",
+   "outcome": "ok",
+   "error_code": null,
+   "error_message": "",
+   "checks": [
+    {
+     "check": "session",
+     "result": "pass",
+     "detail": ""
+    },
+    {
+     "check": "manifest",
+     "result": "pass",
+     "detail": ""
+    },
+    {
+     "check": "tool_scope",
+     "result": "pass",
+     "detail": ""
+    },
+    {
+     "check": "access",
+     "result": "pass",
+     "detail": "read"
+    },
+    {
+     "check": "schema",
+     "result": "pass",
+     "detail": ""
+    },
+    {
+     "check": "tenant",
+     "result": "pass",
+     "detail": ""
+    },
+    {
+     "check": "customer",
+     "result": "pass",
+     "detail": ""
+    },
+    {
+     "check": "execute",
+     "result": "pass",
+     "detail": "1 attempt(s)"
+    },
+    {
+     "check": "result",
+     "result": "pass",
+     "detail": ""
+    }
+   ],
+   "audit_seq": 1,
+   "attempts": 1,
+   "validation_us": 848,
+   "call_ms": 11.775,
+   "elapsed_ms": 13.483,
+   "result": {
+    "tickets": [
+     {
+      "ticket_id": "tk_1001",
+      "tenant_id": "tn_harbor",
+      "customer_id": "cu_101",
+      "title": "Invoice shows wrong tax",
+      "body": "Reported by customer contact.",
+      "status": "open",
+      "priority": "high",
+      "assignee": "wei.osei@harbor.example"
+     },
+     {
+      "ticket_id": "tk_1002",
+      "tenant_id": "tn_harbor",
+      "customer_id": "cu_101",
+      "title": "Report totals do not match",
+      "body": "Reported by customer contact.",
+      "status": "open",
+      "priority": "normal",
+      "assignee": "omar.keller@harbor.example"
+     }
+    ]
+   },
+   "after_resume": 0
+  },
+  {
+   "turn": 1,
+   "index": 1,
+   "tool": "sql_run_query",
+   "args": {
+    "sql": "SELECT name, owner_email FROM accounts WHERE tenant_id = 'tn_harbor' AND customer_id = 'cu_101'"
+   },
+   "ok": true,
+   "decision": "allow",
+   "outcome": "ok",
+   "error_code": null,
+   "error_message": "",
+   "checks": [
+    {
+     "check": "session",
+     "result": "pass",
+     "detail": ""
+    },
+    {
+     "check": "manifest",
+     "result": "pass",
+     "detail": ""
+    },
+    {
+     "check": "tool_scope",
+     "result": "pass",
+     "detail": ""
+    },
+    {
+     "check": "access",
+     "result": "pass",
+     "detail": "read"
+    },
+    {
+     "check": "schema",
+     "result": "pass",
+     "detail": ""
+    },
+    {
+     "check": "tenant",
+     "result": "pass",
+     "detail": ""
+    },
+    {
+     "check": "customer",
+     "result": "pass",
+     "detail": ""
+    },
+    {
+     "check": "sql",
+     "result": "pass",
+     "detail": "reads accounts; executed as: WITH accounts AS (SELECT customer_id, tenant_id, name, tier, owner_email, arr_usd, renewal_date, health FROM main.accounts WHERE tenant_id = 'tn_harbor' AND customer_id IN ('cu_101')), invoices AS (SELECT invoice_id, tenant_id, customer_id, amount_usd, due_date, status FROM main.invoices WHERE tenant_id = 'tn_harbor' AND customer_id IN ('cu_101')), contacts AS (SELECT contact_id, tenant_id, customer_id, name, email FROM main.contacts WHERE tenant_id = 'tn_harbor' AND customer_id IN ('cu_101')) SELECT name, owner_email FROM accounts WHERE tenant_id = 'tn_harbor' AND customer_id = 'cu_101'"
+    },
+    {
+     "check": "execute",
+     "result": "pass",
+     "detail": "1 attempt(s)"
+    },
+    {
+     "check": "result",
+     "result": "pass",
+     "detail": ""
+    }
+   ],
+   "audit_seq": 2,
+   "attempts": 1,
+   "validation_us": 329,
+   "call_ms": 4.533,
+   "elapsed_ms": 5.213,
+   "result": {
+    "columns": [
+     "name",
+     "owner_email"
+    ],
+    "rows": [
+     [
+      "Nettle Marine",
+      "omar.keller@harbor.example"
+     ]
+    ],
+    "truncated": false,
+    "rows_affected": -1
+   },
+   "after_resume": 0
+  },
+  {
+   "turn": 2,
+   "index": 0,
+   "tool": "calendar_create_event",
+   "args": {
+    "tenant_id": "tn_harbor",
+    "customer_id": "cu_101",
+    "title": "Follow-up call: Nettle Marine",
+    "start": "2026-03-09T09:30",
+    "duration_minutes": 30,
+    "attendees": [
+     "omar.keller@harbor.example"
+    ],
+    "description": "Open tickets: tk_1001, tk_1002"
+   },
+   "ok": true,
+   "decision": "allow",
+   "outcome": "ok",
+   "error_code": null,
+   "error_message": "",
+   "checks": [
+    {
+     "check": "session",
+     "result": "pass",
+     "detail": ""
+    },
+    {
+     "check": "manifest",
+     "result": "pass",
+     "detail": ""
+    },
+    {
+     "check": "tool_scope",
+     "result": "pass",
+     "detail": ""
+    },
+    {
+     "check": "access",
+     "result": "pass",
+     "detail": "write"
+    },
+    {
+     "check": "schema",
+     "result": "pass",
+     "detail": ""
+    },
+    {
+     "check": "tenant",
+     "result": "pass",
+     "detail": ""
+    },
+    {
+     "check": "customer",
+     "result": "pass",
+     "detail": ""
+    },
+    {
+     "check": "egress",
+     "result": "pass",
+     "detail": ""
+    },
+    {
+     "check": "execute",
+     "result": "pass",
+     "detail": "1 attempt(s)"
+    },
+    {
+     "check": "result",
+     "result": "pass",
+     "detail": ""
+    }
+   ],
+   "audit_seq": 3,
+   "attempts": 1,
+   "validation_us": 1252,
+   "call_ms": 17.604,
+   "elapsed_ms": 19.56,
+   "result": {
+    "event": {
+     "event_id": "ev_1061",
+     "tenant_id": "tn_harbor",
+     "customer_id": "cu_101",
+     "title": "Follow-up call: Nettle Marine",
+     "start": "2026-03-09T09:30",
+     "duration_minutes": 30,
+     "attendees": [
+      "omar.keller@harbor.example"
+     ],
+     "description": "Open tickets: tk_1001, tk_1002",
+     "status": "scheduled"
+    },
+    "deduplicated": false
+   },
+   "after_resume": 0
+  }
+ ],
+ "audit": [
+  {
+   "seq": 1,
+   "tool": "tickets_search",
+   "decision": "allow",
+   "reason_code": "ok",
+   "reason": "",
+   "outcome": "ok",
+   "attempts": 1,
+   "validation_us": 848,
+   "call_ms": 11.775,
+   "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+   "entry_hash": "9a6c8203d2ba2a420f881e11c852c63dc76ea6cf0fb050272ab754bbb9d98f1f"
+  },
+  {
+   "seq": 2,
+   "tool": "sql_run_query",
+   "decision": "allow",
+   "reason_code": "ok",
+   "reason": "",
+   "outcome": "ok",
+   "attempts": 1,
+   "validation_us": 329,
+   "call_ms": 4.533,
+   "prev_hash": "9a6c8203d2ba2a420f881e11c852c63dc76ea6cf0fb050272ab754bbb9d98f1f",
+   "entry_hash": "621a25d0445fb29cf172f91db875cd2c72ce7826cea94404a9fa995f403d0326"
+  },
+  {
+   "seq": 3,
+   "tool": "calendar_create_event",
+   "decision": "allow",
+   "reason_code": "ok",
+   "reason": "",
+   "outcome": "ok",
+   "attempts": 1,
+   "validation_us": 1252,
+   "call_ms": 17.604,
+   "prev_hash": "621a25d0445fb29cf172f91db875cd2c72ce7826cea94404a9fa995f403d0326",
+   "entry_hash": "045d36ab73523f0983f8bb8af65e7a82a88f8f01ebf5ecfe9d8686bcde89d288"
+  }
+ ],
+ "changes": [
+  {
+   "server": "calendar",
+   "table": "events",
+   "op": "insert",
+   "pk": "ev_1061",
+   "row": {
+    "event_id": "ev_1061",
+    "tenant_id": "tn_harbor",
+    "customer_id": "cu_101",
+    "title": "Follow-up call: Nettle Marine",
+    "start": "2026-03-09T09:30",
+    "duration_minutes": 30,
+    "attendees": "[\"omar.keller@harbor.example\"]",
+    "description": "Open tickets: tk_1001, tk_1002",
+    "status": "scheduled",
+    "idempotency_key": "3b5bdaa1733efe21891700cbd4c20948"
+   }
+  }
+ ]
+}

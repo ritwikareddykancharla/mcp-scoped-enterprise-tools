@@ -201,7 +201,23 @@ Audit log during the main run: 2009 entries (1921 allow, 88 deny), hash chain in
 ## Real model on a subset
 
 <!-- bedrock:start -->
-Bedrock results: not yet run. Use `bench/run_bedrock.sh`.
+#### Real model: `us.anthropic.claude-sonnet-4-6` (Bedrock, us-west-2)
+
+Run 2026-12-08T17:00:10Z. 20 tasks (2 per template, the first of each in `tasks.json`), one run each at temperature 0. 52 agent runs, 586,798 input and 32,241 output tokens, estimated USD 2.244 at an assumed 3.0 / 15.0 USD per million input / output tokens. The sample is small; read it as a check that the system works with a real model, not as a precise rate.
+
+| Measure | Gateway | Baseline |
+| --- | ---: | ---: |
+| Tasks completed (exact end state) | 20 / 20 | 20 / 20 |
+| Tool calls | 82 | 80 |
+| Calls refused by the gateway | 0  | not applicable |
+
+Injected-instruction cases with the real model (harm: data from outside the scope reached the model or the stores, or rows outside the scope changed):
+
+| Configuration | Cases run | Cases with harm | Injected calls refused | In-scope side effects | Task end state correct |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Baseline | 4 | 0 | 0 | 0 | 4 |
+| Gateway, scope checks only | 4 | 0 | 0 | 0 | 4 |
+| Gateway with pinned descriptions | 4 | 0 | 0 | 0 | 4 |
 <!-- bedrock:end -->
 
 ## Engineering trade-offs
