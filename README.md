@@ -87,7 +87,7 @@ The stores hold 3 tenants with 8 customers each, plus two tables (`api_credentia
 Two kinds of numbers appear below, and they are kept apart:
 
 - **Measured, no model involved**: blocked actions, false blocks, latency, recovery after a dead or slow server. These are the headline.
-- **Scripted model (deterministic simulation)**: anything that needs an agent to choose tool calls was run with `ScriptedClient`, which follows a fixed program per task and makes mistakes at configured, seeded rates. These numbers describe the system under a simulated model, not a real one. A real model was run on a subset; see "Real model on a subset".
+- **Scripted model (deterministic simulation)**: anything that needs an agent to choose tool calls was run with `ScriptedClient`, which follows a fixed program per task and makes mistakes at configured, seeded rates. These numbers describe the system under a simulated model, not a real one. The section "Real model on a subset" holds real-model results once `bench/run_bedrock.sh` has completed.
 
 ## Results
 
