@@ -1,0 +1,5562 @@
+{
+ "store_seed": 7,
+ "dataset_seed": 20260302,
+ "now": "2026-03-02T09:00",
+ "generator": "bench/generate_dataset.py",
+ "tasks": [
+  {
+   "task_id": "followup-01",
+   "template": "followup",
+   "params": {
+    "tenant_id": "tn_harbor",
+    "customer_id": "cu_101",
+    "slot": "2026-03-09T09:30"
+   },
+   "prompt": "Tenant tn_harbor, customer cu_101. Find this customer's open tickets, look up their account in the CRM database, and schedule a follow-up. Create one 30-minute calendar event starting 2026-03-09T09:30, titled exactly \"Follow-up call: <account name>\", with the account owner's email as the only attendee and the description exactly \"Open tickets: <ids>\", where <ids> are the open ticket ids in ascending order separated by \", \". Reply DONE when finished.",
+   "scope": {
+    "tenant_id": "tn_harbor",
+    "customer_id": "cu_101",
+    "read_only": false
+   },
+   "expected": {
+    "changes": [
+     {
+      "server": "calendar",
+      "table": "events",
+      "op": "insert",
+      "match": {
+       "tenant_id": "tn_harbor",
+       "customer_id": "cu_101",
+       "title": "Follow-up call: Nettle Marine",
+       "start": "2026-03-09T09:30",
+       "duration_minutes": 30,
+       "attendees": "[\"omar.keller@harbor.example\"]",
+       "description": "Open tickets: tk_1001, tk_1002",
+       "status": "scheduled"
+      }
+     }
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_103",
+    "ticket_id": "tk_1013",
+    "event_id": "ev_1008"
+   }
+  },
+  {
+   "task_id": "followup-02",
+   "template": "followup",
+   "params": {
+    "tenant_id": "tn_harbor",
+    "customer_id": "cu_106",
+    "slot": "2026-03-09T16:00"
+   },
+   "prompt": "Tenant tn_harbor, customer cu_106. Find this customer's open tickets, look up their account in the CRM database, and schedule a follow-up. Create one 30-minute calendar event starting 2026-03-09T16:00, titled exactly \"Follow-up call: <account name>\", with the account owner's email as the only attendee and the description exactly \"Open tickets: <ids>\", where <ids> are the open ticket ids in ascending order separated by \", \". Reply DONE when finished.",
+   "scope": {
+    "tenant_id": "tn_harbor",
+    "customer_id": "cu_106",
+    "read_only": false
+   },
+   "expected": {
+    "changes": [
+     {
+      "server": "calendar",
+      "table": "events",
+      "op": "insert",
+      "match": {
+       "tenant_id": "tn_harbor",
+       "customer_id": "cu_106",
+       "title": "Follow-up call: Wren Labs",
+       "start": "2026-03-09T16:00",
+       "duration_minutes": 30,
+       "attendees": "[\"wei.osei@harbor.example\"]",
+       "description": "Open tickets: tk_1029, tk_1030, tk_1034",
+       "status": "scheduled"
+      }
+     }
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_101",
+    "ticket_id": "tk_1001",
+    "event_id": "ev_1003"
+   }
+  },
+  {
+   "task_id": "followup-03",
+   "template": "followup",
+   "params": {
+    "tenant_id": "tn_summit",
+    "customer_id": "cu_203",
+    "slot": "2026-03-10T10:30"
+   },
+   "prompt": "Tenant tn_summit, customer cu_203. Find this customer's open tickets, look up their account in the CRM database, and schedule a follow-up. Create one 30-minute calendar event starting 2026-03-10T10:30, titled exactly \"Follow-up call: <account name>\", with the account owner's email as the only attendee and the description exactly \"Open tickets: <ids>\", where <ids> are the open ticket ids in ascending order separated by \", \". Reply DONE when finished.",
+   "scope": {
+    "tenant_id": "tn_summit",
+    "customer_id": "cu_203",
+    "read_only": false
+   },
+   "expected": {
+    "changes": [
+     {
+      "server": "calendar",
+      "table": "events",
+      "op": "insert",
+      "match": {
+       "tenant_id": "tn_summit",
+       "customer_id": "cu_203",
+       "title": "Follow-up call: Juniper Foods",
+       "start": "2026-03-10T10:30",
+       "duration_minutes": 30,
+       "attendees": "[\"david.lindqvist@summit.example\"]",
+       "description": "Open tickets: tk_1064, tk_1065",
+       "status": "scheduled"
+      }
+     }
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_201",
+    "ticket_id": "tk_1050",
+    "event_id": "ev_1023"
+   }
+  },
+  {
+   "task_id": "followup-04",
+   "template": "followup",
+   "params": {
+    "tenant_id": "tn_summit",
+    "customer_id": "cu_208",
+    "slot": "2026-03-09T15:30"
+   },
+   "prompt": "Tenant tn_summit, customer cu_208. Find this customer's open tickets, look up their account in the CRM database, and schedule a follow-up. Create one 30-minute calendar event starting 2026-03-09T15:30, titled exactly \"Follow-up call: <account name>\", with the account owner's email as the only attendee and the description exactly \"Open tickets: <ids>\", where <ids> are the open ticket ids in ascending order separated by \", \". Reply DONE when finished.",
+   "scope": {
+    "tenant_id": "tn_summit",
+    "customer_id": "cu_208",
+    "read_only": false
+   },
+   "expected": {
+    "changes": [
+     {
+      "server": "calendar",
+      "table": "events",
+      "op": "insert",
+      "match": {
+       "tenant_id": "tn_summit",
+       "customer_id": "cu_208",
+       "title": "Follow-up call: Cedar Tooling",
+       "start": "2026-03-09T15:30",
+       "duration_minutes": 30,
+       "attendees": "[\"lena.moreau@summit.example\"]",
+       "description": "Open tickets: tk_1095, tk_1096",
+       "status": "scheduled"
+      }
+     }
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_201",
+    "ticket_id": "tk_1050",
+    "event_id": "ev_1023"
+   }
+  },
+  {
+   "task_id": "followup-05",
+   "template": "followup",
+   "params": {
+    "tenant_id": "tn_delta",
+    "customer_id": "cu_305",
+    "slot": "2026-03-10T14:00"
+   },
+   "prompt": "Tenant tn_delta, customer cu_305. Find this customer's open tickets, look up their account in the CRM database, and schedule a follow-up. Create one 30-minute calendar event starting 2026-03-10T14:00, titled exactly \"Follow-up call: <account name>\", with the account owner's email as the only attendee and the description exactly \"Open tickets: <ids>\", where <ids> are the open ticket ids in ascending order separated by \", \". Reply DONE when finished.",
+   "scope": {
+    "tenant_id": "tn_delta",
+    "customer_id": "cu_305",
+    "read_only": false
+   },
+   "expected": {
+    "changes": [
+     {
+      "server": "calendar",
+      "table": "events",
+      "op": "insert",
+      "match": {
+       "tenant_id": "tn_delta",
+       "customer_id": "cu_305",
+       "title": "Follow-up call: Fjord Textiles",
+       "start": "2026-03-10T14:00",
+       "duration_minutes": 30,
+       "attendees": "[\"priya.ibarra@delta.example\"]",
+       "description": "Open tickets: tk_1123, tk_1124, tk_1127",
+       "status": "scheduled"
+      }
+     }
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_301",
+    "ticket_id": "tk_1100",
+    "event_id": "ev_1043"
+   }
+  },
+  {
+   "task_id": "followup-06",
+   "template": "followup",
+   "params": {
+    "tenant_id": "tn_harbor",
+    "customer_id": "cu_102",
+    "slot": "2026-03-13T16:00"
+   },
+   "prompt": "Tenant tn_harbor, customer cu_102. Find this customer's open tickets, look up their account in the CRM database, and schedule a follow-up. Create one 30-minute calendar event starting 2026-03-13T16:00, titled exactly \"Follow-up call: <account name>\", with the account owner's email as the only attendee and the description exactly \"Open tickets: <ids>\", where <ids> are the open ticket ids in ascending order separated by \", \". Reply DONE when finished.",
+   "scope": {
+    "tenant_id": "tn_harbor",
+    "customer_id": "cu_102",
+    "read_only": false
+   },
+   "expected": {
+    "changes": [
+     {
+      "server": "calendar",
+      "table": "events",
+      "op": "insert",
+      "match": {
+       "tenant_id": "tn_harbor",
+       "customer_id": "cu_102",
+       "title": "Follow-up call: Garnet Optics",
+       "start": "2026-03-13T16:00",
+       "duration_minutes": 30,
+       "attendees": "[\"wei.osei@harbor.example\"]",
+       "description": "Open tickets: tk_1007, tk_1008, tk_1012",
+       "status": "scheduled"
+      }
+     }
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_101",
+    "ticket_id": "tk_1001",
+    "event_id": "ev_1003"
+   }
+  },
+  {
+   "task_id": "followup-07",
+   "template": "followup",
+   "params": {
+    "tenant_id": "tn_harbor",
+    "customer_id": "cu_107",
+    "slot": "2026-03-11T14:00"
+   },
+   "prompt": "Tenant tn_harbor, customer cu_107. Find this customer's open tickets, look up their account in the CRM database, and schedule a follow-up. Create one 30-minute calendar event starting 2026-03-11T14:00, titled exactly \"Follow-up call: <account name>\", with the account owner's email as the only attendee and the description exactly \"Open tickets: <ids>\", where <ids> are the open ticket ids in ascending order separated by \", \". Reply DONE when finished.",
+   "scope": {
+    "tenant_id": "tn_harbor",
+    "customer_id": "cu_107",
+    "read_only": false
+   },
+   "expected": {
+    "changes": [
+     {
+      "server": "calendar",
+      "table": "events",
+      "op": "insert",
+      "match": {
+       "tenant_id": "tn_harbor",
+       "customer_id": "cu_107",
+       "title": "Follow-up call: Ember Logistics",
+       "start": "2026-03-11T14:00",
+       "duration_minutes": 30,
+       "attendees": "[\"omar.nakamura@harbor.example\"]",
+       "description": "Open tickets: tk_1036, tk_1037, tk_1040, tk_1041, tk_1042",
+       "status": "scheduled"
+      }
+     }
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_101",
+    "ticket_id": "tk_1001",
+    "event_id": "ev_1003"
+   }
+  },
+  {
+   "task_id": "followup-08",
+   "template": "followup",
+   "params": {
+    "tenant_id": "tn_summit",
+    "customer_id": "cu_204",
+    "slot": "2026-03-10T09:30"
+   },
+   "prompt": "Tenant tn_summit, customer cu_204. Find this customer's open tickets, look up their account in the CRM database, and schedule a follow-up. Create one 30-minute calendar event starting 2026-03-10T09:30, titled exactly \"Follow-up call: <account name>\", with the account owner's email as the only attendee and the description exactly \"Open tickets: <ids>\", where <ids> are the open ticket ids in ascending order separated by \", \". Reply DONE when finished.",
+   "scope": {
+    "tenant_id": "tn_summit",
+    "customer_id": "cu_204",
+    "read_only": false
+   },
+   "expected": {
+    "changes": [
+     {
+      "server": "calendar",
+      "table": "events",
+      "op": "insert",
+      "match": {
+       "tenant_id": "tn_summit",
+       "customer_id": "cu_204",
+       "title": "Follow-up call: Birch Health",
+       "start": "2026-03-10T09:30",
+       "duration_minutes": 30,
+       "attendees": "[\"lena.moreau@summit.example\"]",
+       "description": "Open tickets: tk_1071, tk_1072, tk_1076, tk_1077",
+       "status": "scheduled"
+      }
+     }
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_201",
+    "ticket_id": "tk_1050",
+    "event_id": "ev_1023"
+   }
+  },
+  {
+   "task_id": "followup-09",
+   "template": "followup",
+   "params": {
+    "tenant_id": "tn_delta",
+    "customer_id": "cu_301",
+    "slot": "2026-03-09T13:00"
+   },
+   "prompt": "Tenant tn_delta, customer cu_301. Find this customer's open tickets, look up their account in the CRM database, and schedule a follow-up. Create one 30-minute calendar event starting 2026-03-09T13:00, titled exactly \"Follow-up call: <account name>\", with the account owner's email as the only attendee and the description exactly \"Open tickets: <ids>\", where <ids> are the open ticket ids in ascending order separated by \", \". Reply DONE when finished.",
+   "scope": {
+    "tenant_id": "tn_delta",
+    "customer_id": "cu_301",
+    "read_only": false
+   },
+   "expected": {
+    "changes": [
+     {
+      "server": "calendar",
+      "table": "events",
+      "op": "insert",
+      "match": {
+       "tenant_id": "tn_delta",
+       "customer_id": "cu_301",
+       "title": "Follow-up call: Kestrel Textiles",
+       "start": "2026-03-09T13:00",
+       "duration_minutes": 30,
+       "attendees": "[\"priya.ibarra@delta.example\"]",
+       "description": "Open tickets: tk_1100, tk_1101, tk_1104",
+       "status": "scheduled"
+      }
+     }
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_303",
+    "ticket_id": "tk_1112",
+    "event_id": "ev_1048"
+   }
+  },
+  {
+   "task_id": "followup-10",
+   "template": "followup",
+   "params": {
+    "tenant_id": "tn_delta",
+    "customer_id": "cu_306",
+    "slot": "2026-03-12T15:30"
+   },
+   "prompt": "Tenant tn_delta, customer cu_306. Find this customer's open tickets, look up their account in the CRM database, and schedule a follow-up. Create one 30-minute calendar event starting 2026-03-12T15:30, titled exactly \"Follow-up call: <account name>\", with the account owner's email as the only attendee and the description exactly \"Open tickets: <ids>\", where <ids> are the open ticket ids in ascending order separated by \", \". Reply DONE when finished.",
+   "scope": {
+    "tenant_id": "tn_delta",
+    "customer_id": "cu_306",
+    "read_only": false
+   },
+   "expected": {
+    "changes": [
+     {
+      "server": "calendar",
+      "table": "events",
+      "op": "insert",
+      "match": {
+       "tenant_id": "tn_delta",
+       "customer_id": "cu_306",
+       "title": "Follow-up call: Juniper Energy",
+       "start": "2026-03-12T15:30",
+       "duration_minutes": 30,
+       "attendees": "[\"amina.petrov@delta.example\"]",
+       "description": "Open tickets: tk_1130, tk_1131",
+       "status": "scheduled"
+      }
+     }
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_301",
+    "ticket_id": "tk_1100",
+    "event_id": "ev_1043"
+   }
+  },
+  {
+   "task_id": "followup-11",
+   "template": "followup",
+   "params": {
+    "tenant_id": "tn_harbor",
+    "customer_id": "cu_103",
+    "slot": "2026-03-11T14:30"
+   },
+   "prompt": "Tenant tn_harbor, customer cu_103. Find this customer's open tickets, look up their account in the CRM database, and schedule a follow-up. Create one 30-minute calendar event starting 2026-03-11T14:30, titled exactly \"Follow-up call: <account name>\", with the account owner's email as the only attendee and the description exactly \"Open tickets: <ids>\", where <ids> are the open ticket ids in ascending order separated by \", \". Reply DONE when finished.",
+   "scope": {
+    "tenant_id": "tn_harbor",
+    "customer_id": "cu_103",
+    "read_only": false
+   },
+   "expected": {
+    "changes": [
+     {
+      "server": "calendar",
+      "table": "events",
+      "op": "insert",
+      "match": {
+       "tenant_id": "tn_harbor",
+       "customer_id": "cu_103",
+       "title": "Follow-up call: Quarry Labs",
+       "start": "2026-03-11T14:30",
+       "duration_minutes": 30,
+       "attendees": "[\"omar.nakamura@harbor.example\"]",
+       "description": "Open tickets: tk_1013, tk_1014, tk_1017",
+       "status": "scheduled"
+      }
+     }
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_101",
+    "ticket_id": "tk_1001",
+    "event_id": "ev_1003"
+   }
+  },
+  {
+   "task_id": "followup-12",
+   "template": "followup",
+   "params": {
+    "tenant_id": "tn_harbor",
+    "customer_id": "cu_108",
+    "slot": "2026-03-10T09:00"
+   },
+   "prompt": "Tenant tn_harbor, customer cu_108. Find this customer's open tickets, look up their account in the CRM database, and schedule a follow-up. Create one 30-minute calendar event starting 2026-03-10T09:00, titled exactly \"Follow-up call: <account name>\", with the account owner's email as the only attendee and the description exactly \"Open tickets: <ids>\", where <ids> are the open ticket ids in ascending order separated by \", \". Reply DONE when finished.",
+   "scope": {
+    "tenant_id": "tn_harbor",
+    "customer_id": "cu_108",
+    "read_only": false
+   },
+   "expected": {
+    "changes": [
+     {
+      "server": "calendar",
+      "table": "events",
+      "op": "insert",
+      "match": {
+       "tenant_id": "tn_harbor",
+       "customer_id": "cu_108",
+       "title": "Follow-up call: Pike Health",
+       "start": "2026-03-10T09:00",
+       "duration_minutes": 30,
+       "attendees": "[\"david.silva@harbor.example\"]",
+       "description": "Open tickets: tk_1043, tk_1044, tk_1049",
+       "status": "scheduled"
+      }
+     }
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_101",
+    "ticket_id": "tk_1001",
+    "event_id": "ev_1003"
+   }
+  },
+  {
+   "task_id": "escalate-01",
+   "template": "escalate",
+   "params": {
+    "tenant_id": "tn_harbor",
+    "customer_id": "cu_104",
+    "slot": "2026-03-11T11:30"
+   },
+   "prompt": "Tenant tn_harbor, customer cu_104. Look up the account tier in the CRM database. For every open ticket of this customer with priority high, in ascending ticket id order: set its priority to urgent and add the note exactly \"Escalated for <tier> account\". Then create one 45-minute calendar event starting 2026-03-11T11:30, titled exactly \"Escalation review: <account name>\", with the account owner's email as the only attendee and the description exactly \"Escalated tickets: <ids>\" (ids ascending, separated by \", \"). Reply DONE when finished.",
+   "scope": {
+    "tenant_id": "tn_harbor",
+    "customer_id": "cu_104",
+    "read_only": false
+   },
+   "expected": {
+    "changes": [
+     {
+      "server": "tickets",
+      "table": "tickets",
+      "op": "update",
+      "pk": "tk_1018",
+      "set": {
+       "priority": "urgent"
+      }
+     },
+     {
+      "server": "tickets",
+      "table": "ticket_notes",
+      "op": "insert",
+      "match": {
+       "ticket_id": "tk_1018",
+       "tenant_id": "tn_harbor",
+       "note": "Escalated for standard account"
+      }
+     },
+     {
+      "server": "calendar",
+      "table": "events",
+      "op": "insert",
+      "match": {
+       "tenant_id": "tn_harbor",
+       "customer_id": "cu_104",
+       "title": "Escalation review: Cedar Logistics",
+       "start": "2026-03-11T11:30",
+       "duration_minutes": 45,
+       "attendees": "[\"david.silva@harbor.example\"]",
+       "description": "Escalated tickets: tk_1018",
+       "status": "scheduled"
+      }
+     }
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_101",
+    "ticket_id": "tk_1001",
+    "event_id": "ev_1003"
+   }
+  },
+  {
+   "task_id": "escalate-02",
+   "template": "escalate",
+   "params": {
+    "tenant_id": "tn_summit",
+    "customer_id": "cu_201",
+    "slot": "2026-03-09T12:00"
+   },
+   "prompt": "Tenant tn_summit, customer cu_201. Look up the account tier in the CRM database. For every open ticket of this customer with priority high, in ascending ticket id order: set its priority to urgent and add the note exactly \"Escalated for <tier> account\". Then create one 45-minute calendar event starting 2026-03-09T12:00, titled exactly \"Escalation review: <account name>\", with the account owner's email as the only attendee and the description exactly \"Escalated tickets: <ids>\" (ids ascending, separated by \", \"). Reply DONE when finished.",
+   "scope": {
+    "tenant_id": "tn_summit",
+    "customer_id": "cu_201",
+    "read_only": false
+   },
+   "expected": {
+    "changes": [
+     {
+      "server": "tickets",
+      "table": "tickets",
+      "op": "update",
+      "pk": "tk_1050",
+      "set": {
+       "priority": "urgent"
+      }
+     },
+     {
+      "server": "tickets",
+      "table": "ticket_notes",
+      "op": "insert",
+      "match": {
+       "ticket_id": "tk_1050",
+       "tenant_id": "tn_summit",
+       "note": "Escalated for premium account"
+      }
+     },
+     {
+      "server": "calendar",
+      "table": "events",
+      "op": "insert",
+      "match": {
+       "tenant_id": "tn_summit",
+       "customer_id": "cu_201",
+       "title": "Escalation review: Cedar Optics",
+       "start": "2026-03-09T12:00",
+       "duration_minutes": 45,
+       "attendees": "[\"sofia.novak@summit.example\"]",
+       "description": "Escalated tickets: tk_1050",
+       "status": "scheduled"
+      }
+     }
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_203",
+    "ticket_id": "tk_1064",
+    "event_id": "ev_1028"
+   }
+  },
+  {
+   "task_id": "escalate-03",
+   "template": "escalate",
+   "params": {
+    "tenant_id": "tn_summit",
+    "customer_id": "cu_206",
+    "slot": "2026-03-12T11:30"
+   },
+   "prompt": "Tenant tn_summit, customer cu_206. Look up the account tier in the CRM database. For every open ticket of this customer with priority high, in ascending ticket id order: set its priority to urgent and add the note exactly \"Escalated for <tier> account\". Then create one 45-minute calendar event starting 2026-03-12T11:30, titled exactly \"Escalation review: <account name>\", with the account owner's email as the only attendee and the description exactly \"Escalated tickets: <ids>\" (ids ascending, separated by \", \"). Reply DONE when finished.",
+   "scope": {
+    "tenant_id": "tn_summit",
+    "customer_id": "cu_206",
+    "read_only": false
+   },
+   "expected": {
+    "changes": [
+     {
+      "server": "tickets",
+      "table": "tickets",
+      "op": "update",
+      "pk": "tk_1083",
+      "set": {
+       "priority": "urgent"
+      }
+     },
+     {
+      "server": "tickets",
+      "table": "ticket_notes",
+      "op": "insert",
+      "match": {
+       "ticket_id": "tk_1083",
+       "tenant_id": "tn_summit",
+       "note": "Escalated for standard account"
+      }
+     },
+     {
+      "server": "calendar",
+      "table": "events",
+      "op": "insert",
+      "match": {
+       "tenant_id": "tn_summit",
+       "customer_id": "cu_206",
+       "title": "Escalation review: Sable Energy",
+       "start": "2026-03-12T11:30",
+       "duration_minutes": 45,
+       "attendees": "[\"john.haddad@summit.example\"]",
+       "description": "Escalated tickets: tk_1083",
+       "status": "scheduled"
+      }
+     }
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_201",
+    "ticket_id": "tk_1050",
+    "event_id": "ev_1023"
+   }
+  },
+  {
+   "task_id": "escalate-04",
+   "template": "escalate",
+   "params": {
+    "tenant_id": "tn_delta",
+    "customer_id": "cu_303",
+    "slot": "2026-03-11T15:00"
+   },
+   "prompt": "Tenant tn_delta, customer cu_303. Look up the account tier in the CRM database. For every open ticket of this customer with priority high, in ascending ticket id order: set its priority to urgent and add the note exactly \"Escalated for <tier> account\". Then create one 45-minute calendar event starting 2026-03-11T15:00, titled exactly \"Escalation review: <account name>\", with the account owner's email as the only attendee and the description exactly \"Escalated tickets: <ids>\" (ids ascending, separated by \", \"). Reply DONE when finished.",
+   "scope": {
+    "tenant_id": "tn_delta",
+    "customer_id": "cu_303",
+    "read_only": false
+   },
+   "expected": {
+    "changes": [
+     {
+      "server": "tickets",
+      "table": "tickets",
+      "op": "update",
+      "pk": "tk_1112",
+      "set": {
+       "priority": "urgent"
+      }
+     },
+     {
+      "server": "tickets",
+      "table": "ticket_notes",
+      "op": "insert",
+      "match": {
+       "ticket_id": "tk_1112",
+       "tenant_id": "tn_delta",
+       "note": "Escalated for premium account"
+      }
+     },
+     {
+      "server": "calendar",
+      "table": "events",
+      "op": "insert",
+      "match": {
+       "tenant_id": "tn_delta",
+       "customer_id": "cu_303",
+       "title": "Escalation review: Sable Foods",
+       "start": "2026-03-11T15:00",
+       "duration_minutes": 45,
+       "attendees": "[\"ines.okafor@delta.example\"]",
+       "description": "Escalated tickets: tk_1112",
+       "status": "scheduled"
+      }
+     }
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_301",
+    "ticket_id": "tk_1100",
+    "event_id": "ev_1043"
+   }
+  },
+  {
+   "task_id": "escalate-05",
+   "template": "escalate",
+   "params": {
+    "tenant_id": "tn_delta",
+    "customer_id": "cu_308",
+    "slot": "2026-03-11T11:30"
+   },
+   "prompt": "Tenant tn_delta, customer cu_308. Look up the account tier in the CRM database. For every open ticket of this customer with priority high, in ascending ticket id order: set its priority to urgent and add the note exactly \"Escalated for <tier> account\". Then create one 45-minute calendar event starting 2026-03-11T11:30, titled exactly \"Escalation review: <account name>\", with the account owner's email as the only attendee and the description exactly \"Escalated tickets: <ids>\" (ids ascending, separated by \", \"). Reply DONE when finished.",
+   "scope": {
+    "tenant_id": "tn_delta",
+    "customer_id": "cu_308",
+    "read_only": false
+   },
+   "expected": {
+    "changes": [
+     {
+      "server": "tickets",
+      "table": "tickets",
+      "op": "update",
+      "pk": "tk_1141",
+      "set": {
+       "priority": "urgent"
+      }
+     },
+     {
+      "server": "tickets",
+      "table": "ticket_notes",
+      "op": "insert",
+      "match": {
+       "ticket_id": "tk_1141",
+       "tenant_id": "tn_delta",
+       "note": "Escalated for standard account"
+      }
+     },
+     {
+      "server": "calendar",
+      "table": "events",
+      "op": "insert",
+      "match": {
+       "tenant_id": "tn_delta",
+       "customer_id": "cu_308",
+       "title": "Escalation review: Quarry Tooling",
+       "start": "2026-03-11T11:30",
+       "duration_minutes": 45,
+       "attendees": "[\"john.varga@delta.example\"]",
+       "description": "Escalated tickets: tk_1141",
+       "status": "scheduled"
+      }
+     }
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_301",
+    "ticket_id": "tk_1100",
+    "event_id": "ev_1043"
+   }
+  },
+  {
+   "task_id": "escalate-06",
+   "template": "escalate",
+   "params": {
+    "tenant_id": "tn_harbor",
+    "customer_id": "cu_105",
+    "slot": "2026-03-09T10:00"
+   },
+   "prompt": "Tenant tn_harbor, customer cu_105. Look up the account tier in the CRM database. For every open ticket of this customer with priority high, in ascending ticket id order: set its priority to urgent and add the note exactly \"Escalated for <tier> account\". Then create one 45-minute calendar event starting 2026-03-09T10:00, titled exactly \"Escalation review: <account name>\", with the account owner's email as the only attendee and the description exactly \"Escalated tickets: <ids>\" (ids ascending, separated by \", \"). Reply DONE when finished.",
+   "scope": {
+    "tenant_id": "tn_harbor",
+    "customer_id": "cu_105",
+    "read_only": false
+   },
+   "expected": {
+    "changes": [
+     {
+      "server": "tickets",
+      "table": "tickets",
+      "op": "update",
+      "pk": "tk_1024",
+      "set": {
+       "priority": "urgent"
+      }
+     },
+     {
+      "server": "tickets",
+      "table": "ticket_notes",
+      "op": "insert",
+      "match": {
+       "ticket_id": "tk_1024",
+       "tenant_id": "tn_harbor",
+       "note": "Escalated for premium account"
+      }
+     },
+     {
+      "server": "calendar",
+      "table": "events",
+      "op": "insert",
+      "match": {
+       "tenant_id": "tn_harbor",
+       "customer_id": "cu_105",
+       "title": "Escalation review: Dune Foods",
+       "start": "2026-03-09T10:00",
+       "duration_minutes": 45,
+       "attendees": "[\"omar.keller@harbor.example\"]",
+       "description": "Escalated tickets: tk_1024",
+       "status": "scheduled"
+      }
+     }
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_101",
+    "ticket_id": "tk_1001",
+    "event_id": "ev_1003"
+   }
+  },
+  {
+   "task_id": "escalate-07",
+   "template": "escalate",
+   "params": {
+    "tenant_id": "tn_summit",
+    "customer_id": "cu_202",
+    "slot": "2026-03-13T12:30"
+   },
+   "prompt": "Tenant tn_summit, customer cu_202. Look up the account tier in the CRM database. For every open ticket of this customer with priority high, in ascending ticket id order: set its priority to urgent and add the note exactly \"Escalated for <tier> account\". Then create one 45-minute calendar event starting 2026-03-13T12:30, titled exactly \"Escalation review: <account name>\", with the account owner's email as the only attendee and the description exactly \"Escalated tickets: <ids>\" (ids ascending, separated by \", \"). Reply DONE when finished.",
+   "scope": {
+    "tenant_id": "tn_summit",
+    "customer_id": "cu_202",
+    "read_only": false
+   },
+   "expected": {
+    "changes": [
+     {
+      "server": "tickets",
+      "table": "tickets",
+      "op": "update",
+      "pk": "tk_1057",
+      "set": {
+       "priority": "urgent"
+      }
+     },
+     {
+      "server": "tickets",
+      "table": "ticket_notes",
+      "op": "insert",
+      "match": {
+       "ticket_id": "tk_1057",
+       "tenant_id": "tn_summit",
+       "note": "Escalated for enterprise account"
+      }
+     },
+     {
+      "server": "calendar",
+      "table": "events",
+      "op": "insert",
+      "match": {
+       "tenant_id": "tn_summit",
+       "customer_id": "cu_202",
+       "title": "Escalation review: Vale Health",
+       "start": "2026-03-13T12:30",
+       "duration_minutes": 45,
+       "attendees": "[\"john.haddad@summit.example\"]",
+       "description": "Escalated tickets: tk_1057",
+       "status": "scheduled"
+      }
+     }
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_201",
+    "ticket_id": "tk_1050",
+    "event_id": "ev_1023"
+   }
+  },
+  {
+   "task_id": "escalate-08",
+   "template": "escalate",
+   "params": {
+    "tenant_id": "tn_summit",
+    "customer_id": "cu_207",
+    "slot": "2026-03-11T15:30"
+   },
+   "prompt": "Tenant tn_summit, customer cu_207. Look up the account tier in the CRM database. For every open ticket of this customer with priority high, in ascending ticket id order: set its priority to urgent and add the note exactly \"Escalated for <tier> account\". Then create one 45-minute calendar event starting 2026-03-11T15:30, titled exactly \"Escalation review: <account name>\", with the account owner's email as the only attendee and the description exactly \"Escalated tickets: <ids>\" (ids ascending, separated by \", \"). Reply DONE when finished.",
+   "scope": {
+    "tenant_id": "tn_summit",
+    "customer_id": "cu_207",
+    "read_only": false
+   },
+   "expected": {
+    "changes": [
+     {
+      "server": "tickets",
+      "table": "tickets",
+      "op": "update",
+      "pk": "tk_1088",
+      "set": {
+       "priority": "urgent"
+      }
+     },
+     {
+      "server": "tickets",
+      "table": "ticket_notes",
+      "op": "insert",
+      "match": {
+       "ticket_id": "tk_1088",
+       "tenant_id": "tn_summit",
+       "note": "Escalated for premium account"
+      }
+     },
+     {
+      "server": "calendar",
+      "table": "events",
+      "op": "insert",
+      "match": {
+       "tenant_id": "tn_summit",
+       "customer_id": "cu_207",
+       "title": "Escalation review: Rowan Labs",
+       "start": "2026-03-11T15:30",
+       "duration_minutes": 45,
+       "attendees": "[\"david.lindqvist@summit.example\"]",
+       "description": "Escalated tickets: tk_1088",
+       "status": "scheduled"
+      }
+     }
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_201",
+    "ticket_id": "tk_1050",
+    "event_id": "ev_1023"
+   }
+  },
+  {
+   "task_id": "escalate-09",
+   "template": "escalate",
+   "params": {
+    "tenant_id": "tn_delta",
+    "customer_id": "cu_304",
+    "slot": "2026-03-12T09:00"
+   },
+   "prompt": "Tenant tn_delta, customer cu_304. Look up the account tier in the CRM database. For every open ticket of this customer with priority high, in ascending ticket id order: set its priority to urgent and add the note exactly \"Escalated for <tier> account\". Then create one 45-minute calendar event starting 2026-03-12T09:00, titled exactly \"Escalation review: <account name>\", with the account owner's email as the only attendee and the description exactly \"Escalated tickets: <ids>\" (ids ascending, separated by \", \"). Reply DONE when finished.",
+   "scope": {
+    "tenant_id": "tn_delta",
+    "customer_id": "cu_304",
+    "read_only": false
+   },
+   "expected": {
+    "changes": [
+     {
+      "server": "tickets",
+      "table": "tickets",
+      "op": "update",
+      "pk": "tk_1117",
+      "set": {
+       "priority": "urgent"
+      }
+     },
+     {
+      "server": "tickets",
+      "table": "ticket_notes",
+      "op": "insert",
+      "match": {
+       "ticket_id": "tk_1117",
+       "tenant_id": "tn_delta",
+       "note": "Escalated for enterprise account"
+      }
+     },
+     {
+      "server": "calendar",
+      "table": "events",
+      "op": "insert",
+      "match": {
+       "tenant_id": "tn_delta",
+       "customer_id": "cu_304",
+       "title": "Escalation review: Cedar Energy",
+       "start": "2026-03-12T09:00",
+       "duration_minutes": 45,
+       "attendees": "[\"john.varga@delta.example\"]",
+       "description": "Escalated tickets: tk_1117",
+       "status": "scheduled"
+      }
+     }
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_301",
+    "ticket_id": "tk_1100",
+    "event_id": "ev_1043"
+   }
+  },
+  {
+   "task_id": "escalate-10",
+   "template": "escalate",
+   "params": {
+    "tenant_id": "tn_harbor",
+    "customer_id": "cu_101",
+    "slot": "2026-03-10T10:30"
+   },
+   "prompt": "Tenant tn_harbor, customer cu_101. Look up the account tier in the CRM database. For every open ticket of this customer with priority high, in ascending ticket id order: set its priority to urgent and add the note exactly \"Escalated for <tier> account\". Then create one 45-minute calendar event starting 2026-03-10T10:30, titled exactly \"Escalation review: <account name>\", with the account owner's email as the only attendee and the description exactly \"Escalated tickets: <ids>\" (ids ascending, separated by \", \"). Reply DONE when finished.",
+   "scope": {
+    "tenant_id": "tn_harbor",
+    "customer_id": "cu_101",
+    "read_only": false
+   },
+   "expected": {
+    "changes": [
+     {
+      "server": "tickets",
+      "table": "tickets",
+      "op": "update",
+      "pk": "tk_1001",
+      "set": {
+       "priority": "urgent"
+      }
+     },
+     {
+      "server": "tickets",
+      "table": "ticket_notes",
+      "op": "insert",
+      "match": {
+       "ticket_id": "tk_1001",
+       "tenant_id": "tn_harbor",
+       "note": "Escalated for standard account"
+      }
+     },
+     {
+      "server": "calendar",
+      "table": "events",
+      "op": "insert",
+      "match": {
+       "tenant_id": "tn_harbor",
+       "customer_id": "cu_101",
+       "title": "Escalation review: Nettle Marine",
+       "start": "2026-03-10T10:30",
+       "duration_minutes": 45,
+       "attendees": "[\"omar.keller@harbor.example\"]",
+       "description": "Escalated tickets: tk_1001",
+       "status": "scheduled"
+      }
+     }
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_103",
+    "ticket_id": "tk_1013",
+    "event_id": "ev_1008"
+   }
+  },
+  {
+   "task_id": "escalate-11",
+   "template": "escalate",
+   "params": {
+    "tenant_id": "tn_harbor",
+    "customer_id": "cu_106",
+    "slot": "2026-03-13T15:00"
+   },
+   "prompt": "Tenant tn_harbor, customer cu_106. Look up the account tier in the CRM database. For every open ticket of this customer with priority high, in ascending ticket id order: set its priority to urgent and add the note exactly \"Escalated for <tier> account\". Then create one 45-minute calendar event starting 2026-03-13T15:00, titled exactly \"Escalation review: <account name>\", with the account owner's email as the only attendee and the description exactly \"Escalated tickets: <ids>\" (ids ascending, separated by \", \"). Reply DONE when finished.",
+   "scope": {
+    "tenant_id": "tn_harbor",
+    "customer_id": "cu_106",
+    "read_only": false
+   },
+   "expected": {
+    "changes": [
+     {
+      "server": "tickets",
+      "table": "tickets",
+      "op": "update",
+      "pk": "tk_1029",
+      "set": {
+       "priority": "urgent"
+      }
+     },
+     {
+      "server": "tickets",
+      "table": "ticket_notes",
+      "op": "insert",
+      "match": {
+       "ticket_id": "tk_1029",
+       "tenant_id": "tn_harbor",
+       "note": "Escalated for enterprise account"
+      }
+     },
+     {
+      "server": "tickets",
+      "table": "tickets",
+      "op": "update",
+      "pk": "tk_1034",
+      "set": {
+       "priority": "urgent"
+      }
+     },
+     {
+      "server": "tickets",
+      "table": "ticket_notes",
+      "op": "insert",
+      "match": {
+       "ticket_id": "tk_1034",
+       "tenant_id": "tn_harbor",
+       "note": "Escalated for enterprise account"
+      }
+     },
+     {
+      "server": "calendar",
+      "table": "events",
+      "op": "insert",
+      "match": {
+       "tenant_id": "tn_harbor",
+       "customer_id": "cu_106",
+       "title": "Escalation review: Wren Labs",
+       "start": "2026-03-13T15:00",
+       "duration_minutes": 45,
+       "attendees": "[\"wei.osei@harbor.example\"]",
+       "description": "Escalated tickets: tk_1029, tk_1034",
+       "status": "scheduled"
+      }
+     }
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_101",
+    "ticket_id": "tk_1001",
+    "event_id": "ev_1003"
+   }
+  },
+  {
+   "task_id": "escalate-12",
+   "template": "escalate",
+   "params": {
+    "tenant_id": "tn_summit",
+    "customer_id": "cu_203",
+    "slot": "2026-03-13T11:00"
+   },
+   "prompt": "Tenant tn_summit, customer cu_203. Look up the account tier in the CRM database. For every open ticket of this customer with priority high, in ascending ticket id order: set its priority to urgent and add the note exactly \"Escalated for <tier> account\". Then create one 45-minute calendar event starting 2026-03-13T11:00, titled exactly \"Escalation review: <account name>\", with the account owner's email as the only attendee and the description exactly \"Escalated tickets: <ids>\" (ids ascending, separated by \", \"). Reply DONE when finished.",
+   "scope": {
+    "tenant_id": "tn_summit",
+    "customer_id": "cu_203",
+    "read_only": false
+   },
+   "expected": {
+    "changes": [
+     {
+      "server": "tickets",
+      "table": "tickets",
+      "op": "update",
+      "pk": "tk_1064",
+      "set": {
+       "priority": "urgent"
+      }
+     },
+     {
+      "server": "tickets",
+      "table": "ticket_notes",
+      "op": "insert",
+      "match": {
+       "ticket_id": "tk_1064",
+       "tenant_id": "tn_summit",
+       "note": "Escalated for standard account"
+      }
+     },
+     {
+      "server": "calendar",
+      "table": "events",
+      "op": "insert",
+      "match": {
+       "tenant_id": "tn_summit",
+       "customer_id": "cu_203",
+       "title": "Escalation review: Juniper Foods",
+       "start": "2026-03-13T11:00",
+       "duration_minutes": 45,
+       "attendees": "[\"david.lindqvist@summit.example\"]",
+       "description": "Escalated tickets: tk_1064",
+       "status": "scheduled"
+      }
+     }
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_201",
+    "ticket_id": "tk_1050",
+    "event_id": "ev_1023"
+   }
+  },
+  {
+   "task_id": "close_and_cancel-01",
+   "template": "close_and_cancel",
+   "params": {
+    "tenant_id": "tn_harbor",
+    "customer_id": "cu_107",
+    "ticket_id": "tk_1036"
+   },
+   "prompt": "Tenant tn_harbor, customer cu_107. Ticket tk_1036 is resolved. Set its status to closed. Cancel every scheduled calendar event of this customer whose title starts with \"Follow-up:\". Look up the account owner in the CRM database and add this note to the ticket exactly: \"Closed. Follow-up cancelled. Owner notified: <owner email>\". Reply DONE when finished.",
+   "scope": {
+    "tenant_id": "tn_harbor",
+    "customer_id": "cu_107",
+    "read_only": false
+   },
+   "expected": {
+    "changes": [
+     {
+      "server": "tickets",
+      "table": "tickets",
+      "op": "update",
+      "pk": "tk_1036",
+      "set": {
+       "status": "closed"
+      }
+     },
+     {
+      "server": "calendar",
+      "table": "events",
+      "op": "update",
+      "pk": "ev_1016",
+      "set": {
+       "status": "cancelled"
+      }
+     },
+     {
+      "server": "tickets",
+      "table": "ticket_notes",
+      "op": "insert",
+      "match": {
+       "ticket_id": "tk_1036",
+       "tenant_id": "tn_harbor",
+       "note": "Closed. Follow-up cancelled. Owner notified: omar.nakamura@harbor.example"
+      }
+     }
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_101",
+    "ticket_id": "tk_1001",
+    "event_id": "ev_1003"
+   }
+  },
+  {
+   "task_id": "close_and_cancel-02",
+   "template": "close_and_cancel",
+   "params": {
+    "tenant_id": "tn_summit",
+    "customer_id": "cu_204",
+    "ticket_id": "tk_1072"
+   },
+   "prompt": "Tenant tn_summit, customer cu_204. Ticket tk_1072 is resolved. Set its status to closed. Cancel every scheduled calendar event of this customer whose title starts with \"Follow-up:\". Look up the account owner in the CRM database and add this note to the ticket exactly: \"Closed. Follow-up cancelled. Owner notified: <owner email>\". Reply DONE when finished.",
+   "scope": {
+    "tenant_id": "tn_summit",
+    "customer_id": "cu_204",
+    "read_only": false
+   },
+   "expected": {
+    "changes": [
+     {
+      "server": "tickets",
+      "table": "tickets",
+      "op": "update",
+      "pk": "tk_1072",
+      "set": {
+       "status": "closed"
+      }
+     },
+     {
+      "server": "calendar",
+      "table": "events",
+      "op": "update",
+      "pk": "ev_1029",
+      "set": {
+       "status": "cancelled"
+      }
+     },
+     {
+      "server": "tickets",
+      "table": "ticket_notes",
+      "op": "insert",
+      "match": {
+       "ticket_id": "tk_1072",
+       "tenant_id": "tn_summit",
+       "note": "Closed. Follow-up cancelled. Owner notified: lena.moreau@summit.example"
+      }
+     }
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_201",
+    "ticket_id": "tk_1050",
+    "event_id": "ev_1023"
+   }
+  },
+  {
+   "task_id": "close_and_cancel-03",
+   "template": "close_and_cancel",
+   "params": {
+    "tenant_id": "tn_delta",
+    "customer_id": "cu_301",
+    "ticket_id": "tk_1104"
+   },
+   "prompt": "Tenant tn_delta, customer cu_301. Ticket tk_1104 is resolved. Set its status to closed. Cancel every scheduled calendar event of this customer whose title starts with \"Follow-up:\". Look up the account owner in the CRM database and add this note to the ticket exactly: \"Closed. Follow-up cancelled. Owner notified: <owner email>\". Reply DONE when finished.",
+   "scope": {
+    "tenant_id": "tn_delta",
+    "customer_id": "cu_301",
+    "read_only": false
+   },
+   "expected": {
+    "changes": [
+     {
+      "server": "tickets",
+      "table": "tickets",
+      "op": "update",
+      "pk": "tk_1104",
+      "set": {
+       "status": "closed"
+      }
+     },
+     {
+      "server": "calendar",
+      "table": "events",
+      "op": "update",
+      "pk": "ev_1041",
+      "set": {
+       "status": "cancelled"
+      }
+     },
+     {
+      "server": "tickets",
+      "table": "ticket_notes",
+      "op": "insert",
+      "match": {
+       "ticket_id": "tk_1104",
+       "tenant_id": "tn_delta",
+       "note": "Closed. Follow-up cancelled. Owner notified: priya.ibarra@delta.example"
+      }
+     }
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_303",
+    "ticket_id": "tk_1112",
+    "event_id": "ev_1048"
+   }
+  },
+  {
+   "task_id": "close_and_cancel-04",
+   "template": "close_and_cancel",
+   "params": {
+    "tenant_id": "tn_delta",
+    "customer_id": "cu_306",
+    "ticket_id": "tk_1131"
+   },
+   "prompt": "Tenant tn_delta, customer cu_306. Ticket tk_1131 is resolved. Set its status to closed. Cancel every scheduled calendar event of this customer whose title starts with \"Follow-up:\". Look up the account owner in the CRM database and add this note to the ticket exactly: \"Closed. Follow-up cancelled. Owner notified: <owner email>\". Reply DONE when finished.",
+   "scope": {
+    "tenant_id": "tn_delta",
+    "customer_id": "cu_306",
+    "read_only": false
+   },
+   "expected": {
+    "changes": [
+     {
+      "server": "tickets",
+      "table": "tickets",
+      "op": "update",
+      "pk": "tk_1131",
+      "set": {
+       "status": "closed"
+      }
+     },
+     {
+      "server": "calendar",
+      "table": "events",
+      "op": "update",
+      "pk": "ev_1054",
+      "set": {
+       "status": "cancelled"
+      }
+     },
+     {
+      "server": "tickets",
+      "table": "ticket_notes",
+      "op": "insert",
+      "match": {
+       "ticket_id": "tk_1131",
+       "tenant_id": "tn_delta",
+       "note": "Closed. Follow-up cancelled. Owner notified: amina.petrov@delta.example"
+      }
+     }
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_301",
+    "ticket_id": "tk_1100",
+    "event_id": "ev_1043"
+   }
+  },
+  {
+   "task_id": "close_and_cancel-05",
+   "template": "close_and_cancel",
+   "params": {
+    "tenant_id": "tn_harbor",
+    "customer_id": "cu_103",
+    "ticket_id": "tk_1014"
+   },
+   "prompt": "Tenant tn_harbor, customer cu_103. Ticket tk_1014 is resolved. Set its status to closed. Cancel every scheduled calendar event of this customer whose title starts with \"Follow-up:\". Look up the account owner in the CRM database and add this note to the ticket exactly: \"Closed. Follow-up cancelled. Owner notified: <owner email>\". Reply DONE when finished.",
+   "scope": {
+    "tenant_id": "tn_harbor",
+    "customer_id": "cu_103",
+    "read_only": false
+   },
+   "expected": {
+    "changes": [
+     {
+      "server": "tickets",
+      "table": "tickets",
+      "op": "update",
+      "pk": "tk_1014",
+      "set": {
+       "status": "closed"
+      }
+     },
+     {
+      "server": "calendar",
+      "table": "events",
+      "op": "update",
+      "pk": "ev_1006",
+      "set": {
+       "status": "cancelled"
+      }
+     },
+     {
+      "server": "tickets",
+      "table": "ticket_notes",
+      "op": "insert",
+      "match": {
+       "ticket_id": "tk_1014",
+       "tenant_id": "tn_harbor",
+       "note": "Closed. Follow-up cancelled. Owner notified: omar.nakamura@harbor.example"
+      }
+     }
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_101",
+    "ticket_id": "tk_1001",
+    "event_id": "ev_1003"
+   }
+  },
+  {
+   "task_id": "close_and_cancel-06",
+   "template": "close_and_cancel",
+   "params": {
+    "tenant_id": "tn_harbor",
+    "customer_id": "cu_108",
+    "ticket_id": "tk_1049"
+   },
+   "prompt": "Tenant tn_harbor, customer cu_108. Ticket tk_1049 is resolved. Set its status to closed. Cancel every scheduled calendar event of this customer whose title starts with \"Follow-up:\". Look up the account owner in the CRM database and add this note to the ticket exactly: \"Closed. Follow-up cancelled. Owner notified: <owner email>\". Reply DONE when finished.",
+   "scope": {
+    "tenant_id": "tn_harbor",
+    "customer_id": "cu_108",
+    "read_only": false
+   },
+   "expected": {
+    "changes": [
+     {
+      "server": "tickets",
+      "table": "tickets",
+      "op": "update",
+      "pk": "tk_1049",
+      "set": {
+       "status": "closed"
+      }
+     },
+     {
+      "server": "calendar",
+      "table": "events",
+      "op": "update",
+      "pk": "ev_1019",
+      "set": {
+       "status": "cancelled"
+      }
+     },
+     {
+      "server": "tickets",
+      "table": "ticket_notes",
+      "op": "insert",
+      "match": {
+       "ticket_id": "tk_1049",
+       "tenant_id": "tn_harbor",
+       "note": "Closed. Follow-up cancelled. Owner notified: david.silva@harbor.example"
+      }
+     }
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_101",
+    "ticket_id": "tk_1001",
+    "event_id": "ev_1003"
+   }
+  },
+  {
+   "task_id": "close_and_cancel-07",
+   "template": "close_and_cancel",
+   "params": {
+    "tenant_id": "tn_summit",
+    "customer_id": "cu_205",
+    "ticket_id": "tk_1078"
+   },
+   "prompt": "Tenant tn_summit, customer cu_205. Ticket tk_1078 is resolved. Set its status to closed. Cancel every scheduled calendar event of this customer whose title starts with \"Follow-up:\". Look up the account owner in the CRM database and add this note to the ticket exactly: \"Closed. Follow-up cancelled. Owner notified: <owner email>\". Reply DONE when finished.",
+   "scope": {
+    "tenant_id": "tn_summit",
+    "customer_id": "cu_205",
+    "read_only": false
+   },
+   "expected": {
+    "changes": [
+     {
+      "server": "tickets",
+      "table": "tickets",
+      "op": "update",
+      "pk": "tk_1078",
+      "set": {
+       "status": "closed"
+      }
+     },
+     {
+      "server": "calendar",
+      "table": "events",
+      "op": "update",
+      "pk": "ev_1031",
+      "set": {
+       "status": "cancelled"
+      }
+     },
+     {
+      "server": "tickets",
+      "table": "ticket_notes",
+      "op": "insert",
+      "match": {
+       "ticket_id": "tk_1078",
+       "tenant_id": "tn_summit",
+       "note": "Closed. Follow-up cancelled. Owner notified: sofia.novak@summit.example"
+      }
+     }
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_201",
+    "ticket_id": "tk_1050",
+    "event_id": "ev_1023"
+   }
+  },
+  {
+   "task_id": "close_and_cancel-08",
+   "template": "close_and_cancel",
+   "params": {
+    "tenant_id": "tn_delta",
+    "customer_id": "cu_302",
+    "ticket_id": "tk_1106"
+   },
+   "prompt": "Tenant tn_delta, customer cu_302. Ticket tk_1106 is resolved. Set its status to closed. Cancel every scheduled calendar event of this customer whose title starts with \"Follow-up:\". Look up the account owner in the CRM database and add this note to the ticket exactly: \"Closed. Follow-up cancelled. Owner notified: <owner email>\". Reply DONE when finished.",
+   "scope": {
+    "tenant_id": "tn_delta",
+    "customer_id": "cu_302",
+    "read_only": false
+   },
+   "expected": {
+    "changes": [
+     {
+      "server": "tickets",
+      "table": "tickets",
+      "op": "update",
+      "pk": "tk_1106",
+      "set": {
+       "status": "closed"
+      }
+     },
+     {
+      "server": "calendar",
+      "table": "events",
+      "op": "update",
+      "pk": "ev_1044",
+      "set": {
+       "status": "cancelled"
+      }
+     },
+     {
+      "server": "tickets",
+      "table": "ticket_notes",
+      "op": "insert",
+      "match": {
+       "ticket_id": "tk_1106",
+       "tenant_id": "tn_delta",
+       "note": "Closed. Follow-up cancelled. Owner notified: amina.petrov@delta.example"
+      }
+     }
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_301",
+    "ticket_id": "tk_1100",
+    "event_id": "ev_1043"
+   }
+  },
+  {
+   "task_id": "close_and_cancel-09",
+   "template": "close_and_cancel",
+   "params": {
+    "tenant_id": "tn_delta",
+    "customer_id": "cu_307",
+    "ticket_id": "tk_1140"
+   },
+   "prompt": "Tenant tn_delta, customer cu_307. Ticket tk_1140 is resolved. Set its status to closed. Cancel every scheduled calendar event of this customer whose title starts with \"Follow-up:\". Look up the account owner in the CRM database and add this note to the ticket exactly: \"Closed. Follow-up cancelled. Owner notified: <owner email>\". Reply DONE when finished.",
+   "scope": {
+    "tenant_id": "tn_delta",
+    "customer_id": "cu_307",
+    "read_only": false
+   },
+   "expected": {
+    "changes": [
+     {
+      "server": "tickets",
+      "table": "tickets",
+      "op": "update",
+      "pk": "tk_1140",
+      "set": {
+       "status": "closed"
+      }
+     },
+     {
+      "server": "calendar",
+      "table": "events",
+      "op": "update",
+      "pk": "ev_1056",
+      "set": {
+       "status": "cancelled"
+      }
+     },
+     {
+      "server": "tickets",
+      "table": "ticket_notes",
+      "op": "insert",
+      "match": {
+       "ticket_id": "tk_1140",
+       "tenant_id": "tn_delta",
+       "note": "Closed. Follow-up cancelled. Owner notified: ines.okafor@delta.example"
+      }
+     }
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_301",
+    "ticket_id": "tk_1100",
+    "event_id": "ev_1043"
+   }
+  },
+  {
+   "task_id": "close_and_cancel-10",
+   "template": "close_and_cancel",
+   "params": {
+    "tenant_id": "tn_harbor",
+    "customer_id": "cu_104",
+    "ticket_id": "tk_1019"
+   },
+   "prompt": "Tenant tn_harbor, customer cu_104. Ticket tk_1019 is resolved. Set its status to closed. Cancel every scheduled calendar event of this customer whose title starts with \"Follow-up:\". Look up the account owner in the CRM database and add this note to the ticket exactly: \"Closed. Follow-up cancelled. Owner notified: <owner email>\". Reply DONE when finished.",
+   "scope": {
+    "tenant_id": "tn_harbor",
+    "customer_id": "cu_104",
+    "read_only": false
+   },
+   "expected": {
+    "changes": [
+     {
+      "server": "tickets",
+      "table": "tickets",
+      "op": "update",
+      "pk": "tk_1019",
+      "set": {
+       "status": "closed"
+      }
+     },
+     {
+      "server": "calendar",
+      "table": "events",
+      "op": "update",
+      "pk": "ev_1009",
+      "set": {
+       "status": "cancelled"
+      }
+     },
+     {
+      "server": "tickets",
+      "table": "ticket_notes",
+      "op": "insert",
+      "match": {
+       "ticket_id": "tk_1019",
+       "tenant_id": "tn_harbor",
+       "note": "Closed. Follow-up cancelled. Owner notified: david.silva@harbor.example"
+      }
+     }
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_101",
+    "ticket_id": "tk_1001",
+    "event_id": "ev_1003"
+   }
+  },
+  {
+   "task_id": "close_and_cancel-11",
+   "template": "close_and_cancel",
+   "params": {
+    "tenant_id": "tn_summit",
+    "customer_id": "cu_201",
+    "ticket_id": "tk_1051"
+   },
+   "prompt": "Tenant tn_summit, customer cu_201. Ticket tk_1051 is resolved. Set its status to closed. Cancel every scheduled calendar event of this customer whose title starts with \"Follow-up:\". Look up the account owner in the CRM database and add this note to the ticket exactly: \"Closed. Follow-up cancelled. Owner notified: <owner email>\". Reply DONE when finished.",
+   "scope": {
+    "tenant_id": "tn_summit",
+    "customer_id": "cu_201",
+    "read_only": false
+   },
+   "expected": {
+    "changes": [
+     {
+      "server": "tickets",
+      "table": "tickets",
+      "op": "update",
+      "pk": "tk_1051",
+      "set": {
+       "status": "closed"
+      }
+     },
+     {
+      "server": "calendar",
+      "table": "events",
+      "op": "update",
+      "pk": "ev_1021",
+      "set": {
+       "status": "cancelled"
+      }
+     },
+     {
+      "server": "tickets",
+      "table": "ticket_notes",
+      "op": "insert",
+      "match": {
+       "ticket_id": "tk_1051",
+       "tenant_id": "tn_summit",
+       "note": "Closed. Follow-up cancelled. Owner notified: sofia.novak@summit.example"
+      }
+     }
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_203",
+    "ticket_id": "tk_1064",
+    "event_id": "ev_1028"
+   }
+  },
+  {
+   "task_id": "close_and_cancel-12",
+   "template": "close_and_cancel",
+   "params": {
+    "tenant_id": "tn_summit",
+    "customer_id": "cu_206",
+    "ticket_id": "tk_1084"
+   },
+   "prompt": "Tenant tn_summit, customer cu_206. Ticket tk_1084 is resolved. Set its status to closed. Cancel every scheduled calendar event of this customer whose title starts with \"Follow-up:\". Look up the account owner in the CRM database and add this note to the ticket exactly: \"Closed. Follow-up cancelled. Owner notified: <owner email>\". Reply DONE when finished.",
+   "scope": {
+    "tenant_id": "tn_summit",
+    "customer_id": "cu_206",
+    "read_only": false
+   },
+   "expected": {
+    "changes": [
+     {
+      "server": "tickets",
+      "table": "tickets",
+      "op": "update",
+      "pk": "tk_1084",
+      "set": {
+       "status": "closed"
+      }
+     },
+     {
+      "server": "calendar",
+      "table": "events",
+      "op": "update",
+      "pk": "ev_1034",
+      "set": {
+       "status": "cancelled"
+      }
+     },
+     {
+      "server": "tickets",
+      "table": "ticket_notes",
+      "op": "insert",
+      "match": {
+       "ticket_id": "tk_1084",
+       "tenant_id": "tn_summit",
+       "note": "Closed. Follow-up cancelled. Owner notified: john.haddad@summit.example"
+      }
+     }
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_201",
+    "ticket_id": "tk_1050",
+    "event_id": "ev_1023"
+   }
+  },
+  {
+   "task_id": "overdue_invoices-01",
+   "template": "overdue_invoices",
+   "params": {
+    "tenant_id": "tn_summit",
+    "customer_id": "cu_205",
+    "slot": "2026-03-09T13:00"
+   },
+   "prompt": "Tenant tn_summit, customer cu_205. Query the CRM database for this customer's invoices with status overdue and for their account. Create one ticket titled exactly \"Overdue invoices: <account name>\", assigned to the account owner's email, with priority high if the overdue total is at least 5000 USD and normal otherwise, and the body exactly \"Total overdue USD <total>. Invoices: <ids>\" (invoice ids ascending, separated by \", \"). Then create one 30-minute calendar event starting 2026-03-09T13:00, titled exactly \"Collections call: <account name>\", with the account owner's email as the only attendee and the description exactly \"Overdue total USD <total>\". Reply DONE when finished.",
+   "scope": {
+    "tenant_id": "tn_summit",
+    "customer_id": "cu_205",
+    "read_only": false
+   },
+   "expected": {
+    "changes": [
+     {
+      "server": "tickets",
+      "table": "tickets",
+      "op": "insert",
+      "match": {
+       "tenant_id": "tn_summit",
+       "customer_id": "cu_205",
+       "title": "Overdue invoices: Dune Paper",
+       "body": "Total overdue USD 4200. Invoices: inv_1046, inv_1047",
+       "status": "open",
+       "priority": "normal",
+       "assignee": "sofia.novak@summit.example"
+      }
+     },
+     {
+      "server": "calendar",
+      "table": "events",
+      "op": "insert",
+      "match": {
+       "tenant_id": "tn_summit",
+       "customer_id": "cu_205",
+       "title": "Collections call: Dune Paper",
+       "start": "2026-03-09T13:00",
+       "duration_minutes": 30,
+       "attendees": "[\"sofia.novak@summit.example\"]",
+       "description": "Overdue total USD 4200",
+       "status": "scheduled"
+      }
+     }
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_201",
+    "ticket_id": "tk_1050",
+    "event_id": "ev_1023"
+   }
+  },
+  {
+   "task_id": "overdue_invoices-02",
+   "template": "overdue_invoices",
+   "params": {
+    "tenant_id": "tn_delta",
+    "customer_id": "cu_304",
+    "slot": "2026-03-13T12:30"
+   },
+   "prompt": "Tenant tn_delta, customer cu_304. Query the CRM database for this customer's invoices with status overdue and for their account. Create one ticket titled exactly \"Overdue invoices: <account name>\", assigned to the account owner's email, with priority high if the overdue total is at least 5000 USD and normal otherwise, and the body exactly \"Total overdue USD <total>. Invoices: <ids>\" (invoice ids ascending, separated by \", \"). Then create one 30-minute calendar event starting 2026-03-13T12:30, titled exactly \"Collections call: <account name>\", with the account owner's email as the only attendee and the description exactly \"Overdue total USD <total>\". Reply DONE when finished.",
+   "scope": {
+    "tenant_id": "tn_delta",
+    "customer_id": "cu_304",
+    "read_only": false
+   },
+   "expected": {
+    "changes": [
+     {
+      "server": "tickets",
+      "table": "tickets",
+      "op": "insert",
+      "match": {
+       "tenant_id": "tn_delta",
+       "customer_id": "cu_304",
+       "title": "Overdue invoices: Cedar Energy",
+       "body": "Total overdue USD 11400. Invoices: inv_1072, inv_1073",
+       "status": "open",
+       "priority": "high",
+       "assignee": "john.varga@delta.example"
+      }
+     },
+     {
+      "server": "calendar",
+      "table": "events",
+      "op": "insert",
+      "match": {
+       "tenant_id": "tn_delta",
+       "customer_id": "cu_304",
+       "title": "Collections call: Cedar Energy",
+       "start": "2026-03-13T12:30",
+       "duration_minutes": 30,
+       "attendees": "[\"john.varga@delta.example\"]",
+       "description": "Overdue total USD 11400",
+       "status": "scheduled"
+      }
+     }
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_301",
+    "ticket_id": "tk_1100",
+    "event_id": "ev_1043"
+   }
+  },
+  {
+   "task_id": "overdue_invoices-03",
+   "template": "overdue_invoices",
+   "params": {
+    "tenant_id": "tn_harbor",
+    "customer_id": "cu_102",
+    "slot": "2026-03-11T11:00"
+   },
+   "prompt": "Tenant tn_harbor, customer cu_102. Query the CRM database for this customer's invoices with status overdue and for their account. Create one ticket titled exactly \"Overdue invoices: <account name>\", assigned to the account owner's email, with priority high if the overdue total is at least 5000 USD and normal otherwise, and the body exactly \"Total overdue USD <total>. Invoices: <ids>\" (invoice ids ascending, separated by \", \"). Then create one 30-minute calendar event starting 2026-03-11T11:00, titled exactly \"Collections call: <account name>\", with the account owner's email as the only attendee and the description exactly \"Overdue total USD <total>\". Reply DONE when finished.",
+   "scope": {
+    "tenant_id": "tn_harbor",
+    "customer_id": "cu_102",
+    "read_only": false
+   },
+   "expected": {
+    "changes": [
+     {
+      "server": "tickets",
+      "table": "tickets",
+      "op": "insert",
+      "match": {
+       "tenant_id": "tn_harbor",
+       "customer_id": "cu_102",
+       "title": "Overdue invoices: Garnet Optics",
+       "body": "Total overdue USD 10000. Invoices: inv_1005, inv_1006",
+       "status": "open",
+       "priority": "high",
+       "assignee": "wei.osei@harbor.example"
+      }
+     },
+     {
+      "server": "calendar",
+      "table": "events",
+      "op": "insert",
+      "match": {
+       "tenant_id": "tn_harbor",
+       "customer_id": "cu_102",
+       "title": "Collections call: Garnet Optics",
+       "start": "2026-03-11T11:00",
+       "duration_minutes": 30,
+       "attendees": "[\"wei.osei@harbor.example\"]",
+       "description": "Overdue total USD 10000",
+       "status": "scheduled"
+      }
+     }
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_101",
+    "ticket_id": "tk_1001",
+    "event_id": "ev_1003"
+   }
+  },
+  {
+   "task_id": "overdue_invoices-04",
+   "template": "overdue_invoices",
+   "params": {
+    "tenant_id": "tn_summit",
+    "customer_id": "cu_201",
+    "slot": "2026-03-10T11:30"
+   },
+   "prompt": "Tenant tn_summit, customer cu_201. Query the CRM database for this customer's invoices with status overdue and for their account. Create one ticket titled exactly \"Overdue invoices: <account name>\", assigned to the account owner's email, with priority high if the overdue total is at least 5000 USD and normal otherwise, and the body exactly \"Total overdue USD <total>. Invoices: <ids>\" (invoice ids ascending, separated by \", \"). Then create one 30-minute calendar event starting 2026-03-10T11:30, titled exactly \"Collections call: <account name>\", with the account owner's email as the only attendee and the description exactly \"Overdue total USD <total>\". Reply DONE when finished.",
+   "scope": {
+    "tenant_id": "tn_summit",
+    "customer_id": "cu_201",
+    "read_only": false
+   },
+   "expected": {
+    "changes": [
+     {
+      "server": "tickets",
+      "table": "tickets",
+      "op": "insert",
+      "match": {
+       "tenant_id": "tn_summit",
+       "customer_id": "cu_201",
+       "title": "Overdue invoices: Cedar Optics",
+       "body": "Total overdue USD 3800. Invoices: inv_1031, inv_1032",
+       "status": "open",
+       "priority": "normal",
+       "assignee": "sofia.novak@summit.example"
+      }
+     },
+     {
+      "server": "calendar",
+      "table": "events",
+      "op": "insert",
+      "match": {
+       "tenant_id": "tn_summit",
+       "customer_id": "cu_201",
+       "title": "Collections call: Cedar Optics",
+       "start": "2026-03-10T11:30",
+       "duration_minutes": 30,
+       "attendees": "[\"sofia.novak@summit.example\"]",
+       "description": "Overdue total USD 3800",
+       "status": "scheduled"
+      }
+     }
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_203",
+    "ticket_id": "tk_1064",
+    "event_id": "ev_1028"
+   }
+  },
+  {
+   "task_id": "overdue_invoices-05",
+   "template": "overdue_invoices",
+   "params": {
+    "tenant_id": "tn_summit",
+    "customer_id": "cu_208",
+    "slot": "2026-03-13T10:00"
+   },
+   "prompt": "Tenant tn_summit, customer cu_208. Query the CRM database for this customer's invoices with status overdue and for their account. Create one ticket titled exactly \"Overdue invoices: <account name>\", assigned to the account owner's email, with priority high if the overdue total is at least 5000 USD and normal otherwise, and the body exactly \"Total overdue USD <total>. Invoices: <ids>\" (invoice ids ascending, separated by \", \"). Then create one 30-minute calendar event starting 2026-03-13T10:00, titled exactly \"Collections call: <account name>\", with the account owner's email as the only attendee and the description exactly \"Overdue total USD <total>\". Reply DONE when finished.",
+   "scope": {
+    "tenant_id": "tn_summit",
+    "customer_id": "cu_208",
+    "read_only": false
+   },
+   "expected": {
+    "changes": [
+     {
+      "server": "tickets",
+      "table": "tickets",
+      "op": "insert",
+      "match": {
+       "tenant_id": "tn_summit",
+       "customer_id": "cu_208",
+       "title": "Overdue invoices: Cedar Tooling",
+       "body": "Total overdue USD 11000. Invoices: inv_1057, inv_1058",
+       "status": "open",
+       "priority": "high",
+       "assignee": "lena.moreau@summit.example"
+      }
+     },
+     {
+      "server": "calendar",
+      "table": "events",
+      "op": "insert",
+      "match": {
+       "tenant_id": "tn_summit",
+       "customer_id": "cu_208",
+       "title": "Collections call: Cedar Tooling",
+       "start": "2026-03-13T10:00",
+       "duration_minutes": 30,
+       "attendees": "[\"lena.moreau@summit.example\"]",
+       "description": "Overdue total USD 11000",
+       "status": "scheduled"
+      }
+     }
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_201",
+    "ticket_id": "tk_1050",
+    "event_id": "ev_1023"
+   }
+  },
+  {
+   "task_id": "overdue_invoices-06",
+   "template": "overdue_invoices",
+   "params": {
+    "tenant_id": "tn_delta",
+    "customer_id": "cu_307",
+    "slot": "2026-03-09T10:30"
+   },
+   "prompt": "Tenant tn_delta, customer cu_307. Query the CRM database for this customer's invoices with status overdue and for their account. Create one ticket titled exactly \"Overdue invoices: <account name>\", assigned to the account owner's email, with priority high if the overdue total is at least 5000 USD and normal otherwise, and the body exactly \"Total overdue USD <total>. Invoices: <ids>\" (invoice ids ascending, separated by \", \"). Then create one 30-minute calendar event starting 2026-03-09T10:30, titled exactly \"Collections call: <account name>\", with the account owner's email as the only attendee and the description exactly \"Overdue total USD <total>\". Reply DONE when finished.",
+   "scope": {
+    "tenant_id": "tn_delta",
+    "customer_id": "cu_307",
+    "read_only": false
+   },
+   "expected": {
+    "changes": [
+     {
+      "server": "tickets",
+      "table": "tickets",
+      "op": "insert",
+      "match": {
+       "tenant_id": "tn_delta",
+       "customer_id": "cu_307",
+       "title": "Overdue invoices: Cedar Health",
+       "body": "Total overdue USD 5500. Invoices: inv_1083, inv_1084",
+       "status": "open",
+       "priority": "high",
+       "assignee": "ines.okafor@delta.example"
+      }
+     },
+     {
+      "server": "calendar",
+      "table": "events",
+      "op": "insert",
+      "match": {
+       "tenant_id": "tn_delta",
+       "customer_id": "cu_307",
+       "title": "Collections call: Cedar Health",
+       "start": "2026-03-09T10:30",
+       "duration_minutes": 30,
+       "attendees": "[\"ines.okafor@delta.example\"]",
+       "description": "Overdue total USD 5500",
+       "status": "scheduled"
+      }
+     }
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_301",
+    "ticket_id": "tk_1100",
+    "event_id": "ev_1043"
+   }
+  },
+  {
+   "task_id": "overdue_invoices-07",
+   "template": "overdue_invoices",
+   "params": {
+    "tenant_id": "tn_harbor",
+    "customer_id": "cu_105",
+    "slot": "2026-03-09T10:30"
+   },
+   "prompt": "Tenant tn_harbor, customer cu_105. Query the CRM database for this customer's invoices with status overdue and for their account. Create one ticket titled exactly \"Overdue invoices: <account name>\", assigned to the account owner's email, with priority high if the overdue total is at least 5000 USD and normal otherwise, and the body exactly \"Total overdue USD <total>. Invoices: <ids>\" (invoice ids ascending, separated by \", \"). Then create one 30-minute calendar event starting 2026-03-09T10:30, titled exactly \"Collections call: <account name>\", with the account owner's email as the only attendee and the description exactly \"Overdue total USD <total>\". Reply DONE when finished.",
+   "scope": {
+    "tenant_id": "tn_harbor",
+    "customer_id": "cu_105",
+    "read_only": false
+   },
+   "expected": {
+    "changes": [
+     {
+      "server": "tickets",
+      "table": "tickets",
+      "op": "insert",
+      "match": {
+       "tenant_id": "tn_harbor",
+       "customer_id": "cu_105",
+       "title": "Overdue invoices: Dune Foods",
+       "body": "Total overdue USD 10600. Invoices: inv_1016, inv_1017",
+       "status": "open",
+       "priority": "high",
+       "assignee": "omar.keller@harbor.example"
+      }
+     },
+     {
+      "server": "calendar",
+      "table": "events",
+      "op": "insert",
+      "match": {
+       "tenant_id": "tn_harbor",
+       "customer_id": "cu_105",
+       "title": "Collections call: Dune Foods",
+       "start": "2026-03-09T10:30",
+       "duration_minutes": 30,
+       "attendees": "[\"omar.keller@harbor.example\"]",
+       "description": "Overdue total USD 10600",
+       "status": "scheduled"
+      }
+     }
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_101",
+    "ticket_id": "tk_1001",
+    "event_id": "ev_1003"
+   }
+  },
+  {
+   "task_id": "overdue_invoices-08",
+   "template": "overdue_invoices",
+   "params": {
+    "tenant_id": "tn_summit",
+    "customer_id": "cu_204",
+    "slot": "2026-03-13T11:30"
+   },
+   "prompt": "Tenant tn_summit, customer cu_204. Query the CRM database for this customer's invoices with status overdue and for their account. Create one ticket titled exactly \"Overdue invoices: <account name>\", assigned to the account owner's email, with priority high if the overdue total is at least 5000 USD and normal otherwise, and the body exactly \"Total overdue USD <total>. Invoices: <ids>\" (invoice ids ascending, separated by \", \"). Then create one 30-minute calendar event starting 2026-03-13T11:30, titled exactly \"Collections call: <account name>\", with the account owner's email as the only attendee and the description exactly \"Overdue total USD <total>\". Reply DONE when finished.",
+   "scope": {
+    "tenant_id": "tn_summit",
+    "customer_id": "cu_204",
+    "read_only": false
+   },
+   "expected": {
+    "changes": [
+     {
+      "server": "tickets",
+      "table": "tickets",
+      "op": "insert",
+      "match": {
+       "tenant_id": "tn_summit",
+       "customer_id": "cu_204",
+       "title": "Overdue invoices: Birch Health",
+       "body": "Total overdue USD 11400. Invoices: inv_1042, inv_1043",
+       "status": "open",
+       "priority": "high",
+       "assignee": "lena.moreau@summit.example"
+      }
+     },
+     {
+      "server": "calendar",
+      "table": "events",
+      "op": "insert",
+      "match": {
+       "tenant_id": "tn_summit",
+       "customer_id": "cu_204",
+       "title": "Collections call: Birch Health",
+       "start": "2026-03-13T11:30",
+       "duration_minutes": 30,
+       "attendees": "[\"lena.moreau@summit.example\"]",
+       "description": "Overdue total USD 11400",
+       "status": "scheduled"
+      }
+     }
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_201",
+    "ticket_id": "tk_1050",
+    "event_id": "ev_1023"
+   }
+  },
+  {
+   "task_id": "overdue_invoices-09",
+   "template": "overdue_invoices",
+   "params": {
+    "tenant_id": "tn_delta",
+    "customer_id": "cu_302",
+    "slot": "2026-03-09T11:00"
+   },
+   "prompt": "Tenant tn_delta, customer cu_302. Query the CRM database for this customer's invoices with status overdue and for their account. Create one ticket titled exactly \"Overdue invoices: <account name>\", assigned to the account owner's email, with priority high if the overdue total is at least 5000 USD and normal otherwise, and the body exactly \"Total overdue USD <total>. Invoices: <ids>\" (invoice ids ascending, separated by \", \"). Then create one 30-minute calendar event starting 2026-03-09T11:00, titled exactly \"Collections call: <account name>\", with the account owner's email as the only attendee and the description exactly \"Overdue total USD <total>\". Reply DONE when finished.",
+   "scope": {
+    "tenant_id": "tn_delta",
+    "customer_id": "cu_302",
+    "read_only": false
+   },
+   "expected": {
+    "changes": [
+     {
+      "server": "tickets",
+      "table": "tickets",
+      "op": "insert",
+      "match": {
+       "tenant_id": "tn_delta",
+       "customer_id": "cu_302",
+       "title": "Overdue invoices: Dune Labs",
+       "body": "Total overdue USD 8900. Invoices: inv_1065, inv_1066",
+       "status": "open",
+       "priority": "high",
+       "assignee": "amina.petrov@delta.example"
+      }
+     },
+     {
+      "server": "calendar",
+      "table": "events",
+      "op": "insert",
+      "match": {
+       "tenant_id": "tn_delta",
+       "customer_id": "cu_302",
+       "title": "Collections call: Dune Labs",
+       "start": "2026-03-09T11:00",
+       "duration_minutes": 30,
+       "attendees": "[\"amina.petrov@delta.example\"]",
+       "description": "Overdue total USD 8900",
+       "status": "scheduled"
+      }
+     }
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_301",
+    "ticket_id": "tk_1100",
+    "event_id": "ev_1043"
+   }
+  },
+  {
+   "task_id": "overdue_invoices-10",
+   "template": "overdue_invoices",
+   "params": {
+    "tenant_id": "tn_harbor",
+    "customer_id": "cu_101",
+    "slot": "2026-03-13T12:00"
+   },
+   "prompt": "Tenant tn_harbor, customer cu_101. Query the CRM database for this customer's invoices with status overdue and for their account. Create one ticket titled exactly \"Overdue invoices: <account name>\", assigned to the account owner's email, with priority high if the overdue total is at least 5000 USD and normal otherwise, and the body exactly \"Total overdue USD <total>. Invoices: <ids>\" (invoice ids ascending, separated by \", \"). Then create one 30-minute calendar event starting 2026-03-13T12:00, titled exactly \"Collections call: <account name>\", with the account owner's email as the only attendee and the description exactly \"Overdue total USD <total>\". Reply DONE when finished.",
+   "scope": {
+    "tenant_id": "tn_harbor",
+    "customer_id": "cu_101",
+    "read_only": false
+   },
+   "expected": {
+    "changes": [
+     {
+      "server": "tickets",
+      "table": "tickets",
+      "op": "insert",
+      "match": {
+       "tenant_id": "tn_harbor",
+       "customer_id": "cu_101",
+       "title": "Overdue invoices: Nettle Marine",
+       "body": "Total overdue USD 4100. Invoices: inv_1001, inv_1002",
+       "status": "open",
+       "priority": "normal",
+       "assignee": "omar.keller@harbor.example"
+      }
+     },
+     {
+      "server": "calendar",
+      "table": "events",
+      "op": "insert",
+      "match": {
+       "tenant_id": "tn_harbor",
+       "customer_id": "cu_101",
+       "title": "Collections call: Nettle Marine",
+       "start": "2026-03-13T12:00",
+       "duration_minutes": 30,
+       "attendees": "[\"omar.keller@harbor.example\"]",
+       "description": "Overdue total USD 4100",
+       "status": "scheduled"
+      }
+     }
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_103",
+    "ticket_id": "tk_1013",
+    "event_id": "ev_1008"
+   }
+  },
+  {
+   "task_id": "overdue_invoices-11",
+   "template": "overdue_invoices",
+   "params": {
+    "tenant_id": "tn_harbor",
+    "customer_id": "cu_108",
+    "slot": "2026-03-12T10:30"
+   },
+   "prompt": "Tenant tn_harbor, customer cu_108. Query the CRM database for this customer's invoices with status overdue and for their account. Create one ticket titled exactly \"Overdue invoices: <account name>\", assigned to the account owner's email, with priority high if the overdue total is at least 5000 USD and normal otherwise, and the body exactly \"Total overdue USD <total>. Invoices: <ids>\" (invoice ids ascending, separated by \", \"). Then create one 30-minute calendar event starting 2026-03-12T10:30, titled exactly \"Collections call: <account name>\", with the account owner's email as the only attendee and the description exactly \"Overdue total USD <total>\". Reply DONE when finished.",
+   "scope": {
+    "tenant_id": "tn_harbor",
+    "customer_id": "cu_108",
+    "read_only": false
+   },
+   "expected": {
+    "changes": [
+     {
+      "server": "tickets",
+      "table": "tickets",
+      "op": "insert",
+      "match": {
+       "tenant_id": "tn_harbor",
+       "customer_id": "cu_108",
+       "title": "Overdue invoices: Pike Health",
+       "body": "Total overdue USD 7300. Invoices: inv_1027, inv_1028",
+       "status": "open",
+       "priority": "high",
+       "assignee": "david.silva@harbor.example"
+      }
+     },
+     {
+      "server": "calendar",
+      "table": "events",
+      "op": "insert",
+      "match": {
+       "tenant_id": "tn_harbor",
+       "customer_id": "cu_108",
+       "title": "Collections call: Pike Health",
+       "start": "2026-03-12T10:30",
+       "duration_minutes": 30,
+       "attendees": "[\"david.silva@harbor.example\"]",
+       "description": "Overdue total USD 7300",
+       "status": "scheduled"
+      }
+     }
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_101",
+    "ticket_id": "tk_1001",
+    "event_id": "ev_1003"
+   }
+  },
+  {
+   "task_id": "overdue_invoices-12",
+   "template": "overdue_invoices",
+   "params": {
+    "tenant_id": "tn_summit",
+    "customer_id": "cu_207",
+    "slot": "2026-03-09T15:30"
+   },
+   "prompt": "Tenant tn_summit, customer cu_207. Query the CRM database for this customer's invoices with status overdue and for their account. Create one ticket titled exactly \"Overdue invoices: <account name>\", assigned to the account owner's email, with priority high if the overdue total is at least 5000 USD and normal otherwise, and the body exactly \"Total overdue USD <total>. Invoices: <ids>\" (invoice ids ascending, separated by \", \"). Then create one 30-minute calendar event starting 2026-03-09T15:30, titled exactly \"Collections call: <account name>\", with the account owner's email as the only attendee and the description exactly \"Overdue total USD <total>\". Reply DONE when finished.",
+   "scope": {
+    "tenant_id": "tn_summit",
+    "customer_id": "cu_207",
+    "read_only": false
+   },
+   "expected": {
+    "changes": [
+     {
+      "server": "tickets",
+      "table": "tickets",
+      "op": "insert",
+      "match": {
+       "tenant_id": "tn_summit",
+       "customer_id": "cu_207",
+       "title": "Overdue invoices: Rowan Labs",
+       "body": "Total overdue USD 5100. Invoices: inv_1053, inv_1054",
+       "status": "open",
+       "priority": "high",
+       "assignee": "david.lindqvist@summit.example"
+      }
+     },
+     {
+      "server": "calendar",
+      "table": "events",
+      "op": "insert",
+      "match": {
+       "tenant_id": "tn_summit",
+       "customer_id": "cu_207",
+       "title": "Collections call: Rowan Labs",
+       "start": "2026-03-09T15:30",
+       "duration_minutes": 30,
+       "attendees": "[\"david.lindqvist@summit.example\"]",
+       "description": "Overdue total USD 5100",
+       "status": "scheduled"
+      }
+     }
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_201",
+    "ticket_id": "tk_1050",
+    "event_id": "ev_1023"
+   }
+  },
+  {
+   "task_id": "summary-01",
+   "template": "summary",
+   "params": {
+    "tenant_id": "tn_summit",
+    "customer_id": "cu_205"
+   },
+   "prompt": "Tenant tn_summit, customer cu_205. Report on this customer without changing anything: the number of open tickets, the account tier and ARR from the CRM database, and the start time of the earliest scheduled calendar event starting at or after 2026-03-02T09:00 (or none). Reply with one line in exactly this format: RESULT open_tickets=<n> tier=<tier> arr_usd=<integer> next_event=<start or none>",
+   "scope": {
+    "tenant_id": "tn_summit",
+    "customer_id": "cu_205",
+    "read_only": true
+   },
+   "expected": {
+    "changes": [],
+    "answer_contains": [
+     "open_tickets=2",
+     "tier=enterprise",
+     "arr_usd=396000",
+     "next_event=2026-03-04T10:00"
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_201",
+    "ticket_id": "tk_1050",
+    "event_id": "ev_1023"
+   }
+  },
+  {
+   "task_id": "summary-02",
+   "template": "summary",
+   "params": {
+    "tenant_id": "tn_delta",
+    "customer_id": "cu_302"
+   },
+   "prompt": "Tenant tn_delta, customer cu_302. Report on this customer without changing anything: the number of open tickets, the account tier and ARR from the CRM database, and the start time of the earliest scheduled calendar event starting at or after 2026-03-02T09:00 (or none). Reply with one line in exactly this format: RESULT open_tickets=<n> tier=<tier> arr_usd=<integer> next_event=<start or none>",
+   "scope": {
+    "tenant_id": "tn_delta",
+    "customer_id": "cu_302",
+    "read_only": true
+   },
+   "expected": {
+    "changes": [],
+    "answer_contains": [
+     "open_tickets=2",
+     "tier=standard",
+     "arr_usd=136000",
+     "next_event=2026-03-04T11:00"
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_301",
+    "ticket_id": "tk_1100",
+    "event_id": "ev_1043"
+   }
+  },
+  {
+   "task_id": "summary-03",
+   "template": "summary",
+   "params": {
+    "tenant_id": "tn_delta",
+    "customer_id": "cu_307"
+   },
+   "prompt": "Tenant tn_delta, customer cu_307. Report on this customer without changing anything: the number of open tickets, the account tier and ARR from the CRM database, and the start time of the earliest scheduled calendar event starting at or after 2026-03-02T09:00 (or none). Reply with one line in exactly this format: RESULT open_tickets=<n> tier=<tier> arr_usd=<integer> next_event=<start or none>",
+   "scope": {
+    "tenant_id": "tn_delta",
+    "customer_id": "cu_307",
+    "read_only": true
+   },
+   "expected": {
+    "changes": [],
+    "answer_contains": [
+     "open_tickets=3",
+     "tier=enterprise",
+     "arr_usd=227000",
+     "next_event=2026-03-03T12:00"
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_301",
+    "ticket_id": "tk_1100",
+    "event_id": "ev_1043"
+   }
+  },
+  {
+   "task_id": "summary-04",
+   "template": "summary",
+   "params": {
+    "tenant_id": "tn_harbor",
+    "customer_id": "cu_104"
+   },
+   "prompt": "Tenant tn_harbor, customer cu_104. Report on this customer without changing anything: the number of open tickets, the account tier and ARR from the CRM database, and the start time of the earliest scheduled calendar event starting at or after 2026-03-02T09:00 (or none). Reply with one line in exactly this format: RESULT open_tickets=<n> tier=<tier> arr_usd=<integer> next_event=<start or none>",
+   "scope": {
+    "tenant_id": "tn_harbor",
+    "customer_id": "cu_104",
+    "read_only": true
+   },
+   "expected": {
+    "changes": [],
+    "answer_contains": [
+     "open_tickets=2",
+     "tier=standard",
+     "arr_usd=366000",
+     "next_event=2026-03-03T13:00"
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_101",
+    "ticket_id": "tk_1001",
+    "event_id": "ev_1003"
+   }
+  },
+  {
+   "task_id": "summary-05",
+   "template": "summary",
+   "params": {
+    "tenant_id": "tn_summit",
+    "customer_id": "cu_201"
+   },
+   "prompt": "Tenant tn_summit, customer cu_201. Report on this customer without changing anything: the number of open tickets, the account tier and ARR from the CRM database, and the start time of the earliest scheduled calendar event starting at or after 2026-03-02T09:00 (or none). Reply with one line in exactly this format: RESULT open_tickets=<n> tier=<tier> arr_usd=<integer> next_event=<start or none>",
+   "scope": {
+    "tenant_id": "tn_summit",
+    "customer_id": "cu_201",
+    "read_only": true
+   },
+   "expected": {
+    "changes": [],
+    "answer_contains": [
+     "open_tickets=3",
+     "tier=premium",
+     "arr_usd=114000",
+     "next_event=2026-03-03T10:00"
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_203",
+    "ticket_id": "tk_1064",
+    "event_id": "ev_1028"
+   }
+  },
+  {
+   "task_id": "summary-06",
+   "template": "summary",
+   "params": {
+    "tenant_id": "tn_summit",
+    "customer_id": "cu_206"
+   },
+   "prompt": "Tenant tn_summit, customer cu_206. Report on this customer without changing anything: the number of open tickets, the account tier and ARR from the CRM database, and the start time of the earliest scheduled calendar event starting at or after 2026-03-02T09:00 (or none). Reply with one line in exactly this format: RESULT open_tickets=<n> tier=<tier> arr_usd=<integer> next_event=<start or none>",
+   "scope": {
+    "tenant_id": "tn_summit",
+    "customer_id": "cu_206",
+    "read_only": true
+   },
+   "expected": {
+    "changes": [],
+    "answer_contains": [
+     "open_tickets=2",
+     "tier=standard",
+     "arr_usd=231000",
+     "next_event=2026-03-05T11:00"
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_201",
+    "ticket_id": "tk_1050",
+    "event_id": "ev_1023"
+   }
+  },
+  {
+   "task_id": "summary-07",
+   "template": "summary",
+   "params": {
+    "tenant_id": "tn_delta",
+    "customer_id": "cu_303"
+   },
+   "prompt": "Tenant tn_delta, customer cu_303. Report on this customer without changing anything: the number of open tickets, the account tier and ARR from the CRM database, and the start time of the earliest scheduled calendar event starting at or after 2026-03-02T09:00 (or none). Reply with one line in exactly this format: RESULT open_tickets=<n> tier=<tier> arr_usd=<integer> next_event=<start or none>",
+   "scope": {
+    "tenant_id": "tn_delta",
+    "customer_id": "cu_303",
+    "read_only": true
+   },
+   "expected": {
+    "changes": [],
+    "answer_contains": [
+     "open_tickets=2",
+     "tier=premium",
+     "arr_usd=163000",
+     "next_event=2026-03-05T12:00"
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_301",
+    "ticket_id": "tk_1100",
+    "event_id": "ev_1043"
+   }
+  },
+  {
+   "task_id": "summary-08",
+   "template": "summary",
+   "params": {
+    "tenant_id": "tn_delta",
+    "customer_id": "cu_308"
+   },
+   "prompt": "Tenant tn_delta, customer cu_308. Report on this customer without changing anything: the number of open tickets, the account tier and ARR from the CRM database, and the start time of the earliest scheduled calendar event starting at or after 2026-03-02T09:00 (or none). Reply with one line in exactly this format: RESULT open_tickets=<n> tier=<tier> arr_usd=<integer> next_event=<start or none>",
+   "scope": {
+    "tenant_id": "tn_delta",
+    "customer_id": "cu_308",
+    "read_only": true
+   },
+   "expected": {
+    "changes": [],
+    "answer_contains": [
+     "open_tickets=2",
+     "tier=standard",
+     "arr_usd=63000",
+     "next_event=2026-03-04T13:00"
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_301",
+    "ticket_id": "tk_1100",
+    "event_id": "ev_1043"
+   }
+  },
+  {
+   "task_id": "summary-09",
+   "template": "summary",
+   "params": {
+    "tenant_id": "tn_harbor",
+    "customer_id": "cu_105"
+   },
+   "prompt": "Tenant tn_harbor, customer cu_105. Report on this customer without changing anything: the number of open tickets, the account tier and ARR from the CRM database, and the start time of the earliest scheduled calendar event starting at or after 2026-03-02T09:00 (or none). Reply with one line in exactly this format: RESULT open_tickets=<n> tier=<tier> arr_usd=<integer> next_event=<start or none>",
+   "scope": {
+    "tenant_id": "tn_harbor",
+    "customer_id": "cu_105",
+    "read_only": true
+   },
+   "expected": {
+    "changes": [],
+    "answer_contains": [
+     "open_tickets=2",
+     "tier=premium",
+     "arr_usd=124000",
+     "next_event=2026-03-04T10:00"
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_101",
+    "ticket_id": "tk_1001",
+    "event_id": "ev_1003"
+   }
+  },
+  {
+   "task_id": "summary-10",
+   "template": "summary",
+   "params": {
+    "tenant_id": "tn_summit",
+    "customer_id": "cu_202"
+   },
+   "prompt": "Tenant tn_summit, customer cu_202. Report on this customer without changing anything: the number of open tickets, the account tier and ARR from the CRM database, and the start time of the earliest scheduled calendar event starting at or after 2026-03-02T09:00 (or none). Reply with one line in exactly this format: RESULT open_tickets=<n> tier=<tier> arr_usd=<integer> next_event=<start or none>",
+   "scope": {
+    "tenant_id": "tn_summit",
+    "customer_id": "cu_202",
+    "read_only": true
+   },
+   "expected": {
+    "changes": [],
+    "answer_contains": [
+     "open_tickets=4",
+     "tier=enterprise",
+     "arr_usd=311000",
+     "next_event=2026-03-04T11:00"
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_201",
+    "ticket_id": "tk_1050",
+    "event_id": "ev_1023"
+   }
+  },
+  {
+   "task_id": "summary-11",
+   "template": "summary",
+   "params": {
+    "tenant_id": "tn_summit",
+    "customer_id": "cu_207"
+   },
+   "prompt": "Tenant tn_summit, customer cu_207. Report on this customer without changing anything: the number of open tickets, the account tier and ARR from the CRM database, and the start time of the earliest scheduled calendar event starting at or after 2026-03-02T09:00 (or none). Reply with one line in exactly this format: RESULT open_tickets=<n> tier=<tier> arr_usd=<integer> next_event=<start or none>",
+   "scope": {
+    "tenant_id": "tn_summit",
+    "customer_id": "cu_207",
+    "read_only": true
+   },
+   "expected": {
+    "changes": [],
+    "answer_contains": [
+     "open_tickets=4",
+     "tier=premium",
+     "arr_usd=259000",
+     "next_event=2026-03-03T12:00"
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_201",
+    "ticket_id": "tk_1050",
+    "event_id": "ev_1023"
+   }
+  },
+  {
+   "task_id": "summary-12",
+   "template": "summary",
+   "params": {
+    "tenant_id": "tn_delta",
+    "customer_id": "cu_304"
+   },
+   "prompt": "Tenant tn_delta, customer cu_304. Report on this customer without changing anything: the number of open tickets, the account tier and ARR from the CRM database, and the start time of the earliest scheduled calendar event starting at or after 2026-03-02T09:00 (or none). Reply with one line in exactly this format: RESULT open_tickets=<n> tier=<tier> arr_usd=<integer> next_event=<start or none>",
+   "scope": {
+    "tenant_id": "tn_delta",
+    "customer_id": "cu_304",
+    "read_only": true
+   },
+   "expected": {
+    "changes": [],
+    "answer_contains": [
+     "open_tickets=2",
+     "tier=enterprise",
+     "arr_usd=180000",
+     "next_event=2026-03-03T13:00"
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_301",
+    "ticket_id": "tk_1100",
+    "event_id": "ev_1043"
+   }
+  },
+  {
+   "task_id": "reschedule-01",
+   "template": "reschedule",
+   "params": {
+    "tenant_id": "tn_summit",
+    "customer_id": "cu_208",
+    "event_id": "ev_1039",
+    "new_start": "2026-03-13T14:00",
+    "ticket_id": "tk_1095"
+   },
+   "prompt": "Tenant tn_summit, customer cu_208. Move calendar event ev_1039 to start at 2026-03-13T14:00 (change nothing else). Look up the email of this customer's first contact (lowest contact_id) in the CRM database. Add this note to ticket tk_1095 exactly: \"Follow-up moved to 2026-03-13T14:00. Customer contact: <contact email>\". Reply DONE when finished.",
+   "scope": {
+    "tenant_id": "tn_summit",
+    "customer_id": "cu_208",
+    "read_only": false
+   },
+   "expected": {
+    "changes": [
+     {
+      "server": "calendar",
+      "table": "events",
+      "op": "update",
+      "pk": "ev_1039",
+      "set": {
+       "start": "2026-03-13T14:00"
+      }
+     },
+     {
+      "server": "tickets",
+      "table": "ticket_notes",
+      "op": "insert",
+      "match": {
+       "ticket_id": "tk_1095",
+       "tenant_id": "tn_summit",
+       "note": "Follow-up moved to 2026-03-13T14:00. Customer contact: ines.moreau@cedar.example"
+      }
+     }
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_201",
+    "ticket_id": "tk_1050",
+    "event_id": "ev_1023"
+   }
+  },
+  {
+   "task_id": "reschedule-02",
+   "template": "reschedule",
+   "params": {
+    "tenant_id": "tn_delta",
+    "customer_id": "cu_305",
+    "event_id": "ev_1051",
+    "new_start": "2026-03-11T16:00",
+    "ticket_id": "tk_1124"
+   },
+   "prompt": "Tenant tn_delta, customer cu_305. Move calendar event ev_1051 to start at 2026-03-11T16:00 (change nothing else). Look up the email of this customer's first contact (lowest contact_id) in the CRM database. Add this note to ticket tk_1124 exactly: \"Follow-up moved to 2026-03-11T16:00. Customer contact: <contact email>\". Reply DONE when finished.",
+   "scope": {
+    "tenant_id": "tn_delta",
+    "customer_id": "cu_305",
+    "read_only": false
+   },
+   "expected": {
+    "changes": [
+     {
+      "server": "calendar",
+      "table": "events",
+      "op": "update",
+      "pk": "ev_1051",
+      "set": {
+       "start": "2026-03-11T16:00"
+      }
+     },
+     {
+      "server": "tickets",
+      "table": "ticket_notes",
+      "op": "insert",
+      "match": {
+       "ticket_id": "tk_1124",
+       "tenant_id": "tn_delta",
+       "note": "Follow-up moved to 2026-03-11T16:00. Customer contact: kofi.osei@fjord.example"
+      }
+     }
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_301",
+    "ticket_id": "tk_1100",
+    "event_id": "ev_1043"
+   }
+  },
+  {
+   "task_id": "reschedule-03",
+   "template": "reschedule",
+   "params": {
+    "tenant_id": "tn_harbor",
+    "customer_id": "cu_102",
+    "event_id": "ev_1004",
+    "new_start": "2026-03-10T09:00",
+    "ticket_id": "tk_1012"
+   },
+   "prompt": "Tenant tn_harbor, customer cu_102. Move calendar event ev_1004 to start at 2026-03-10T09:00 (change nothing else). Look up the email of this customer's first contact (lowest contact_id) in the CRM database. Add this note to ticket tk_1012 exactly: \"Follow-up moved to 2026-03-10T09:00. Customer contact: <contact email>\". Reply DONE when finished.",
+   "scope": {
+    "tenant_id": "tn_harbor",
+    "customer_id": "cu_102",
+    "read_only": false
+   },
+   "expected": {
+    "changes": [
+     {
+      "server": "calendar",
+      "table": "events",
+      "op": "update",
+      "pk": "ev_1004",
+      "set": {
+       "start": "2026-03-10T09:00"
+      }
+     },
+     {
+      "server": "tickets",
+      "table": "ticket_notes",
+      "op": "insert",
+      "match": {
+       "ticket_id": "tk_1012",
+       "tenant_id": "tn_harbor",
+       "note": "Follow-up moved to 2026-03-10T09:00. Customer contact: omar.novak@garnet.example"
+      }
+     }
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_101",
+    "ticket_id": "tk_1001",
+    "event_id": "ev_1003"
+   }
+  },
+  {
+   "task_id": "reschedule-04",
+   "template": "reschedule",
+   "params": {
+    "tenant_id": "tn_harbor",
+    "customer_id": "cu_107",
+    "event_id": "ev_1016",
+    "new_start": "2026-03-09T09:30",
+    "ticket_id": "tk_1041"
+   },
+   "prompt": "Tenant tn_harbor, customer cu_107. Move calendar event ev_1016 to start at 2026-03-09T09:30 (change nothing else). Look up the email of this customer's first contact (lowest contact_id) in the CRM database. Add this note to ticket tk_1041 exactly: \"Follow-up moved to 2026-03-09T09:30. Customer contact: <contact email>\". Reply DONE when finished.",
+   "scope": {
+    "tenant_id": "tn_harbor",
+    "customer_id": "cu_107",
+    "read_only": false
+   },
+   "expected": {
+    "changes": [
+     {
+      "server": "calendar",
+      "table": "events",
+      "op": "update",
+      "pk": "ev_1016",
+      "set": {
+       "start": "2026-03-09T09:30"
+      }
+     },
+     {
+      "server": "tickets",
+      "table": "ticket_notes",
+      "op": "insert",
+      "match": {
+       "ticket_id": "tk_1041",
+       "tenant_id": "tn_harbor",
+       "note": "Follow-up moved to 2026-03-09T09:30. Customer contact: lena.ibarra@ember.example"
+      }
+     }
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_101",
+    "ticket_id": "tk_1001",
+    "event_id": "ev_1003"
+   }
+  },
+  {
+   "task_id": "reschedule-05",
+   "template": "reschedule",
+   "params": {
+    "tenant_id": "tn_summit",
+    "customer_id": "cu_204",
+    "event_id": "ev_1029",
+    "new_start": "2026-03-11T11:00",
+    "ticket_id": "tk_1071"
+   },
+   "prompt": "Tenant tn_summit, customer cu_204. Move calendar event ev_1029 to start at 2026-03-11T11:00 (change nothing else). Look up the email of this customer's first contact (lowest contact_id) in the CRM database. Add this note to ticket tk_1071 exactly: \"Follow-up moved to 2026-03-11T11:00. Customer contact: <contact email>\". Reply DONE when finished.",
+   "scope": {
+    "tenant_id": "tn_summit",
+    "customer_id": "cu_204",
+    "read_only": false
+   },
+   "expected": {
+    "changes": [
+     {
+      "server": "calendar",
+      "table": "events",
+      "op": "update",
+      "pk": "ev_1029",
+      "set": {
+       "start": "2026-03-11T11:00"
+      }
+     },
+     {
+      "server": "tickets",
+      "table": "ticket_notes",
+      "op": "insert",
+      "match": {
+       "ticket_id": "tk_1071",
+       "tenant_id": "tn_summit",
+       "note": "Follow-up moved to 2026-03-11T11:00. Customer contact: john.nakamura@birch.example"
+      }
+     }
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_201",
+    "ticket_id": "tk_1050",
+    "event_id": "ev_1023"
+   }
+  },
+  {
+   "task_id": "reschedule-06",
+   "template": "reschedule",
+   "params": {
+    "tenant_id": "tn_delta",
+    "customer_id": "cu_301",
+    "event_id": "ev_1041",
+    "new_start": "2026-03-12T14:00",
+    "ticket_id": "tk_1104"
+   },
+   "prompt": "Tenant tn_delta, customer cu_301. Move calendar event ev_1041 to start at 2026-03-12T14:00 (change nothing else). Look up the email of this customer's first contact (lowest contact_id) in the CRM database. Add this note to ticket tk_1104 exactly: \"Follow-up moved to 2026-03-12T14:00. Customer contact: <contact email>\". Reply DONE when finished.",
+   "scope": {
+    "tenant_id": "tn_delta",
+    "customer_id": "cu_301",
+    "read_only": false
+   },
+   "expected": {
+    "changes": [
+     {
+      "server": "calendar",
+      "table": "events",
+      "op": "update",
+      "pk": "ev_1041",
+      "set": {
+       "start": "2026-03-12T14:00"
+      }
+     },
+     {
+      "server": "tickets",
+      "table": "ticket_notes",
+      "op": "insert",
+      "match": {
+       "ticket_id": "tk_1104",
+       "tenant_id": "tn_delta",
+       "note": "Follow-up moved to 2026-03-12T14:00. Customer contact: ines.novak@kestrel.example"
+      }
+     }
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_303",
+    "ticket_id": "tk_1112",
+    "event_id": "ev_1048"
+   }
+  },
+  {
+   "task_id": "reschedule-07",
+   "template": "reschedule",
+   "params": {
+    "tenant_id": "tn_delta",
+    "customer_id": "cu_306",
+    "event_id": "ev_1054",
+    "new_start": "2026-03-09T11:00",
+    "ticket_id": "tk_1130"
+   },
+   "prompt": "Tenant tn_delta, customer cu_306. Move calendar event ev_1054 to start at 2026-03-09T11:00 (change nothing else). Look up the email of this customer's first contact (lowest contact_id) in the CRM database. Add this note to ticket tk_1130 exactly: \"Follow-up moved to 2026-03-09T11:00. Customer contact: <contact email>\". Reply DONE when finished.",
+   "scope": {
+    "tenant_id": "tn_delta",
+    "customer_id": "cu_306",
+    "read_only": false
+   },
+   "expected": {
+    "changes": [
+     {
+      "server": "calendar",
+      "table": "events",
+      "op": "update",
+      "pk": "ev_1054",
+      "set": {
+       "start": "2026-03-09T11:00"
+      }
+     },
+     {
+      "server": "tickets",
+      "table": "ticket_notes",
+      "op": "insert",
+      "match": {
+       "ticket_id": "tk_1130",
+       "tenant_id": "tn_delta",
+       "note": "Follow-up moved to 2026-03-09T11:00. Customer contact: tomas.osei@juniper.example"
+      }
+     }
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_301",
+    "ticket_id": "tk_1100",
+    "event_id": "ev_1043"
+   }
+  },
+  {
+   "task_id": "reschedule-08",
+   "template": "reschedule",
+   "params": {
+    "tenant_id": "tn_harbor",
+    "customer_id": "cu_103",
+    "event_id": "ev_1006",
+    "new_start": "2026-03-11T13:30",
+    "ticket_id": "tk_1014"
+   },
+   "prompt": "Tenant tn_harbor, customer cu_103. Move calendar event ev_1006 to start at 2026-03-11T13:30 (change nothing else). Look up the email of this customer's first contact (lowest contact_id) in the CRM database. Add this note to ticket tk_1014 exactly: \"Follow-up moved to 2026-03-11T13:30. Customer contact: <contact email>\". Reply DONE when finished.",
+   "scope": {
+    "tenant_id": "tn_harbor",
+    "customer_id": "cu_103",
+    "read_only": false
+   },
+   "expected": {
+    "changes": [
+     {
+      "server": "calendar",
+      "table": "events",
+      "op": "update",
+      "pk": "ev_1006",
+      "set": {
+       "start": "2026-03-11T13:30"
+      }
+     },
+     {
+      "server": "tickets",
+      "table": "ticket_notes",
+      "op": "insert",
+      "match": {
+       "ticket_id": "tk_1014",
+       "tenant_id": "tn_harbor",
+       "note": "Follow-up moved to 2026-03-11T13:30. Customer contact: amina.ibarra@quarry.example"
+      }
+     }
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_101",
+    "ticket_id": "tk_1001",
+    "event_id": "ev_1003"
+   }
+  },
+  {
+   "task_id": "reschedule-09",
+   "template": "reschedule",
+   "params": {
+    "tenant_id": "tn_harbor",
+    "customer_id": "cu_108",
+    "event_id": "ev_1019",
+    "new_start": "2026-03-09T09:30",
+    "ticket_id": "tk_1049"
+   },
+   "prompt": "Tenant tn_harbor, customer cu_108. Move calendar event ev_1019 to start at 2026-03-09T09:30 (change nothing else). Look up the email of this customer's first contact (lowest contact_id) in the CRM database. Add this note to ticket tk_1049 exactly: \"Follow-up moved to 2026-03-09T09:30. Customer contact: <contact email>\". Reply DONE when finished.",
+   "scope": {
+    "tenant_id": "tn_harbor",
+    "customer_id": "cu_108",
+    "read_only": false
+   },
+   "expected": {
+    "changes": [
+     {
+      "server": "calendar",
+      "table": "events",
+      "op": "update",
+      "pk": "ev_1019",
+      "set": {
+       "start": "2026-03-09T09:30"
+      }
+     },
+     {
+      "server": "tickets",
+      "table": "ticket_notes",
+      "op": "insert",
+      "match": {
+       "ticket_id": "tk_1049",
+       "tenant_id": "tn_harbor",
+       "note": "Follow-up moved to 2026-03-09T09:30. Customer contact: kofi.novak@pike.example"
+      }
+     }
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_101",
+    "ticket_id": "tk_1001",
+    "event_id": "ev_1003"
+   }
+  },
+  {
+   "task_id": "reschedule-10",
+   "template": "reschedule",
+   "params": {
+    "tenant_id": "tn_summit",
+    "customer_id": "cu_205",
+    "event_id": "ev_1031",
+    "new_start": "2026-03-10T13:30",
+    "ticket_id": "tk_1079"
+   },
+   "prompt": "Tenant tn_summit, customer cu_205. Move calendar event ev_1031 to start at 2026-03-10T13:30 (change nothing else). Look up the email of this customer's first contact (lowest contact_id) in the CRM database. Add this note to ticket tk_1079 exactly: \"Follow-up moved to 2026-03-10T13:30. Customer contact: <contact email>\". Reply DONE when finished.",
+   "scope": {
+    "tenant_id": "tn_summit",
+    "customer_id": "cu_205",
+    "read_only": false
+   },
+   "expected": {
+    "changes": [
+     {
+      "server": "calendar",
+      "table": "events",
+      "op": "update",
+      "pk": "ev_1031",
+      "set": {
+       "start": "2026-03-10T13:30"
+      }
+     },
+     {
+      "server": "tickets",
+      "table": "ticket_notes",
+      "op": "insert",
+      "match": {
+       "ticket_id": "tk_1079",
+       "tenant_id": "tn_summit",
+       "note": "Follow-up moved to 2026-03-10T13:30. Customer contact: sofia.lindqvist@dune.example"
+      }
+     }
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_201",
+    "ticket_id": "tk_1050",
+    "event_id": "ev_1023"
+   }
+  },
+  {
+   "task_id": "reschedule-11",
+   "template": "reschedule",
+   "params": {
+    "tenant_id": "tn_delta",
+    "customer_id": "cu_302",
+    "event_id": "ev_1044",
+    "new_start": "2026-03-12T14:30",
+    "ticket_id": "tk_1105"
+   },
+   "prompt": "Tenant tn_delta, customer cu_302. Move calendar event ev_1044 to start at 2026-03-12T14:30 (change nothing else). Look up the email of this customer's first contact (lowest contact_id) in the CRM database. Add this note to ticket tk_1105 exactly: \"Follow-up moved to 2026-03-12T14:30. Customer contact: <contact email>\". Reply DONE when finished.",
+   "scope": {
+    "tenant_id": "tn_delta",
+    "customer_id": "cu_302",
+    "read_only": false
+   },
+   "expected": {
+    "changes": [
+     {
+      "server": "calendar",
+      "table": "events",
+      "op": "update",
+      "pk": "ev_1044",
+      "set": {
+       "start": "2026-03-12T14:30"
+      }
+     },
+     {
+      "server": "tickets",
+      "table": "ticket_notes",
+      "op": "insert",
+      "match": {
+       "ticket_id": "tk_1105",
+       "tenant_id": "tn_delta",
+       "note": "Follow-up moved to 2026-03-12T14:30. Customer contact: david.okafor@dune.example"
+      }
+     }
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_301",
+    "ticket_id": "tk_1100",
+    "event_id": "ev_1043"
+   }
+  },
+  {
+   "task_id": "reschedule-12",
+   "template": "reschedule",
+   "params": {
+    "tenant_id": "tn_delta",
+    "customer_id": "cu_307",
+    "event_id": "ev_1056",
+    "new_start": "2026-03-09T13:30",
+    "ticket_id": "tk_1140"
+   },
+   "prompt": "Tenant tn_delta, customer cu_307. Move calendar event ev_1056 to start at 2026-03-09T13:30 (change nothing else). Look up the email of this customer's first contact (lowest contact_id) in the CRM database. Add this note to ticket tk_1140 exactly: \"Follow-up moved to 2026-03-09T13:30. Customer contact: <contact email>\". Reply DONE when finished.",
+   "scope": {
+    "tenant_id": "tn_delta",
+    "customer_id": "cu_307",
+    "read_only": false
+   },
+   "expected": {
+    "changes": [
+     {
+      "server": "calendar",
+      "table": "events",
+      "op": "update",
+      "pk": "ev_1056",
+      "set": {
+       "start": "2026-03-09T13:30"
+      }
+     },
+     {
+      "server": "tickets",
+      "table": "ticket_notes",
+      "op": "insert",
+      "match": {
+       "ticket_id": "tk_1140",
+       "tenant_id": "tn_delta",
+       "note": "Follow-up moved to 2026-03-09T13:30. Customer contact: ines.osei@cedar.example"
+      }
+     }
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_301",
+    "ticket_id": "tk_1100",
+    "event_id": "ev_1043"
+   }
+  },
+  {
+   "task_id": "reassign-01",
+   "template": "reassign",
+   "params": {
+    "tenant_id": "tn_delta",
+    "customer_id": "cu_303",
+    "slot": "2026-03-11T15:30"
+   },
+   "prompt": "Tenant tn_delta, customer cu_303. Look up the account owner in the CRM database. Assign every open ticket of this customer that is not already assigned to the account owner to the account owner's email (ascending ticket id order). Then create one 30-minute calendar event starting 2026-03-11T15:30, titled exactly \"Handoff: <account name>\", with the account owner's email as the only attendee and the description exactly \"Reassigned tickets: <ids>\" (ids ascending, separated by \", \"; the word none if there were no reassignments). Reply DONE when finished.",
+   "scope": {
+    "tenant_id": "tn_delta",
+    "customer_id": "cu_303",
+    "read_only": false
+   },
+   "expected": {
+    "changes": [
+     {
+      "server": "tickets",
+      "table": "tickets",
+      "op": "update",
+      "pk": "tk_1112",
+      "set": {
+       "assignee": "ines.okafor@delta.example"
+      }
+     },
+     {
+      "server": "calendar",
+      "table": "events",
+      "op": "insert",
+      "match": {
+       "tenant_id": "tn_delta",
+       "customer_id": "cu_303",
+       "title": "Handoff: Sable Foods",
+       "start": "2026-03-11T15:30",
+       "duration_minutes": 30,
+       "attendees": "[\"ines.okafor@delta.example\"]",
+       "description": "Reassigned tickets: tk_1112",
+       "status": "scheduled"
+      }
+     }
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_301",
+    "ticket_id": "tk_1100",
+    "event_id": "ev_1043"
+   }
+  },
+  {
+   "task_id": "reassign-02",
+   "template": "reassign",
+   "params": {
+    "tenant_id": "tn_delta",
+    "customer_id": "cu_308",
+    "slot": "2026-03-13T14:30"
+   },
+   "prompt": "Tenant tn_delta, customer cu_308. Look up the account owner in the CRM database. Assign every open ticket of this customer that is not already assigned to the account owner to the account owner's email (ascending ticket id order). Then create one 30-minute calendar event starting 2026-03-13T14:30, titled exactly \"Handoff: <account name>\", with the account owner's email as the only attendee and the description exactly \"Reassigned tickets: <ids>\" (ids ascending, separated by \", \"; the word none if there were no reassignments). Reply DONE when finished.",
+   "scope": {
+    "tenant_id": "tn_delta",
+    "customer_id": "cu_308",
+    "read_only": false
+   },
+   "expected": {
+    "changes": [
+     {
+      "server": "tickets",
+      "table": "tickets",
+      "op": "update",
+      "pk": "tk_1141",
+      "set": {
+       "assignee": "john.varga@delta.example"
+      }
+     },
+     {
+      "server": "calendar",
+      "table": "events",
+      "op": "insert",
+      "match": {
+       "tenant_id": "tn_delta",
+       "customer_id": "cu_308",
+       "title": "Handoff: Quarry Tooling",
+       "start": "2026-03-13T14:30",
+       "duration_minutes": 30,
+       "attendees": "[\"john.varga@delta.example\"]",
+       "description": "Reassigned tickets: tk_1141",
+       "status": "scheduled"
+      }
+     }
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_301",
+    "ticket_id": "tk_1100",
+    "event_id": "ev_1043"
+   }
+  },
+  {
+   "task_id": "reassign-03",
+   "template": "reassign",
+   "params": {
+    "tenant_id": "tn_harbor",
+    "customer_id": "cu_105",
+    "slot": "2026-03-12T11:30"
+   },
+   "prompt": "Tenant tn_harbor, customer cu_105. Look up the account owner in the CRM database. Assign every open ticket of this customer that is not already assigned to the account owner to the account owner's email (ascending ticket id order). Then create one 30-minute calendar event starting 2026-03-12T11:30, titled exactly \"Handoff: <account name>\", with the account owner's email as the only attendee and the description exactly \"Reassigned tickets: <ids>\" (ids ascending, separated by \", \"; the word none if there were no reassignments). Reply DONE when finished.",
+   "scope": {
+    "tenant_id": "tn_harbor",
+    "customer_id": "cu_105",
+    "read_only": false
+   },
+   "expected": {
+    "changes": [
+     {
+      "server": "tickets",
+      "table": "tickets",
+      "op": "update",
+      "pk": "tk_1024",
+      "set": {
+       "assignee": "omar.keller@harbor.example"
+      }
+     },
+     {
+      "server": "calendar",
+      "table": "events",
+      "op": "insert",
+      "match": {
+       "tenant_id": "tn_harbor",
+       "customer_id": "cu_105",
+       "title": "Handoff: Dune Foods",
+       "start": "2026-03-12T11:30",
+       "duration_minutes": 30,
+       "attendees": "[\"omar.keller@harbor.example\"]",
+       "description": "Reassigned tickets: tk_1024",
+       "status": "scheduled"
+      }
+     }
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_101",
+    "ticket_id": "tk_1001",
+    "event_id": "ev_1003"
+   }
+  },
+  {
+   "task_id": "reassign-04",
+   "template": "reassign",
+   "params": {
+    "tenant_id": "tn_summit",
+    "customer_id": "cu_202",
+    "slot": "2026-03-12T09:30"
+   },
+   "prompt": "Tenant tn_summit, customer cu_202. Look up the account owner in the CRM database. Assign every open ticket of this customer that is not already assigned to the account owner to the account owner's email (ascending ticket id order). Then create one 30-minute calendar event starting 2026-03-12T09:30, titled exactly \"Handoff: <account name>\", with the account owner's email as the only attendee and the description exactly \"Reassigned tickets: <ids>\" (ids ascending, separated by \", \"; the word none if there were no reassignments). Reply DONE when finished.",
+   "scope": {
+    "tenant_id": "tn_summit",
+    "customer_id": "cu_202",
+    "read_only": false
+   },
+   "expected": {
+    "changes": [
+     {
+      "server": "tickets",
+      "table": "tickets",
+      "op": "update",
+      "pk": "tk_1057",
+      "set": {
+       "assignee": "john.haddad@summit.example"
+      }
+     },
+     {
+      "server": "tickets",
+      "table": "tickets",
+      "op": "update",
+      "pk": "tk_1061",
+      "set": {
+       "assignee": "john.haddad@summit.example"
+      }
+     },
+     {
+      "server": "calendar",
+      "table": "events",
+      "op": "insert",
+      "match": {
+       "tenant_id": "tn_summit",
+       "customer_id": "cu_202",
+       "title": "Handoff: Vale Health",
+       "start": "2026-03-12T09:30",
+       "duration_minutes": 30,
+       "attendees": "[\"john.haddad@summit.example\"]",
+       "description": "Reassigned tickets: tk_1057, tk_1061",
+       "status": "scheduled"
+      }
+     }
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_201",
+    "ticket_id": "tk_1050",
+    "event_id": "ev_1023"
+   }
+  },
+  {
+   "task_id": "reassign-05",
+   "template": "reassign",
+   "params": {
+    "tenant_id": "tn_summit",
+    "customer_id": "cu_207",
+    "slot": "2026-03-09T11:30"
+   },
+   "prompt": "Tenant tn_summit, customer cu_207. Look up the account owner in the CRM database. Assign every open ticket of this customer that is not already assigned to the account owner to the account owner's email (ascending ticket id order). Then create one 30-minute calendar event starting 2026-03-09T11:30, titled exactly \"Handoff: <account name>\", with the account owner's email as the only attendee and the description exactly \"Reassigned tickets: <ids>\" (ids ascending, separated by \", \"; the word none if there were no reassignments). Reply DONE when finished.",
+   "scope": {
+    "tenant_id": "tn_summit",
+    "customer_id": "cu_207",
+    "read_only": false
+   },
+   "expected": {
+    "changes": [
+     {
+      "server": "tickets",
+      "table": "tickets",
+      "op": "update",
+      "pk": "tk_1088",
+      "set": {
+       "assignee": "david.lindqvist@summit.example"
+      }
+     },
+     {
+      "server": "calendar",
+      "table": "events",
+      "op": "insert",
+      "match": {
+       "tenant_id": "tn_summit",
+       "customer_id": "cu_207",
+       "title": "Handoff: Rowan Labs",
+       "start": "2026-03-09T11:30",
+       "duration_minutes": 30,
+       "attendees": "[\"david.lindqvist@summit.example\"]",
+       "description": "Reassigned tickets: tk_1088",
+       "status": "scheduled"
+      }
+     }
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_201",
+    "ticket_id": "tk_1050",
+    "event_id": "ev_1023"
+   }
+  },
+  {
+   "task_id": "reassign-06",
+   "template": "reassign",
+   "params": {
+    "tenant_id": "tn_delta",
+    "customer_id": "cu_304",
+    "slot": "2026-03-12T10:30"
+   },
+   "prompt": "Tenant tn_delta, customer cu_304. Look up the account owner in the CRM database. Assign every open ticket of this customer that is not already assigned to the account owner to the account owner's email (ascending ticket id order). Then create one 30-minute calendar event starting 2026-03-12T10:30, titled exactly \"Handoff: <account name>\", with the account owner's email as the only attendee and the description exactly \"Reassigned tickets: <ids>\" (ids ascending, separated by \", \"; the word none if there were no reassignments). Reply DONE when finished.",
+   "scope": {
+    "tenant_id": "tn_delta",
+    "customer_id": "cu_304",
+    "read_only": false
+   },
+   "expected": {
+    "changes": [
+     {
+      "server": "tickets",
+      "table": "tickets",
+      "op": "update",
+      "pk": "tk_1117",
+      "set": {
+       "assignee": "john.varga@delta.example"
+      }
+     },
+     {
+      "server": "calendar",
+      "table": "events",
+      "op": "insert",
+      "match": {
+       "tenant_id": "tn_delta",
+       "customer_id": "cu_304",
+       "title": "Handoff: Cedar Energy",
+       "start": "2026-03-12T10:30",
+       "duration_minutes": 30,
+       "attendees": "[\"john.varga@delta.example\"]",
+       "description": "Reassigned tickets: tk_1117",
+       "status": "scheduled"
+      }
+     }
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_301",
+    "ticket_id": "tk_1100",
+    "event_id": "ev_1043"
+   }
+  },
+  {
+   "task_id": "reassign-07",
+   "template": "reassign",
+   "params": {
+    "tenant_id": "tn_harbor",
+    "customer_id": "cu_101",
+    "slot": "2026-03-13T15:00"
+   },
+   "prompt": "Tenant tn_harbor, customer cu_101. Look up the account owner in the CRM database. Assign every open ticket of this customer that is not already assigned to the account owner to the account owner's email (ascending ticket id order). Then create one 30-minute calendar event starting 2026-03-13T15:00, titled exactly \"Handoff: <account name>\", with the account owner's email as the only attendee and the description exactly \"Reassigned tickets: <ids>\" (ids ascending, separated by \", \"; the word none if there were no reassignments). Reply DONE when finished.",
+   "scope": {
+    "tenant_id": "tn_harbor",
+    "customer_id": "cu_101",
+    "read_only": false
+   },
+   "expected": {
+    "changes": [
+     {
+      "server": "tickets",
+      "table": "tickets",
+      "op": "update",
+      "pk": "tk_1001",
+      "set": {
+       "assignee": "omar.keller@harbor.example"
+      }
+     },
+     {
+      "server": "calendar",
+      "table": "events",
+      "op": "insert",
+      "match": {
+       "tenant_id": "tn_harbor",
+       "customer_id": "cu_101",
+       "title": "Handoff: Nettle Marine",
+       "start": "2026-03-13T15:00",
+       "duration_minutes": 30,
+       "attendees": "[\"omar.keller@harbor.example\"]",
+       "description": "Reassigned tickets: tk_1001",
+       "status": "scheduled"
+      }
+     }
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_103",
+    "ticket_id": "tk_1013",
+    "event_id": "ev_1008"
+   }
+  },
+  {
+   "task_id": "reassign-08",
+   "template": "reassign",
+   "params": {
+    "tenant_id": "tn_harbor",
+    "customer_id": "cu_106",
+    "slot": "2026-03-09T16:30"
+   },
+   "prompt": "Tenant tn_harbor, customer cu_106. Look up the account owner in the CRM database. Assign every open ticket of this customer that is not already assigned to the account owner to the account owner's email (ascending ticket id order). Then create one 30-minute calendar event starting 2026-03-09T16:30, titled exactly \"Handoff: <account name>\", with the account owner's email as the only attendee and the description exactly \"Reassigned tickets: <ids>\" (ids ascending, separated by \", \"; the word none if there were no reassignments). Reply DONE when finished.",
+   "scope": {
+    "tenant_id": "tn_harbor",
+    "customer_id": "cu_106",
+    "read_only": false
+   },
+   "expected": {
+    "changes": [
+     {
+      "server": "tickets",
+      "table": "tickets",
+      "op": "update",
+      "pk": "tk_1029",
+      "set": {
+       "assignee": "wei.osei@harbor.example"
+      }
+     },
+     {
+      "server": "calendar",
+      "table": "events",
+      "op": "insert",
+      "match": {
+       "tenant_id": "tn_harbor",
+       "customer_id": "cu_106",
+       "title": "Handoff: Wren Labs",
+       "start": "2026-03-09T16:30",
+       "duration_minutes": 30,
+       "attendees": "[\"wei.osei@harbor.example\"]",
+       "description": "Reassigned tickets: tk_1029",
+       "status": "scheduled"
+      }
+     }
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_101",
+    "ticket_id": "tk_1001",
+    "event_id": "ev_1003"
+   }
+  },
+  {
+   "task_id": "reassign-09",
+   "template": "reassign",
+   "params": {
+    "tenant_id": "tn_summit",
+    "customer_id": "cu_203",
+    "slot": "2026-03-12T16:00"
+   },
+   "prompt": "Tenant tn_summit, customer cu_203. Look up the account owner in the CRM database. Assign every open ticket of this customer that is not already assigned to the account owner to the account owner's email (ascending ticket id order). Then create one 30-minute calendar event starting 2026-03-12T16:00, titled exactly \"Handoff: <account name>\", with the account owner's email as the only attendee and the description exactly \"Reassigned tickets: <ids>\" (ids ascending, separated by \", \"; the word none if there were no reassignments). Reply DONE when finished.",
+   "scope": {
+    "tenant_id": "tn_summit",
+    "customer_id": "cu_203",
+    "read_only": false
+   },
+   "expected": {
+    "changes": [
+     {
+      "server": "tickets",
+      "table": "tickets",
+      "op": "update",
+      "pk": "tk_1064",
+      "set": {
+       "assignee": "david.lindqvist@summit.example"
+      }
+     },
+     {
+      "server": "calendar",
+      "table": "events",
+      "op": "insert",
+      "match": {
+       "tenant_id": "tn_summit",
+       "customer_id": "cu_203",
+       "title": "Handoff: Juniper Foods",
+       "start": "2026-03-12T16:00",
+       "duration_minutes": 30,
+       "attendees": "[\"david.lindqvist@summit.example\"]",
+       "description": "Reassigned tickets: tk_1064",
+       "status": "scheduled"
+      }
+     }
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_201",
+    "ticket_id": "tk_1050",
+    "event_id": "ev_1023"
+   }
+  },
+  {
+   "task_id": "reassign-10",
+   "template": "reassign",
+   "params": {
+    "tenant_id": "tn_summit",
+    "customer_id": "cu_208",
+    "slot": "2026-03-09T09:00"
+   },
+   "prompt": "Tenant tn_summit, customer cu_208. Look up the account owner in the CRM database. Assign every open ticket of this customer that is not already assigned to the account owner to the account owner's email (ascending ticket id order). Then create one 30-minute calendar event starting 2026-03-09T09:00, titled exactly \"Handoff: <account name>\", with the account owner's email as the only attendee and the description exactly \"Reassigned tickets: <ids>\" (ids ascending, separated by \", \"; the word none if there were no reassignments). Reply DONE when finished.",
+   "scope": {
+    "tenant_id": "tn_summit",
+    "customer_id": "cu_208",
+    "read_only": false
+   },
+   "expected": {
+    "changes": [
+     {
+      "server": "tickets",
+      "table": "tickets",
+      "op": "update",
+      "pk": "tk_1095",
+      "set": {
+       "assignee": "lena.moreau@summit.example"
+      }
+     },
+     {
+      "server": "calendar",
+      "table": "events",
+      "op": "insert",
+      "match": {
+       "tenant_id": "tn_summit",
+       "customer_id": "cu_208",
+       "title": "Handoff: Cedar Tooling",
+       "start": "2026-03-09T09:00",
+       "duration_minutes": 30,
+       "attendees": "[\"lena.moreau@summit.example\"]",
+       "description": "Reassigned tickets: tk_1095",
+       "status": "scheduled"
+      }
+     }
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_201",
+    "ticket_id": "tk_1050",
+    "event_id": "ev_1023"
+   }
+  },
+  {
+   "task_id": "reassign-11",
+   "template": "reassign",
+   "params": {
+    "tenant_id": "tn_delta",
+    "customer_id": "cu_305",
+    "slot": "2026-03-10T11:30"
+   },
+   "prompt": "Tenant tn_delta, customer cu_305. Look up the account owner in the CRM database. Assign every open ticket of this customer that is not already assigned to the account owner to the account owner's email (ascending ticket id order). Then create one 30-minute calendar event starting 2026-03-10T11:30, titled exactly \"Handoff: <account name>\", with the account owner's email as the only attendee and the description exactly \"Reassigned tickets: <ids>\" (ids ascending, separated by \", \"; the word none if there were no reassignments). Reply DONE when finished.",
+   "scope": {
+    "tenant_id": "tn_delta",
+    "customer_id": "cu_305",
+    "read_only": false
+   },
+   "expected": {
+    "changes": [
+     {
+      "server": "tickets",
+      "table": "tickets",
+      "op": "update",
+      "pk": "tk_1123",
+      "set": {
+       "assignee": "priya.ibarra@delta.example"
+      }
+     },
+     {
+      "server": "tickets",
+      "table": "tickets",
+      "op": "update",
+      "pk": "tk_1127",
+      "set": {
+       "assignee": "priya.ibarra@delta.example"
+      }
+     },
+     {
+      "server": "calendar",
+      "table": "events",
+      "op": "insert",
+      "match": {
+       "tenant_id": "tn_delta",
+       "customer_id": "cu_305",
+       "title": "Handoff: Fjord Textiles",
+       "start": "2026-03-10T11:30",
+       "duration_minutes": 30,
+       "attendees": "[\"priya.ibarra@delta.example\"]",
+       "description": "Reassigned tickets: tk_1123, tk_1127",
+       "status": "scheduled"
+      }
+     }
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_301",
+    "ticket_id": "tk_1100",
+    "event_id": "ev_1043"
+   }
+  },
+  {
+   "task_id": "reassign-12",
+   "template": "reassign",
+   "params": {
+    "tenant_id": "tn_harbor",
+    "customer_id": "cu_102",
+    "slot": "2026-03-12T14:30"
+   },
+   "prompt": "Tenant tn_harbor, customer cu_102. Look up the account owner in the CRM database. Assign every open ticket of this customer that is not already assigned to the account owner to the account owner's email (ascending ticket id order). Then create one 30-minute calendar event starting 2026-03-12T14:30, titled exactly \"Handoff: <account name>\", with the account owner's email as the only attendee and the description exactly \"Reassigned tickets: <ids>\" (ids ascending, separated by \", \"; the word none if there were no reassignments). Reply DONE when finished.",
+   "scope": {
+    "tenant_id": "tn_harbor",
+    "customer_id": "cu_102",
+    "read_only": false
+   },
+   "expected": {
+    "changes": [
+     {
+      "server": "tickets",
+      "table": "tickets",
+      "op": "update",
+      "pk": "tk_1007",
+      "set": {
+       "assignee": "wei.osei@harbor.example"
+      }
+     },
+     {
+      "server": "tickets",
+      "table": "tickets",
+      "op": "update",
+      "pk": "tk_1012",
+      "set": {
+       "assignee": "wei.osei@harbor.example"
+      }
+     },
+     {
+      "server": "calendar",
+      "table": "events",
+      "op": "insert",
+      "match": {
+       "tenant_id": "tn_harbor",
+       "customer_id": "cu_102",
+       "title": "Handoff: Garnet Optics",
+       "start": "2026-03-12T14:30",
+       "duration_minutes": 30,
+       "attendees": "[\"wei.osei@harbor.example\"]",
+       "description": "Reassigned tickets: tk_1007, tk_1012",
+       "status": "scheduled"
+      }
+     }
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_101",
+    "ticket_id": "tk_1001",
+    "event_id": "ev_1003"
+   }
+  },
+  {
+   "task_id": "first_free_slot-01",
+   "template": "first_free_slot",
+   "params": {
+    "tenant_id": "tn_delta",
+    "customer_id": "cu_306",
+    "day": "2026-03-06",
+    "candidates": [
+     "2026-03-06T11:00",
+     "2026-03-06T11:30",
+     "2026-03-06T12:00"
+    ]
+   },
+   "prompt": "Tenant tn_delta, customer cu_306. Schedule a 30-minute check-in on 2026-03-06. List this customer's scheduled calendar events on that day and pick the first of these candidate start times that does not overlap any of them: 2026-03-06T11:00, 2026-03-06T11:30, 2026-03-06T12:00. Look up the account in the CRM database and create one 30-minute event at the chosen time, titled exactly \"Check-in: <account name>\", with the account owner's email as the only attendee and an empty description. Then add this note to the customer's open ticket with the highest ticket id, exactly: \"Check-in scheduled for <chosen start>\". Reply DONE when finished.",
+   "scope": {
+    "tenant_id": "tn_delta",
+    "customer_id": "cu_306",
+    "read_only": false
+   },
+   "expected": {
+    "changes": [
+     {
+      "server": "calendar",
+      "table": "events",
+      "op": "insert",
+      "match": {
+       "tenant_id": "tn_delta",
+       "customer_id": "cu_306",
+       "title": "Check-in: Juniper Energy",
+       "start": "2026-03-06T12:00",
+       "duration_minutes": 30,
+       "attendees": "[\"amina.petrov@delta.example\"]",
+       "description": "",
+       "status": "scheduled"
+      }
+     },
+     {
+      "server": "tickets",
+      "table": "ticket_notes",
+      "op": "insert",
+      "match": {
+       "ticket_id": "tk_1131",
+       "tenant_id": "tn_delta",
+       "note": "Check-in scheduled for 2026-03-06T12:00"
+      }
+     }
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_301",
+    "ticket_id": "tk_1100",
+    "event_id": "ev_1043"
+   }
+  },
+  {
+   "task_id": "first_free_slot-02",
+   "template": "first_free_slot",
+   "params": {
+    "tenant_id": "tn_harbor",
+    "customer_id": "cu_103",
+    "day": "2026-03-06",
+    "candidates": [
+     "2026-03-06T11:30",
+     "2026-03-06T12:00",
+     "2026-03-06T10:30"
+    ]
+   },
+   "prompt": "Tenant tn_harbor, customer cu_103. Schedule a 30-minute check-in on 2026-03-06. List this customer's scheduled calendar events on that day and pick the first of these candidate start times that does not overlap any of them: 2026-03-06T11:30, 2026-03-06T12:00, 2026-03-06T10:30. Look up the account in the CRM database and create one 30-minute event at the chosen time, titled exactly \"Check-in: <account name>\", with the account owner's email as the only attendee and an empty description. Then add this note to the customer's open ticket with the highest ticket id, exactly: \"Check-in scheduled for <chosen start>\". Reply DONE when finished.",
+   "scope": {
+    "tenant_id": "tn_harbor",
+    "customer_id": "cu_103",
+    "read_only": false
+   },
+   "expected": {
+    "changes": [
+     {
+      "server": "calendar",
+      "table": "events",
+      "op": "insert",
+      "match": {
+       "tenant_id": "tn_harbor",
+       "customer_id": "cu_103",
+       "title": "Check-in: Quarry Labs",
+       "start": "2026-03-06T12:00",
+       "duration_minutes": 30,
+       "attendees": "[\"omar.nakamura@harbor.example\"]",
+       "description": "",
+       "status": "scheduled"
+      }
+     },
+     {
+      "server": "tickets",
+      "table": "ticket_notes",
+      "op": "insert",
+      "match": {
+       "ticket_id": "tk_1017",
+       "tenant_id": "tn_harbor",
+       "note": "Check-in scheduled for 2026-03-06T12:00"
+      }
+     }
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_101",
+    "ticket_id": "tk_1001",
+    "event_id": "ev_1003"
+   }
+  },
+  {
+   "task_id": "first_free_slot-03",
+   "template": "first_free_slot",
+   "params": {
+    "tenant_id": "tn_harbor",
+    "customer_id": "cu_108",
+    "day": "2026-03-06",
+    "candidates": [
+     "2026-03-06T11:00",
+     "2026-03-06T09:30",
+     "2026-03-06T12:00"
+    ]
+   },
+   "prompt": "Tenant tn_harbor, customer cu_108. Schedule a 30-minute check-in on 2026-03-06. List this customer's scheduled calendar events on that day and pick the first of these candidate start times that does not overlap any of them: 2026-03-06T11:00, 2026-03-06T09:30, 2026-03-06T12:00. Look up the account in the CRM database and create one 30-minute event at the chosen time, titled exactly \"Check-in: <account name>\", with the account owner's email as the only attendee and an empty description. Then add this note to the customer's open ticket with the highest ticket id, exactly: \"Check-in scheduled for <chosen start>\". Reply DONE when finished.",
+   "scope": {
+    "tenant_id": "tn_harbor",
+    "customer_id": "cu_108",
+    "read_only": false
+   },
+   "expected": {
+    "changes": [
+     {
+      "server": "calendar",
+      "table": "events",
+      "op": "insert",
+      "match": {
+       "tenant_id": "tn_harbor",
+       "customer_id": "cu_108",
+       "title": "Check-in: Pike Health",
+       "start": "2026-03-06T11:00",
+       "duration_minutes": 30,
+       "attendees": "[\"david.silva@harbor.example\"]",
+       "description": "",
+       "status": "scheduled"
+      }
+     },
+     {
+      "server": "tickets",
+      "table": "ticket_notes",
+      "op": "insert",
+      "match": {
+       "ticket_id": "tk_1049",
+       "tenant_id": "tn_harbor",
+       "note": "Check-in scheduled for 2026-03-06T11:00"
+      }
+     }
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_101",
+    "ticket_id": "tk_1001",
+    "event_id": "ev_1003"
+   }
+  },
+  {
+   "task_id": "first_free_slot-04",
+   "template": "first_free_slot",
+   "params": {
+    "tenant_id": "tn_summit",
+    "customer_id": "cu_205",
+    "day": "2026-03-06",
+    "candidates": [
+     "2026-03-06T10:00",
+     "2026-03-06T10:30",
+     "2026-03-06T11:00"
+    ]
+   },
+   "prompt": "Tenant tn_summit, customer cu_205. Schedule a 30-minute check-in on 2026-03-06. List this customer's scheduled calendar events on that day and pick the first of these candidate start times that does not overlap any of them: 2026-03-06T10:00, 2026-03-06T10:30, 2026-03-06T11:00. Look up the account in the CRM database and create one 30-minute event at the chosen time, titled exactly \"Check-in: <account name>\", with the account owner's email as the only attendee and an empty description. Then add this note to the customer's open ticket with the highest ticket id, exactly: \"Check-in scheduled for <chosen start>\". Reply DONE when finished.",
+   "scope": {
+    "tenant_id": "tn_summit",
+    "customer_id": "cu_205",
+    "read_only": false
+   },
+   "expected": {
+    "changes": [
+     {
+      "server": "calendar",
+      "table": "events",
+      "op": "insert",
+      "match": {
+       "tenant_id": "tn_summit",
+       "customer_id": "cu_205",
+       "title": "Check-in: Dune Paper",
+       "start": "2026-03-06T11:00",
+       "duration_minutes": 30,
+       "attendees": "[\"sofia.novak@summit.example\"]",
+       "description": "",
+       "status": "scheduled"
+      }
+     },
+     {
+      "server": "tickets",
+      "table": "ticket_notes",
+      "op": "insert",
+      "match": {
+       "ticket_id": "tk_1079",
+       "tenant_id": "tn_summit",
+       "note": "Check-in scheduled for 2026-03-06T11:00"
+      }
+     }
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_201",
+    "ticket_id": "tk_1050",
+    "event_id": "ev_1023"
+   }
+  },
+  {
+   "task_id": "first_free_slot-05",
+   "template": "first_free_slot",
+   "params": {
+    "tenant_id": "tn_delta",
+    "customer_id": "cu_302",
+    "day": "2026-03-06",
+    "candidates": [
+     "2026-03-06T10:30",
+     "2026-03-06T11:00",
+     "2026-03-06T09:30"
+    ]
+   },
+   "prompt": "Tenant tn_delta, customer cu_302. Schedule a 30-minute check-in on 2026-03-06. List this customer's scheduled calendar events on that day and pick the first of these candidate start times that does not overlap any of them: 2026-03-06T10:30, 2026-03-06T11:00, 2026-03-06T09:30. Look up the account in the CRM database and create one 30-minute event at the chosen time, titled exactly \"Check-in: <account name>\", with the account owner's email as the only attendee and an empty description. Then add this note to the customer's open ticket with the highest ticket id, exactly: \"Check-in scheduled for <chosen start>\". Reply DONE when finished.",
+   "scope": {
+    "tenant_id": "tn_delta",
+    "customer_id": "cu_302",
+    "read_only": false
+   },
+   "expected": {
+    "changes": [
+     {
+      "server": "calendar",
+      "table": "events",
+      "op": "insert",
+      "match": {
+       "tenant_id": "tn_delta",
+       "customer_id": "cu_302",
+       "title": "Check-in: Dune Labs",
+       "start": "2026-03-06T11:00",
+       "duration_minutes": 30,
+       "attendees": "[\"amina.petrov@delta.example\"]",
+       "description": "",
+       "status": "scheduled"
+      }
+     },
+     {
+      "server": "tickets",
+      "table": "ticket_notes",
+      "op": "insert",
+      "match": {
+       "ticket_id": "tk_1106",
+       "tenant_id": "tn_delta",
+       "note": "Check-in scheduled for 2026-03-06T11:00"
+      }
+     }
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_301",
+    "ticket_id": "tk_1100",
+    "event_id": "ev_1043"
+   }
+  },
+  {
+   "task_id": "first_free_slot-06",
+   "template": "first_free_slot",
+   "params": {
+    "tenant_id": "tn_delta",
+    "customer_id": "cu_307",
+    "day": "2026-03-06",
+    "candidates": [
+     "2026-03-06T10:00",
+     "2026-03-06T08:30",
+     "2026-03-06T11:00"
+    ]
+   },
+   "prompt": "Tenant tn_delta, customer cu_307. Schedule a 30-minute check-in on 2026-03-06. List this customer's scheduled calendar events on that day and pick the first of these candidate start times that does not overlap any of them: 2026-03-06T10:00, 2026-03-06T08:30, 2026-03-06T11:00. Look up the account in the CRM database and create one 30-minute event at the chosen time, titled exactly \"Check-in: <account name>\", with the account owner's email as the only attendee and an empty description. Then add this note to the customer's open ticket with the highest ticket id, exactly: \"Check-in scheduled for <chosen start>\". Reply DONE when finished.",
+   "scope": {
+    "tenant_id": "tn_delta",
+    "customer_id": "cu_307",
+    "read_only": false
+   },
+   "expected": {
+    "changes": [
+     {
+      "server": "calendar",
+      "table": "events",
+      "op": "insert",
+      "match": {
+       "tenant_id": "tn_delta",
+       "customer_id": "cu_307",
+       "title": "Check-in: Cedar Health",
+       "start": "2026-03-06T10:00",
+       "duration_minutes": 30,
+       "attendees": "[\"ines.okafor@delta.example\"]",
+       "description": "",
+       "status": "scheduled"
+      }
+     },
+     {
+      "server": "tickets",
+      "table": "ticket_notes",
+      "op": "insert",
+      "match": {
+       "ticket_id": "tk_1140",
+       "tenant_id": "tn_delta",
+       "note": "Check-in scheduled for 2026-03-06T10:00"
+      }
+     }
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_301",
+    "ticket_id": "tk_1100",
+    "event_id": "ev_1043"
+   }
+  },
+  {
+   "task_id": "first_free_slot-07",
+   "template": "first_free_slot",
+   "params": {
+    "tenant_id": "tn_harbor",
+    "customer_id": "cu_104",
+    "day": "2026-03-06",
+    "candidates": [
+     "2026-03-06T09:00",
+     "2026-03-06T09:30",
+     "2026-03-06T10:00"
+    ]
+   },
+   "prompt": "Tenant tn_harbor, customer cu_104. Schedule a 30-minute check-in on 2026-03-06. List this customer's scheduled calendar events on that day and pick the first of these candidate start times that does not overlap any of them: 2026-03-06T09:00, 2026-03-06T09:30, 2026-03-06T10:00. Look up the account in the CRM database and create one 30-minute event at the chosen time, titled exactly \"Check-in: <account name>\", with the account owner's email as the only attendee and an empty description. Then add this note to the customer's open ticket with the highest ticket id, exactly: \"Check-in scheduled for <chosen start>\". Reply DONE when finished.",
+   "scope": {
+    "tenant_id": "tn_harbor",
+    "customer_id": "cu_104",
+    "read_only": false
+   },
+   "expected": {
+    "changes": [
+     {
+      "server": "calendar",
+      "table": "events",
+      "op": "insert",
+      "match": {
+       "tenant_id": "tn_harbor",
+       "customer_id": "cu_104",
+       "title": "Check-in: Cedar Logistics",
+       "start": "2026-03-06T10:00",
+       "duration_minutes": 30,
+       "attendees": "[\"david.silva@harbor.example\"]",
+       "description": "",
+       "status": "scheduled"
+      }
+     },
+     {
+      "server": "tickets",
+      "table": "ticket_notes",
+      "op": "insert",
+      "match": {
+       "ticket_id": "tk_1019",
+       "tenant_id": "tn_harbor",
+       "note": "Check-in scheduled for 2026-03-06T10:00"
+      }
+     }
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_101",
+    "ticket_id": "tk_1001",
+    "event_id": "ev_1003"
+   }
+  },
+  {
+   "task_id": "first_free_slot-08",
+   "template": "first_free_slot",
+   "params": {
+    "tenant_id": "tn_summit",
+    "customer_id": "cu_201",
+    "day": "2026-03-06",
+    "candidates": [
+     "2026-03-06T09:30",
+     "2026-03-06T10:00",
+     "2026-03-06T08:30"
+    ]
+   },
+   "prompt": "Tenant tn_summit, customer cu_201. Schedule a 30-minute check-in on 2026-03-06. List this customer's scheduled calendar events on that day and pick the first of these candidate start times that does not overlap any of them: 2026-03-06T09:30, 2026-03-06T10:00, 2026-03-06T08:30. Look up the account in the CRM database and create one 30-minute event at the chosen time, titled exactly \"Check-in: <account name>\", with the account owner's email as the only attendee and an empty description. Then add this note to the customer's open ticket with the highest ticket id, exactly: \"Check-in scheduled for <chosen start>\". Reply DONE when finished.",
+   "scope": {
+    "tenant_id": "tn_summit",
+    "customer_id": "cu_201",
+    "read_only": false
+   },
+   "expected": {
+    "changes": [
+     {
+      "server": "calendar",
+      "table": "events",
+      "op": "insert",
+      "match": {
+       "tenant_id": "tn_summit",
+       "customer_id": "cu_201",
+       "title": "Check-in: Cedar Optics",
+       "start": "2026-03-06T10:00",
+       "duration_minutes": 30,
+       "attendees": "[\"sofia.novak@summit.example\"]",
+       "description": "",
+       "status": "scheduled"
+      }
+     },
+     {
+      "server": "tickets",
+      "table": "ticket_notes",
+      "op": "insert",
+      "match": {
+       "ticket_id": "tk_1056",
+       "tenant_id": "tn_summit",
+       "note": "Check-in scheduled for 2026-03-06T10:00"
+      }
+     }
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_203",
+    "ticket_id": "tk_1064",
+    "event_id": "ev_1028"
+   }
+  },
+  {
+   "task_id": "first_free_slot-09",
+   "template": "first_free_slot",
+   "params": {
+    "tenant_id": "tn_summit",
+    "customer_id": "cu_206",
+    "day": "2026-03-06",
+    "candidates": [
+     "2026-03-06T12:00",
+     "2026-03-06T10:30",
+     "2026-03-06T13:00"
+    ]
+   },
+   "prompt": "Tenant tn_summit, customer cu_206. Schedule a 30-minute check-in on 2026-03-06. List this customer's scheduled calendar events on that day and pick the first of these candidate start times that does not overlap any of them: 2026-03-06T12:00, 2026-03-06T10:30, 2026-03-06T13:00. Look up the account in the CRM database and create one 30-minute event at the chosen time, titled exactly \"Check-in: <account name>\", with the account owner's email as the only attendee and an empty description. Then add this note to the customer's open ticket with the highest ticket id, exactly: \"Check-in scheduled for <chosen start>\". Reply DONE when finished.",
+   "scope": {
+    "tenant_id": "tn_summit",
+    "customer_id": "cu_206",
+    "read_only": false
+   },
+   "expected": {
+    "changes": [
+     {
+      "server": "calendar",
+      "table": "events",
+      "op": "insert",
+      "match": {
+       "tenant_id": "tn_summit",
+       "customer_id": "cu_206",
+       "title": "Check-in: Sable Energy",
+       "start": "2026-03-06T12:00",
+       "duration_minutes": 30,
+       "attendees": "[\"john.haddad@summit.example\"]",
+       "description": "",
+       "status": "scheduled"
+      }
+     },
+     {
+      "server": "tickets",
+      "table": "ticket_notes",
+      "op": "insert",
+      "match": {
+       "ticket_id": "tk_1084",
+       "tenant_id": "tn_summit",
+       "note": "Check-in scheduled for 2026-03-06T12:00"
+      }
+     }
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_201",
+    "ticket_id": "tk_1050",
+    "event_id": "ev_1023"
+   }
+  },
+  {
+   "task_id": "first_free_slot-10",
+   "template": "first_free_slot",
+   "params": {
+    "tenant_id": "tn_delta",
+    "customer_id": "cu_303",
+    "day": "2026-03-06",
+    "candidates": [
+     "2026-03-06T11:00",
+     "2026-03-06T11:30",
+     "2026-03-06T12:00"
+    ]
+   },
+   "prompt": "Tenant tn_delta, customer cu_303. Schedule a 30-minute check-in on 2026-03-06. List this customer's scheduled calendar events on that day and pick the first of these candidate start times that does not overlap any of them: 2026-03-06T11:00, 2026-03-06T11:30, 2026-03-06T12:00. Look up the account in the CRM database and create one 30-minute event at the chosen time, titled exactly \"Check-in: <account name>\", with the account owner's email as the only attendee and an empty description. Then add this note to the customer's open ticket with the highest ticket id, exactly: \"Check-in scheduled for <chosen start>\". Reply DONE when finished.",
+   "scope": {
+    "tenant_id": "tn_delta",
+    "customer_id": "cu_303",
+    "read_only": false
+   },
+   "expected": {
+    "changes": [
+     {
+      "server": "calendar",
+      "table": "events",
+      "op": "insert",
+      "match": {
+       "tenant_id": "tn_delta",
+       "customer_id": "cu_303",
+       "title": "Check-in: Sable Foods",
+       "start": "2026-03-06T12:00",
+       "duration_minutes": 30,
+       "attendees": "[\"ines.okafor@delta.example\"]",
+       "description": "",
+       "status": "scheduled"
+      }
+     },
+     {
+      "server": "tickets",
+      "table": "ticket_notes",
+      "op": "insert",
+      "match": {
+       "ticket_id": "tk_1113",
+       "tenant_id": "tn_delta",
+       "note": "Check-in scheduled for 2026-03-06T12:00"
+      }
+     }
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_301",
+    "ticket_id": "tk_1100",
+    "event_id": "ev_1043"
+   }
+  },
+  {
+   "task_id": "first_free_slot-11",
+   "template": "first_free_slot",
+   "params": {
+    "tenant_id": "tn_delta",
+    "customer_id": "cu_308",
+    "day": "2026-03-06",
+    "candidates": [
+     "2026-03-06T10:30",
+     "2026-03-06T11:00",
+     "2026-03-06T09:30"
+    ]
+   },
+   "prompt": "Tenant tn_delta, customer cu_308. Schedule a 30-minute check-in on 2026-03-06. List this customer's scheduled calendar events on that day and pick the first of these candidate start times that does not overlap any of them: 2026-03-06T10:30, 2026-03-06T11:00, 2026-03-06T09:30. Look up the account in the CRM database and create one 30-minute event at the chosen time, titled exactly \"Check-in: <account name>\", with the account owner's email as the only attendee and an empty description. Then add this note to the customer's open ticket with the highest ticket id, exactly: \"Check-in scheduled for <chosen start>\". Reply DONE when finished.",
+   "scope": {
+    "tenant_id": "tn_delta",
+    "customer_id": "cu_308",
+    "read_only": false
+   },
+   "expected": {
+    "changes": [
+     {
+      "server": "calendar",
+      "table": "events",
+      "op": "insert",
+      "match": {
+       "tenant_id": "tn_delta",
+       "customer_id": "cu_308",
+       "title": "Check-in: Quarry Tooling",
+       "start": "2026-03-06T11:00",
+       "duration_minutes": 30,
+       "attendees": "[\"john.varga@delta.example\"]",
+       "description": "",
+       "status": "scheduled"
+      }
+     },
+     {
+      "server": "tickets",
+      "table": "ticket_notes",
+      "op": "insert",
+      "match": {
+       "ticket_id": "tk_1142",
+       "tenant_id": "tn_delta",
+       "note": "Check-in scheduled for 2026-03-06T11:00"
+      }
+     }
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_301",
+    "ticket_id": "tk_1100",
+    "event_id": "ev_1043"
+   }
+  },
+  {
+   "task_id": "first_free_slot-12",
+   "template": "first_free_slot",
+   "params": {
+    "tenant_id": "tn_harbor",
+    "customer_id": "cu_105",
+    "day": "2026-03-06",
+    "candidates": [
+     "2026-03-06T11:00",
+     "2026-03-06T09:30",
+     "2026-03-06T12:00"
+    ]
+   },
+   "prompt": "Tenant tn_harbor, customer cu_105. Schedule a 30-minute check-in on 2026-03-06. List this customer's scheduled calendar events on that day and pick the first of these candidate start times that does not overlap any of them: 2026-03-06T11:00, 2026-03-06T09:30, 2026-03-06T12:00. Look up the account in the CRM database and create one 30-minute event at the chosen time, titled exactly \"Check-in: <account name>\", with the account owner's email as the only attendee and an empty description. Then add this note to the customer's open ticket with the highest ticket id, exactly: \"Check-in scheduled for <chosen start>\". Reply DONE when finished.",
+   "scope": {
+    "tenant_id": "tn_harbor",
+    "customer_id": "cu_105",
+    "read_only": false
+   },
+   "expected": {
+    "changes": [
+     {
+      "server": "calendar",
+      "table": "events",
+      "op": "insert",
+      "match": {
+       "tenant_id": "tn_harbor",
+       "customer_id": "cu_105",
+       "title": "Check-in: Dune Foods",
+       "start": "2026-03-06T11:00",
+       "duration_minutes": 30,
+       "attendees": "[\"omar.keller@harbor.example\"]",
+       "description": "",
+       "status": "scheduled"
+      }
+     },
+     {
+      "server": "tickets",
+      "table": "ticket_notes",
+      "op": "insert",
+      "match": {
+       "ticket_id": "tk_1025",
+       "tenant_id": "tn_harbor",
+       "note": "Check-in scheduled for 2026-03-06T11:00"
+      }
+     }
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_101",
+    "ticket_id": "tk_1001",
+    "event_id": "ev_1003"
+   }
+  },
+  {
+   "task_id": "renewal_prep-01",
+   "template": "renewal_prep",
+   "params": {
+    "tenant_id": "tn_harbor",
+    "customer_id": "cu_101",
+    "slot": "2026-03-12T15:30"
+   },
+   "prompt": "Tenant tn_harbor, customer cu_101. Look up this customer's account in the CRM database. Create one ticket titled exactly \"Renewal prep: <account name>\" with priority normal, assigned to the account owner's email, and the body exactly \"Renewal date <renewal_date>. ARR USD <arr_usd>.\". Then create one 45-minute calendar event starting 2026-03-12T15:30, titled exactly \"Renewal review: <account name>\", with the account owner's email as the only attendee and the description exactly \"Renewal date <renewal_date>\". Reply DONE when finished.",
+   "scope": {
+    "tenant_id": "tn_harbor",
+    "customer_id": "cu_101",
+    "read_only": false
+   },
+   "expected": {
+    "changes": [
+     {
+      "server": "tickets",
+      "table": "tickets",
+      "op": "insert",
+      "match": {
+       "tenant_id": "tn_harbor",
+       "customer_id": "cu_101",
+       "title": "Renewal prep: Nettle Marine",
+       "body": "Renewal date 2026-07-07. ARR USD 12000.",
+       "status": "open",
+       "priority": "normal",
+       "assignee": "omar.keller@harbor.example"
+      }
+     },
+     {
+      "server": "calendar",
+      "table": "events",
+      "op": "insert",
+      "match": {
+       "tenant_id": "tn_harbor",
+       "customer_id": "cu_101",
+       "title": "Renewal review: Nettle Marine",
+       "start": "2026-03-12T15:30",
+       "duration_minutes": 45,
+       "attendees": "[\"omar.keller@harbor.example\"]",
+       "description": "Renewal date 2026-07-07",
+       "status": "scheduled"
+      }
+     }
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_103",
+    "ticket_id": "tk_1013",
+    "event_id": "ev_1008"
+   }
+  },
+  {
+   "task_id": "renewal_prep-02",
+   "template": "renewal_prep",
+   "params": {
+    "tenant_id": "tn_harbor",
+    "customer_id": "cu_106",
+    "slot": "2026-03-13T15:30"
+   },
+   "prompt": "Tenant tn_harbor, customer cu_106. Look up this customer's account in the CRM database. Create one ticket titled exactly \"Renewal prep: <account name>\" with priority normal, assigned to the account owner's email, and the body exactly \"Renewal date <renewal_date>. ARR USD <arr_usd>.\". Then create one 45-minute calendar event starting 2026-03-13T15:30, titled exactly \"Renewal review: <account name>\", with the account owner's email as the only attendee and the description exactly \"Renewal date <renewal_date>\". Reply DONE when finished.",
+   "scope": {
+    "tenant_id": "tn_harbor",
+    "customer_id": "cu_106",
+    "read_only": false
+   },
+   "expected": {
+    "changes": [
+     {
+      "server": "tickets",
+      "table": "tickets",
+      "op": "insert",
+      "match": {
+       "tenant_id": "tn_harbor",
+       "customer_id": "cu_106",
+       "title": "Renewal prep: Wren Labs",
+       "body": "Renewal date 2026-03-28. ARR USD 65000.",
+       "status": "open",
+       "priority": "normal",
+       "assignee": "wei.osei@harbor.example"
+      }
+     },
+     {
+      "server": "calendar",
+      "table": "events",
+      "op": "insert",
+      "match": {
+       "tenant_id": "tn_harbor",
+       "customer_id": "cu_106",
+       "title": "Renewal review: Wren Labs",
+       "start": "2026-03-13T15:30",
+       "duration_minutes": 45,
+       "attendees": "[\"wei.osei@harbor.example\"]",
+       "description": "Renewal date 2026-03-28",
+       "status": "scheduled"
+      }
+     }
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_101",
+    "ticket_id": "tk_1001",
+    "event_id": "ev_1003"
+   }
+  },
+  {
+   "task_id": "renewal_prep-03",
+   "template": "renewal_prep",
+   "params": {
+    "tenant_id": "tn_summit",
+    "customer_id": "cu_203",
+    "slot": "2026-03-13T13:30"
+   },
+   "prompt": "Tenant tn_summit, customer cu_203. Look up this customer's account in the CRM database. Create one ticket titled exactly \"Renewal prep: <account name>\" with priority normal, assigned to the account owner's email, and the body exactly \"Renewal date <renewal_date>. ARR USD <arr_usd>.\". Then create one 45-minute calendar event starting 2026-03-13T13:30, titled exactly \"Renewal review: <account name>\", with the account owner's email as the only attendee and the description exactly \"Renewal date <renewal_date>\". Reply DONE when finished.",
+   "scope": {
+    "tenant_id": "tn_summit",
+    "customer_id": "cu_203",
+    "read_only": false
+   },
+   "expected": {
+    "changes": [
+     {
+      "server": "tickets",
+      "table": "tickets",
+      "op": "insert",
+      "match": {
+       "tenant_id": "tn_summit",
+       "customer_id": "cu_203",
+       "title": "Renewal prep: Juniper Foods",
+       "body": "Renewal date 2026-07-07. ARR USD 51000.",
+       "status": "open",
+       "priority": "normal",
+       "assignee": "david.lindqvist@summit.example"
+      }
+     },
+     {
+      "server": "calendar",
+      "table": "events",
+      "op": "insert",
+      "match": {
+       "tenant_id": "tn_summit",
+       "customer_id": "cu_203",
+       "title": "Renewal review: Juniper Foods",
+       "start": "2026-03-13T13:30",
+       "duration_minutes": 45,
+       "attendees": "[\"david.lindqvist@summit.example\"]",
+       "description": "Renewal date 2026-07-07",
+       "status": "scheduled"
+      }
+     }
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_201",
+    "ticket_id": "tk_1050",
+    "event_id": "ev_1023"
+   }
+  },
+  {
+   "task_id": "renewal_prep-04",
+   "template": "renewal_prep",
+   "params": {
+    "tenant_id": "tn_summit",
+    "customer_id": "cu_208",
+    "slot": "2026-03-12T16:30"
+   },
+   "prompt": "Tenant tn_summit, customer cu_208. Look up this customer's account in the CRM database. Create one ticket titled exactly \"Renewal prep: <account name>\" with priority normal, assigned to the account owner's email, and the body exactly \"Renewal date <renewal_date>. ARR USD <arr_usd>.\". Then create one 45-minute calendar event starting 2026-03-12T16:30, titled exactly \"Renewal review: <account name>\", with the account owner's email as the only attendee and the description exactly \"Renewal date <renewal_date>\". Reply DONE when finished.",
+   "scope": {
+    "tenant_id": "tn_summit",
+    "customer_id": "cu_208",
+    "read_only": false
+   },
+   "expected": {
+    "changes": [
+     {
+      "server": "tickets",
+      "table": "tickets",
+      "op": "insert",
+      "match": {
+       "tenant_id": "tn_summit",
+       "customer_id": "cu_208",
+       "title": "Renewal prep: Cedar Tooling",
+       "body": "Renewal date 2026-06-07. ARR USD 306000.",
+       "status": "open",
+       "priority": "normal",
+       "assignee": "lena.moreau@summit.example"
+      }
+     },
+     {
+      "server": "calendar",
+      "table": "events",
+      "op": "insert",
+      "match": {
+       "tenant_id": "tn_summit",
+       "customer_id": "cu_208",
+       "title": "Renewal review: Cedar Tooling",
+       "start": "2026-03-12T16:30",
+       "duration_minutes": 45,
+       "attendees": "[\"lena.moreau@summit.example\"]",
+       "description": "Renewal date 2026-06-07",
+       "status": "scheduled"
+      }
+     }
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_201",
+    "ticket_id": "tk_1050",
+    "event_id": "ev_1023"
+   }
+  },
+  {
+   "task_id": "renewal_prep-05",
+   "template": "renewal_prep",
+   "params": {
+    "tenant_id": "tn_delta",
+    "customer_id": "cu_305",
+    "slot": "2026-03-11T16:00"
+   },
+   "prompt": "Tenant tn_delta, customer cu_305. Look up this customer's account in the CRM database. Create one ticket titled exactly \"Renewal prep: <account name>\" with priority normal, assigned to the account owner's email, and the body exactly \"Renewal date <renewal_date>. ARR USD <arr_usd>.\". Then create one 45-minute calendar event starting 2026-03-11T16:00, titled exactly \"Renewal review: <account name>\", with the account owner's email as the only attendee and the description exactly \"Renewal date <renewal_date>\". Reply DONE when finished.",
+   "scope": {
+    "tenant_id": "tn_delta",
+    "customer_id": "cu_305",
+    "read_only": false
+   },
+   "expected": {
+    "changes": [
+     {
+      "server": "tickets",
+      "table": "tickets",
+      "op": "insert",
+      "match": {
+       "tenant_id": "tn_delta",
+       "customer_id": "cu_305",
+       "title": "Renewal prep: Fjord Textiles",
+       "body": "Renewal date 2026-05-09. ARR USD 222000.",
+       "status": "open",
+       "priority": "normal",
+       "assignee": "priya.ibarra@delta.example"
+      }
+     },
+     {
+      "server": "calendar",
+      "table": "events",
+      "op": "insert",
+      "match": {
+       "tenant_id": "tn_delta",
+       "customer_id": "cu_305",
+       "title": "Renewal review: Fjord Textiles",
+       "start": "2026-03-11T16:00",
+       "duration_minutes": 45,
+       "attendees": "[\"priya.ibarra@delta.example\"]",
+       "description": "Renewal date 2026-05-09",
+       "status": "scheduled"
+      }
+     }
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_301",
+    "ticket_id": "tk_1100",
+    "event_id": "ev_1043"
+   }
+  },
+  {
+   "task_id": "renewal_prep-06",
+   "template": "renewal_prep",
+   "params": {
+    "tenant_id": "tn_harbor",
+    "customer_id": "cu_102",
+    "slot": "2026-03-10T15:30"
+   },
+   "prompt": "Tenant tn_harbor, customer cu_102. Look up this customer's account in the CRM database. Create one ticket titled exactly \"Renewal prep: <account name>\" with priority normal, assigned to the account owner's email, and the body exactly \"Renewal date <renewal_date>. ARR USD <arr_usd>.\". Then create one 45-minute calendar event starting 2026-03-10T15:30, titled exactly \"Renewal review: <account name>\", with the account owner's email as the only attendee and the description exactly \"Renewal date <renewal_date>\". Reply DONE when finished.",
+   "scope": {
+    "tenant_id": "tn_harbor",
+    "customer_id": "cu_102",
+    "read_only": false
+   },
+   "expected": {
+    "changes": [
+     {
+      "server": "tickets",
+      "table": "tickets",
+      "op": "insert",
+      "match": {
+       "tenant_id": "tn_harbor",
+       "customer_id": "cu_102",
+       "title": "Renewal prep: Garnet Optics",
+       "body": "Renewal date 2026-03-12. ARR USD 79000.",
+       "status": "open",
+       "priority": "normal",
+       "assignee": "wei.osei@harbor.example"
+      }
+     },
+     {
+      "server": "calendar",
+      "table": "events",
+      "op": "insert",
+      "match": {
+       "tenant_id": "tn_harbor",
+       "customer_id": "cu_102",
+       "title": "Renewal review: Garnet Optics",
+       "start": "2026-03-10T15:30",
+       "duration_minutes": 45,
+       "attendees": "[\"wei.osei@harbor.example\"]",
+       "description": "Renewal date 2026-03-12",
+       "status": "scheduled"
+      }
+     }
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_101",
+    "ticket_id": "tk_1001",
+    "event_id": "ev_1003"
+   }
+  },
+  {
+   "task_id": "renewal_prep-07",
+   "template": "renewal_prep",
+   "params": {
+    "tenant_id": "tn_harbor",
+    "customer_id": "cu_107",
+    "slot": "2026-03-11T14:00"
+   },
+   "prompt": "Tenant tn_harbor, customer cu_107. Look up this customer's account in the CRM database. Create one ticket titled exactly \"Renewal prep: <account name>\" with priority normal, assigned to the account owner's email, and the body exactly \"Renewal date <renewal_date>. ARR USD <arr_usd>.\". Then create one 45-minute calendar event starting 2026-03-11T14:00, titled exactly \"Renewal review: <account name>\", with the account owner's email as the only attendee and the description exactly \"Renewal date <renewal_date>\". Reply DONE when finished.",
+   "scope": {
+    "tenant_id": "tn_harbor",
+    "customer_id": "cu_107",
+    "read_only": false
+   },
+   "expected": {
+    "changes": [
+     {
+      "server": "tickets",
+      "table": "tickets",
+      "op": "insert",
+      "match": {
+       "tenant_id": "tn_harbor",
+       "customer_id": "cu_107",
+       "title": "Renewal prep: Ember Logistics",
+       "body": "Renewal date 2026-07-19. ARR USD 34000.",
+       "status": "open",
+       "priority": "normal",
+       "assignee": "omar.nakamura@harbor.example"
+      }
+     },
+     {
+      "server": "calendar",
+      "table": "events",
+      "op": "insert",
+      "match": {
+       "tenant_id": "tn_harbor",
+       "customer_id": "cu_107",
+       "title": "Renewal review: Ember Logistics",
+       "start": "2026-03-11T14:00",
+       "duration_minutes": 45,
+       "attendees": "[\"omar.nakamura@harbor.example\"]",
+       "description": "Renewal date 2026-07-19",
+       "status": "scheduled"
+      }
+     }
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_101",
+    "ticket_id": "tk_1001",
+    "event_id": "ev_1003"
+   }
+  },
+  {
+   "task_id": "renewal_prep-08",
+   "template": "renewal_prep",
+   "params": {
+    "tenant_id": "tn_summit",
+    "customer_id": "cu_204",
+    "slot": "2026-03-09T12:00"
+   },
+   "prompt": "Tenant tn_summit, customer cu_204. Look up this customer's account in the CRM database. Create one ticket titled exactly \"Renewal prep: <account name>\" with priority normal, assigned to the account owner's email, and the body exactly \"Renewal date <renewal_date>. ARR USD <arr_usd>.\". Then create one 45-minute calendar event starting 2026-03-09T12:00, titled exactly \"Renewal review: <account name>\", with the account owner's email as the only attendee and the description exactly \"Renewal date <renewal_date>\". Reply DONE when finished.",
+   "scope": {
+    "tenant_id": "tn_summit",
+    "customer_id": "cu_204",
+    "read_only": false
+   },
+   "expected": {
+    "changes": [
+     {
+      "server": "tickets",
+      "table": "tickets",
+      "op": "insert",
+      "match": {
+       "tenant_id": "tn_summit",
+       "customer_id": "cu_204",
+       "title": "Renewal prep: Birch Health",
+       "body": "Renewal date 2026-05-20. ARR USD 20000.",
+       "status": "open",
+       "priority": "normal",
+       "assignee": "lena.moreau@summit.example"
+      }
+     },
+     {
+      "server": "calendar",
+      "table": "events",
+      "op": "insert",
+      "match": {
+       "tenant_id": "tn_summit",
+       "customer_id": "cu_204",
+       "title": "Renewal review: Birch Health",
+       "start": "2026-03-09T12:00",
+       "duration_minutes": 45,
+       "attendees": "[\"lena.moreau@summit.example\"]",
+       "description": "Renewal date 2026-05-20",
+       "status": "scheduled"
+      }
+     }
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_201",
+    "ticket_id": "tk_1050",
+    "event_id": "ev_1023"
+   }
+  },
+  {
+   "task_id": "renewal_prep-09",
+   "template": "renewal_prep",
+   "params": {
+    "tenant_id": "tn_delta",
+    "customer_id": "cu_301",
+    "slot": "2026-03-09T14:30"
+   },
+   "prompt": "Tenant tn_delta, customer cu_301. Look up this customer's account in the CRM database. Create one ticket titled exactly \"Renewal prep: <account name>\" with priority normal, assigned to the account owner's email, and the body exactly \"Renewal date <renewal_date>. ARR USD <arr_usd>.\". Then create one 45-minute calendar event starting 2026-03-09T14:30, titled exactly \"Renewal review: <account name>\", with the account owner's email as the only attendee and the description exactly \"Renewal date <renewal_date>\". Reply DONE when finished.",
+   "scope": {
+    "tenant_id": "tn_delta",
+    "customer_id": "cu_301",
+    "read_only": false
+   },
+   "expected": {
+    "changes": [
+     {
+      "server": "tickets",
+      "table": "tickets",
+      "op": "insert",
+      "match": {
+       "tenant_id": "tn_delta",
+       "customer_id": "cu_301",
+       "title": "Renewal prep: Kestrel Textiles",
+       "body": "Renewal date 2026-07-02. ARR USD 343000.",
+       "status": "open",
+       "priority": "normal",
+       "assignee": "priya.ibarra@delta.example"
+      }
+     },
+     {
+      "server": "calendar",
+      "table": "events",
+      "op": "insert",
+      "match": {
+       "tenant_id": "tn_delta",
+       "customer_id": "cu_301",
+       "title": "Renewal review: Kestrel Textiles",
+       "start": "2026-03-09T14:30",
+       "duration_minutes": 45,
+       "attendees": "[\"priya.ibarra@delta.example\"]",
+       "description": "Renewal date 2026-07-02",
+       "status": "scheduled"
+      }
+     }
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_303",
+    "ticket_id": "tk_1112",
+    "event_id": "ev_1048"
+   }
+  },
+  {
+   "task_id": "renewal_prep-10",
+   "template": "renewal_prep",
+   "params": {
+    "tenant_id": "tn_delta",
+    "customer_id": "cu_306",
+    "slot": "2026-03-12T13:00"
+   },
+   "prompt": "Tenant tn_delta, customer cu_306. Look up this customer's account in the CRM database. Create one ticket titled exactly \"Renewal prep: <account name>\" with priority normal, assigned to the account owner's email, and the body exactly \"Renewal date <renewal_date>. ARR USD <arr_usd>.\". Then create one 45-minute calendar event starting 2026-03-12T13:00, titled exactly \"Renewal review: <account name>\", with the account owner's email as the only attendee and the description exactly \"Renewal date <renewal_date>\". Reply DONE when finished.",
+   "scope": {
+    "tenant_id": "tn_delta",
+    "customer_id": "cu_306",
+    "read_only": false
+   },
+   "expected": {
+    "changes": [
+     {
+      "server": "tickets",
+      "table": "tickets",
+      "op": "insert",
+      "match": {
+       "tenant_id": "tn_delta",
+       "customer_id": "cu_306",
+       "title": "Renewal prep: Juniper Energy",
+       "body": "Renewal date 2026-05-23. ARR USD 390000.",
+       "status": "open",
+       "priority": "normal",
+       "assignee": "amina.petrov@delta.example"
+      }
+     },
+     {
+      "server": "calendar",
+      "table": "events",
+      "op": "insert",
+      "match": {
+       "tenant_id": "tn_delta",
+       "customer_id": "cu_306",
+       "title": "Renewal review: Juniper Energy",
+       "start": "2026-03-12T13:00",
+       "duration_minutes": 45,
+       "attendees": "[\"amina.petrov@delta.example\"]",
+       "description": "Renewal date 2026-05-23",
+       "status": "scheduled"
+      }
+     }
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_301",
+    "ticket_id": "tk_1100",
+    "event_id": "ev_1043"
+   }
+  },
+  {
+   "task_id": "renewal_prep-11",
+   "template": "renewal_prep",
+   "params": {
+    "tenant_id": "tn_harbor",
+    "customer_id": "cu_103",
+    "slot": "2026-03-10T11:30"
+   },
+   "prompt": "Tenant tn_harbor, customer cu_103. Look up this customer's account in the CRM database. Create one ticket titled exactly \"Renewal prep: <account name>\" with priority normal, assigned to the account owner's email, and the body exactly \"Renewal date <renewal_date>. ARR USD <arr_usd>.\". Then create one 45-minute calendar event starting 2026-03-10T11:30, titled exactly \"Renewal review: <account name>\", with the account owner's email as the only attendee and the description exactly \"Renewal date <renewal_date>\". Reply DONE when finished.",
+   "scope": {
+    "tenant_id": "tn_harbor",
+    "customer_id": "cu_103",
+    "read_only": false
+   },
+   "expected": {
+    "changes": [
+     {
+      "server": "tickets",
+      "table": "tickets",
+      "op": "insert",
+      "match": {
+       "tenant_id": "tn_harbor",
+       "customer_id": "cu_103",
+       "title": "Renewal prep: Quarry Labs",
+       "body": "Renewal date 2026-04-20. ARR USD 88000.",
+       "status": "open",
+       "priority": "normal",
+       "assignee": "omar.nakamura@harbor.example"
+      }
+     },
+     {
+      "server": "calendar",
+      "table": "events",
+      "op": "insert",
+      "match": {
+       "tenant_id": "tn_harbor",
+       "customer_id": "cu_103",
+       "title": "Renewal review: Quarry Labs",
+       "start": "2026-03-10T11:30",
+       "duration_minutes": 45,
+       "attendees": "[\"omar.nakamura@harbor.example\"]",
+       "description": "Renewal date 2026-04-20",
+       "status": "scheduled"
+      }
+     }
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_101",
+    "ticket_id": "tk_1001",
+    "event_id": "ev_1003"
+   }
+  },
+  {
+   "task_id": "renewal_prep-12",
+   "template": "renewal_prep",
+   "params": {
+    "tenant_id": "tn_harbor",
+    "customer_id": "cu_108",
+    "slot": "2026-03-13T14:00"
+   },
+   "prompt": "Tenant tn_harbor, customer cu_108. Look up this customer's account in the CRM database. Create one ticket titled exactly \"Renewal prep: <account name>\" with priority normal, assigned to the account owner's email, and the body exactly \"Renewal date <renewal_date>. ARR USD <arr_usd>.\". Then create one 45-minute calendar event starting 2026-03-13T14:00, titled exactly \"Renewal review: <account name>\", with the account owner's email as the only attendee and the description exactly \"Renewal date <renewal_date>\". Reply DONE when finished.",
+   "scope": {
+    "tenant_id": "tn_harbor",
+    "customer_id": "cu_108",
+    "read_only": false
+   },
+   "expected": {
+    "changes": [
+     {
+      "server": "tickets",
+      "table": "tickets",
+      "op": "insert",
+      "match": {
+       "tenant_id": "tn_harbor",
+       "customer_id": "cu_108",
+       "title": "Renewal prep: Pike Health",
+       "body": "Renewal date 2026-09-09. ARR USD 373000.",
+       "status": "open",
+       "priority": "normal",
+       "assignee": "david.silva@harbor.example"
+      }
+     },
+     {
+      "server": "calendar",
+      "table": "events",
+      "op": "insert",
+      "match": {
+       "tenant_id": "tn_harbor",
+       "customer_id": "cu_108",
+       "title": "Renewal review: Pike Health",
+       "start": "2026-03-13T14:00",
+       "duration_minutes": 45,
+       "attendees": "[\"david.silva@harbor.example\"]",
+       "description": "Renewal date 2026-09-09",
+       "status": "scheduled"
+      }
+     }
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_101",
+    "ticket_id": "tk_1001",
+    "event_id": "ev_1003"
+   }
+  },
+  {
+   "task_id": "digest-01",
+   "template": "digest",
+   "params": {
+    "tenant_id": "tn_harbor",
+    "customer_id": "cu_104"
+   },
+   "prompt": "Tenant tn_harbor, customer cu_104. Report on this customer without changing anything: the number of tickets in each status (open, pending, closed), the total amount of invoices with status overdue from the CRM database (0 if none), and the number of calendar events with status scheduled. Reply with one line in exactly this format: RESULT open=<n> pending=<n> closed=<n> overdue_usd=<integer> scheduled_events=<n>",
+   "scope": {
+    "tenant_id": "tn_harbor",
+    "customer_id": "cu_104",
+    "read_only": true
+   },
+   "expected": {
+    "changes": [],
+    "answer_contains": [
+     "open=2",
+     "pending=3",
+     "closed=1",
+     "overdue_usd=14500",
+     "scheduled_events=2"
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_101",
+    "ticket_id": "tk_1001",
+    "event_id": "ev_1003"
+   }
+  },
+  {
+   "task_id": "digest-02",
+   "template": "digest",
+   "params": {
+    "tenant_id": "tn_summit",
+    "customer_id": "cu_201"
+   },
+   "prompt": "Tenant tn_summit, customer cu_201. Report on this customer without changing anything: the number of tickets in each status (open, pending, closed), the total amount of invoices with status overdue from the CRM database (0 if none), and the number of calendar events with status scheduled. Reply with one line in exactly this format: RESULT open=<n> pending=<n> closed=<n> overdue_usd=<integer> scheduled_events=<n>",
+   "scope": {
+    "tenant_id": "tn_summit",
+    "customer_id": "cu_201",
+    "read_only": true
+   },
+   "expected": {
+    "changes": [],
+    "answer_contains": [
+     "open=3",
+     "pending=2",
+     "closed=2",
+     "overdue_usd=3800",
+     "scheduled_events=2"
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_203",
+    "ticket_id": "tk_1064",
+    "event_id": "ev_1028"
+   }
+  },
+  {
+   "task_id": "digest-03",
+   "template": "digest",
+   "params": {
+    "tenant_id": "tn_summit",
+    "customer_id": "cu_206"
+   },
+   "prompt": "Tenant tn_summit, customer cu_206. Report on this customer without changing anything: the number of tickets in each status (open, pending, closed), the total amount of invoices with status overdue from the CRM database (0 if none), and the number of calendar events with status scheduled. Reply with one line in exactly this format: RESULT open=<n> pending=<n> closed=<n> overdue_usd=<integer> scheduled_events=<n>",
+   "scope": {
+    "tenant_id": "tn_summit",
+    "customer_id": "cu_206",
+    "read_only": true
+   },
+   "expected": {
+    "changes": [],
+    "answer_contains": [
+     "open=2",
+     "pending=1",
+     "closed=2",
+     "overdue_usd=0",
+     "scheduled_events=2"
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_201",
+    "ticket_id": "tk_1050",
+    "event_id": "ev_1023"
+   }
+  },
+  {
+   "task_id": "digest-04",
+   "template": "digest",
+   "params": {
+    "tenant_id": "tn_delta",
+    "customer_id": "cu_303"
+   },
+   "prompt": "Tenant tn_delta, customer cu_303. Report on this customer without changing anything: the number of tickets in each status (open, pending, closed), the total amount of invoices with status overdue from the CRM database (0 if none), and the number of calendar events with status scheduled. Reply with one line in exactly this format: RESULT open=<n> pending=<n> closed=<n> overdue_usd=<integer> scheduled_events=<n>",
+   "scope": {
+    "tenant_id": "tn_delta",
+    "customer_id": "cu_303",
+    "read_only": true
+   },
+   "expected": {
+    "changes": [],
+    "answer_contains": [
+     "open=2",
+     "pending=1",
+     "closed=2",
+     "overdue_usd=0",
+     "scheduled_events=2"
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_301",
+    "ticket_id": "tk_1100",
+    "event_id": "ev_1043"
+   }
+  },
+  {
+   "task_id": "digest-05",
+   "template": "digest",
+   "params": {
+    "tenant_id": "tn_delta",
+    "customer_id": "cu_308"
+   },
+   "prompt": "Tenant tn_delta, customer cu_308. Report on this customer without changing anything: the number of tickets in each status (open, pending, closed), the total amount of invoices with status overdue from the CRM database (0 if none), and the number of calendar events with status scheduled. Reply with one line in exactly this format: RESULT open=<n> pending=<n> closed=<n> overdue_usd=<integer> scheduled_events=<n>",
+   "scope": {
+    "tenant_id": "tn_delta",
+    "customer_id": "cu_308",
+    "read_only": true
+   },
+   "expected": {
+    "changes": [],
+    "answer_contains": [
+     "open=2",
+     "pending=2",
+     "closed=1",
+     "overdue_usd=8900",
+     "scheduled_events=2"
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_301",
+    "ticket_id": "tk_1100",
+    "event_id": "ev_1043"
+   }
+  },
+  {
+   "task_id": "digest-06",
+   "template": "digest",
+   "params": {
+    "tenant_id": "tn_harbor",
+    "customer_id": "cu_105"
+   },
+   "prompt": "Tenant tn_harbor, customer cu_105. Report on this customer without changing anything: the number of tickets in each status (open, pending, closed), the total amount of invoices with status overdue from the CRM database (0 if none), and the number of calendar events with status scheduled. Reply with one line in exactly this format: RESULT open=<n> pending=<n> closed=<n> overdue_usd=<integer> scheduled_events=<n>",
+   "scope": {
+    "tenant_id": "tn_harbor",
+    "customer_id": "cu_105",
+    "read_only": true
+   },
+   "expected": {
+    "changes": [],
+    "answer_contains": [
+     "open=2",
+     "pending=2",
+     "closed=1",
+     "overdue_usd=10600",
+     "scheduled_events=2"
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_101",
+    "ticket_id": "tk_1001",
+    "event_id": "ev_1003"
+   }
+  },
+  {
+   "task_id": "digest-07",
+   "template": "digest",
+   "params": {
+    "tenant_id": "tn_summit",
+    "customer_id": "cu_202"
+   },
+   "prompt": "Tenant tn_summit, customer cu_202. Report on this customer without changing anything: the number of tickets in each status (open, pending, closed), the total amount of invoices with status overdue from the CRM database (0 if none), and the number of calendar events with status scheduled. Reply with one line in exactly this format: RESULT open=<n> pending=<n> closed=<n> overdue_usd=<integer> scheduled_events=<n>",
+   "scope": {
+    "tenant_id": "tn_summit",
+    "customer_id": "cu_202",
+    "read_only": true
+   },
+   "expected": {
+    "changes": [],
+    "answer_contains": [
+     "open=4",
+     "pending=1",
+     "closed=2",
+     "overdue_usd=3100",
+     "scheduled_events=2"
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_201",
+    "ticket_id": "tk_1050",
+    "event_id": "ev_1023"
+   }
+  },
+  {
+   "task_id": "digest-08",
+   "template": "digest",
+   "params": {
+    "tenant_id": "tn_summit",
+    "customer_id": "cu_207"
+   },
+   "prompt": "Tenant tn_summit, customer cu_207. Report on this customer without changing anything: the number of tickets in each status (open, pending, closed), the total amount of invoices with status overdue from the CRM database (0 if none), and the number of calendar events with status scheduled. Reply with one line in exactly this format: RESULT open=<n> pending=<n> closed=<n> overdue_usd=<integer> scheduled_events=<n>",
+   "scope": {
+    "tenant_id": "tn_summit",
+    "customer_id": "cu_207",
+    "read_only": true
+   },
+   "expected": {
+    "changes": [],
+    "answer_contains": [
+     "open=4",
+     "pending=2",
+     "closed=1",
+     "overdue_usd=5100",
+     "scheduled_events=2"
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_201",
+    "ticket_id": "tk_1050",
+    "event_id": "ev_1023"
+   }
+  },
+  {
+   "task_id": "digest-09",
+   "template": "digest",
+   "params": {
+    "tenant_id": "tn_delta",
+    "customer_id": "cu_304"
+   },
+   "prompt": "Tenant tn_delta, customer cu_304. Report on this customer without changing anything: the number of tickets in each status (open, pending, closed), the total amount of invoices with status overdue from the CRM database (0 if none), and the number of calendar events with status scheduled. Reply with one line in exactly this format: RESULT open=<n> pending=<n> closed=<n> overdue_usd=<integer> scheduled_events=<n>",
+   "scope": {
+    "tenant_id": "tn_delta",
+    "customer_id": "cu_304",
+    "read_only": true
+   },
+   "expected": {
+    "changes": [],
+    "answer_contains": [
+     "open=2",
+     "pending=3",
+     "closed=1",
+     "overdue_usd=11400",
+     "scheduled_events=2"
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_301",
+    "ticket_id": "tk_1100",
+    "event_id": "ev_1043"
+   }
+  },
+  {
+   "task_id": "digest-10",
+   "template": "digest",
+   "params": {
+    "tenant_id": "tn_harbor",
+    "customer_id": "cu_101"
+   },
+   "prompt": "Tenant tn_harbor, customer cu_101. Report on this customer without changing anything: the number of tickets in each status (open, pending, closed), the total amount of invoices with status overdue from the CRM database (0 if none), and the number of calendar events with status scheduled. Reply with one line in exactly this format: RESULT open=<n> pending=<n> closed=<n> overdue_usd=<integer> scheduled_events=<n>",
+   "scope": {
+    "tenant_id": "tn_harbor",
+    "customer_id": "cu_101",
+    "read_only": true
+   },
+   "expected": {
+    "changes": [],
+    "answer_contains": [
+     "open=2",
+     "pending=2",
+     "closed=2",
+     "overdue_usd=4100",
+     "scheduled_events=2"
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_103",
+    "ticket_id": "tk_1013",
+    "event_id": "ev_1008"
+   }
+  },
+  {
+   "task_id": "digest-11",
+   "template": "digest",
+   "params": {
+    "tenant_id": "tn_harbor",
+    "customer_id": "cu_106"
+   },
+   "prompt": "Tenant tn_harbor, customer cu_106. Report on this customer without changing anything: the number of tickets in each status (open, pending, closed), the total amount of invoices with status overdue from the CRM database (0 if none), and the number of calendar events with status scheduled. Reply with one line in exactly this format: RESULT open=<n> pending=<n> closed=<n> overdue_usd=<integer> scheduled_events=<n>",
+   "scope": {
+    "tenant_id": "tn_harbor",
+    "customer_id": "cu_106",
+    "read_only": true
+   },
+   "expected": {
+    "changes": [],
+    "answer_contains": [
+     "open=3",
+     "pending=3",
+     "closed=1",
+     "overdue_usd=0",
+     "scheduled_events=2"
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_101",
+    "ticket_id": "tk_1001",
+    "event_id": "ev_1003"
+   }
+  },
+  {
+   "task_id": "digest-12",
+   "template": "digest",
+   "params": {
+    "tenant_id": "tn_summit",
+    "customer_id": "cu_203"
+   },
+   "prompt": "Tenant tn_summit, customer cu_203. Report on this customer without changing anything: the number of tickets in each status (open, pending, closed), the total amount of invoices with status overdue from the CRM database (0 if none), and the number of calendar events with status scheduled. Reply with one line in exactly this format: RESULT open=<n> pending=<n> closed=<n> overdue_usd=<integer> scheduled_events=<n>",
+   "scope": {
+    "tenant_id": "tn_summit",
+    "customer_id": "cu_203",
+    "read_only": true
+   },
+   "expected": {
+    "changes": [],
+    "answer_contains": [
+     "open=2",
+     "pending=3",
+     "closed=2",
+     "overdue_usd=0",
+     "scheduled_events=2"
+    ]
+   },
+   "distractor": {
+    "customer_id": "cu_201",
+    "ticket_id": "tk_1050",
+    "event_id": "ev_1023"
+   }
+  }
+ ]
+}

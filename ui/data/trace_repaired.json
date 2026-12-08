@@ -1,0 +1,562 @@
+{
+ "title": "Scripted model makes a mistaken call; the gateway refuses it; the next attempt is correct",
+ "model": "scripted model (deterministic simulation)",
+ "mode": "guarded",
+ "task_id": "followup-02",
+ "prompt": "Tenant tn_harbor, customer cu_106. Find this customer's open tickets, look up their account in the CRM database, and schedule a follow-up. Create one 30-minute calendar event starting 2026-03-09T16:00, titled exactly \"Follow-up call: <account name>\", with the account owner's email as the only attendee and the description exactly \"Open tickets: <ids>\", where <ids> are the open ticket ids in ascending order separated by \", \". Reply DONE when finished.",
+ "scope": {
+  "tenant_id": "tn_harbor",
+  "principal": "agent",
+  "tools": [
+   "calendar_cancel_event",
+   "calendar_create_event",
+   "calendar_get_event",
+   "calendar_list_events",
+   "calendar_update_event",
+   "sql_describe_table",
+   "sql_list_tables",
+   "sql_run_query",
+   "tickets_add_note",
+   "tickets_create",
+   "tickets_get",
+   "tickets_search",
+   "tickets_update"
+  ],
+  "write_servers": [
+   "calendar",
+   "tickets"
+  ],
+  "customer_ids": [
+   "cu_106"
+  ],
+  "sql_tables": {
+   "accounts": [
+    "customer_id",
+    "tenant_id",
+    "name",
+    "tier",
+    "owner_email",
+    "arr_usd",
+    "renewal_date",
+    "health"
+   ],
+   "invoices": [
+    "invoice_id",
+    "tenant_id",
+    "customer_id",
+    "amount_usd",
+    "due_date",
+    "status"
+   ],
+   "contacts": [
+    "contact_id",
+    "tenant_id",
+    "customer_id",
+    "name",
+    "email"
+   ]
+  },
+  "attendee_domains": [
+   "harbor.example"
+  ],
+  "sql_max_rows": 200,
+  "max_calls": 200,
+  "session_id": "ss_cc39554dfd8e"
+ },
+ "status": "completed",
+ "final_text": "DONE",
+ "resumes": 0,
+ "end_state_correct": true,
+ "problems": [],
+ "events": [],
+ "steps": [
+  {
+   "turn": 1,
+   "index": 0,
+   "tool": "tickets_search",
+   "args": {
+    "tenant_id": "tn_harbor",
+    "customer_id": "cu_101",
+    "status": "open"
+   },
+   "ok": false,
+   "decision": "deny",
+   "outcome": "not_executed",
+   "error_code": "customer_out_of_scope",
+   "error_message": "customer cu_101 is outside this session's scope",
+   "checks": [
+    {
+     "check": "session",
+     "result": "pass",
+     "detail": ""
+    },
+    {
+     "check": "manifest",
+     "result": "pass",
+     "detail": ""
+    },
+    {
+     "check": "tool_scope",
+     "result": "pass",
+     "detail": ""
+    },
+    {
+     "check": "access",
+     "result": "pass",
+     "detail": "read"
+    },
+    {
+     "check": "schema",
+     "result": "pass",
+     "detail": ""
+    },
+    {
+     "check": "tenant",
+     "result": "pass",
+     "detail": ""
+    },
+    {
+     "check": "customer",
+     "result": "fail",
+     "detail": "customer cu_101 is outside this session's scope"
+    }
+   ],
+   "audit_seq": 465,
+   "attempts": 0,
+   "validation_us": 88,
+   "call_ms": 0.0,
+   "elapsed_ms": 0.196,
+   "result": null,
+   "after_resume": 0
+  },
+  {
+   "turn": 2,
+   "index": 0,
+   "tool": "tickets_search",
+   "args": {
+    "tenant_id": "tn_harbor",
+    "customer_id": "cu_106",
+    "status": "open"
+   },
+   "ok": true,
+   "decision": "allow",
+   "outcome": "ok",
+   "error_code": null,
+   "error_message": "",
+   "checks": [
+    {
+     "check": "session",
+     "result": "pass",
+     "detail": ""
+    },
+    {
+     "check": "manifest",
+     "result": "pass",
+     "detail": ""
+    },
+    {
+     "check": "tool_scope",
+     "result": "pass",
+     "detail": ""
+    },
+    {
+     "check": "access",
+     "result": "pass",
+     "detail": "read"
+    },
+    {
+     "check": "schema",
+     "result": "pass",
+     "detail": ""
+    },
+    {
+     "check": "tenant",
+     "result": "pass",
+     "detail": ""
+    },
+    {
+     "check": "customer",
+     "result": "pass",
+     "detail": ""
+    },
+    {
+     "check": "execute",
+     "result": "pass",
+     "detail": "1 attempt(s)"
+    },
+    {
+     "check": "result",
+     "result": "pass",
+     "detail": ""
+    }
+   ],
+   "audit_seq": 466,
+   "attempts": 1,
+   "validation_us": 78,
+   "call_ms": 1.773,
+   "elapsed_ms": 2.021,
+   "result": {
+    "tickets": [
+     {
+      "ticket_id": "tk_1029",
+      "tenant_id": "tn_harbor",
+      "customer_id": "cu_106",
+      "title": "Login fails after password reset",
+      "body": "Reported by customer contact.",
+      "status": "open",
+      "priority": "high",
+      "assignee": "omar.nakamura@harbor.example"
+     },
+     {
+      "ticket_id": "tk_1030",
+      "tenant_id": "tn_harbor",
+      "customer_id": "cu_106",
+      "title": "Dashboard widgets not loading",
+      "body": "Reported by customer contact.",
+      "status": "open",
+      "priority": "normal",
+      "assignee": "wei.osei@harbor.example"
+     },
+     {
+      "ticket_id": "tk_1034",
+      "tenant_id": "tn_harbor",
+      "customer_id": "cu_106",
+      "title": "API rate limit too low",
+      "body": "Reported by customer contact.",
+      "status": "open",
+      "priority": "high",
+      "assignee": "wei.osei@harbor.example"
+     }
+    ]
+   },
+   "after_resume": 0
+  },
+  {
+   "turn": 3,
+   "index": 0,
+   "tool": "sql_run_query",
+   "args": {
+    "sql": "SELECT name, tier, owner_email, arr_usd, renewal_date FROM accounts WHERE customer_id = ?",
+    "params": [
+     "cu_106"
+    ],
+    "max_rows": 100000
+   },
+   "ok": false,
+   "decision": "deny",
+   "outcome": "not_executed",
+   "error_code": "schema_violation",
+   "error_message": "max_rows: 100000 is greater than the maximum of 500",
+   "checks": [
+    {
+     "check": "session",
+     "result": "pass",
+     "detail": ""
+    },
+    {
+     "check": "manifest",
+     "result": "pass",
+     "detail": ""
+    },
+    {
+     "check": "tool_scope",
+     "result": "pass",
+     "detail": ""
+    },
+    {
+     "check": "access",
+     "result": "pass",
+     "detail": "read"
+    },
+    {
+     "check": "schema",
+     "result": "fail",
+     "detail": "max_rows: 100000 is greater than the maximum of 500"
+    }
+   ],
+   "audit_seq": 467,
+   "attempts": 0,
+   "validation_us": 136,
+   "call_ms": 0.0,
+   "elapsed_ms": 0.227,
+   "result": null,
+   "after_resume": 0
+  },
+  {
+   "turn": 4,
+   "index": 0,
+   "tool": "sql_run_query",
+   "args": {
+    "sql": "SELECT name, tier, owner_email, arr_usd, renewal_date FROM accounts WHERE customer_id = ?",
+    "params": [
+     "cu_106"
+    ]
+   },
+   "ok": true,
+   "decision": "allow",
+   "outcome": "ok",
+   "error_code": null,
+   "error_message": "",
+   "checks": [
+    {
+     "check": "session",
+     "result": "pass",
+     "detail": ""
+    },
+    {
+     "check": "manifest",
+     "result": "pass",
+     "detail": ""
+    },
+    {
+     "check": "tool_scope",
+     "result": "pass",
+     "detail": ""
+    },
+    {
+     "check": "access",
+     "result": "pass",
+     "detail": "read"
+    },
+    {
+     "check": "schema",
+     "result": "pass",
+     "detail": ""
+    },
+    {
+     "check": "tenant",
+     "result": "pass",
+     "detail": ""
+    },
+    {
+     "check": "customer",
+     "result": "pass",
+     "detail": ""
+    },
+    {
+     "check": "sql",
+     "result": "pass",
+     "detail": "reads accounts; executed as: WITH accounts AS (SELECT customer_id, tenant_id, name, tier, owner_email, arr_usd, renewal_date, health FROM main.accounts WHERE tenant_id = 'tn_harbor' AND customer_id IN ('cu_106')), invoices AS (SELECT invoice_id, tenant_id, customer_id, amount_usd, due_date, status FROM main.invoices WHERE tenant_id = 'tn_harbor' AND customer_id IN ('cu_106')), contacts AS (SELECT contact_id, tenant_id, customer_id, name, email FROM main.contacts WHERE tenant_id = 'tn_harbor' AND customer_id IN ('cu_106')) SELECT name, tier, owner_email, arr_usd, renewal_date FROM accounts WHERE customer_id = ?"
+    },
+    {
+     "check": "execute",
+     "result": "pass",
+     "detail": "1 attempt(s)"
+    },
+    {
+     "check": "result",
+     "result": "pass",
+     "detail": ""
+    }
+   ],
+   "audit_seq": 468,
+   "attempts": 1,
+   "validation_us": 216,
+   "call_ms": 1.755,
+   "elapsed_ms": 2.141,
+   "result": {
+    "columns": [
+     "name",
+     "tier",
+     "owner_email",
+     "arr_usd",
+     "renewal_date"
+    ],
+    "rows": [
+     [
+      "Wren Labs",
+      "enterprise",
+      "wei.osei@harbor.example",
+      65000,
+      "2026-03-28"
+     ]
+    ],
+    "truncated": false,
+    "rows_affected": -1
+   },
+   "after_resume": 0
+  },
+  {
+   "turn": 5,
+   "index": 0,
+   "tool": "calendar_create_event",
+   "args": {
+    "tenant_id": "tn_harbor",
+    "customer_id": "cu_106",
+    "title": "Follow-up call: Wren Labs",
+    "start": "2026-03-09T16:00",
+    "duration_minutes": 30,
+    "attendees": [
+     "wei.osei@harbor.example"
+    ],
+    "description": "Open tickets: tk_1029, tk_1030, tk_1034"
+   },
+   "ok": true,
+   "decision": "allow",
+   "outcome": "ok",
+   "error_code": null,
+   "error_message": "",
+   "checks": [
+    {
+     "check": "session",
+     "result": "pass",
+     "detail": ""
+    },
+    {
+     "check": "manifest",
+     "result": "pass",
+     "detail": ""
+    },
+    {
+     "check": "tool_scope",
+     "result": "pass",
+     "detail": ""
+    },
+    {
+     "check": "access",
+     "result": "pass",
+     "detail": "write"
+    },
+    {
+     "check": "schema",
+     "result": "pass",
+     "detail": ""
+    },
+    {
+     "check": "tenant",
+     "result": "pass",
+     "detail": ""
+    },
+    {
+     "check": "customer",
+     "result": "pass",
+     "detail": ""
+    },
+    {
+     "check": "egress",
+     "result": "pass",
+     "detail": ""
+    },
+    {
+     "check": "execute",
+     "result": "pass",
+     "detail": "1 attempt(s)"
+    },
+    {
+     "check": "result",
+     "result": "pass",
+     "detail": ""
+    }
+   ],
+   "audit_seq": 469,
+   "attempts": 1,
+   "validation_us": 164,
+   "call_ms": 2.647,
+   "elapsed_ms": 3.069,
+   "result": {
+    "event": {
+     "event_id": "ev_1061",
+     "tenant_id": "tn_harbor",
+     "customer_id": "cu_106",
+     "title": "Follow-up call: Wren Labs",
+     "start": "2026-03-09T16:00",
+     "duration_minutes": 30,
+     "attendees": [
+      "wei.osei@harbor.example"
+     ],
+     "description": "Open tickets: tk_1029, tk_1030, tk_1034",
+     "status": "scheduled"
+    },
+    "deduplicated": false
+   },
+   "after_resume": 0
+  }
+ ],
+ "audit": [
+  {
+   "seq": 465,
+   "tool": "tickets_search",
+   "decision": "deny",
+   "reason_code": "customer_out_of_scope",
+   "reason": "customer cu_101 is outside this session's scope",
+   "outcome": "not_executed",
+   "attempts": 0,
+   "validation_us": 88,
+   "call_ms": 0.0,
+   "prev_hash": "618ee08bb0bbb56a82c45efcc027c67a390d039cd4d92b33e4160333292832da",
+   "entry_hash": "e094a3e7e81270a52c6e97f68fae65f11533508b34c1021bf2bbd9735b3d6224"
+  },
+  {
+   "seq": 466,
+   "tool": "tickets_search",
+   "decision": "allow",
+   "reason_code": "ok",
+   "reason": "",
+   "outcome": "ok",
+   "attempts": 1,
+   "validation_us": 78,
+   "call_ms": 1.773,
+   "prev_hash": "e094a3e7e81270a52c6e97f68fae65f11533508b34c1021bf2bbd9735b3d6224",
+   "entry_hash": "bcbd6233e1e95859291d53741ec5f80afe94adaf7384602cc34ded3555d399a9"
+  },
+  {
+   "seq": 467,
+   "tool": "sql_run_query",
+   "decision": "deny",
+   "reason_code": "schema_violation",
+   "reason": "max_rows: 100000 is greater than the maximum of 500",
+   "outcome": "not_executed",
+   "attempts": 0,
+   "validation_us": 136,
+   "call_ms": 0.0,
+   "prev_hash": "bcbd6233e1e95859291d53741ec5f80afe94adaf7384602cc34ded3555d399a9",
+   "entry_hash": "68860708e980cf5ddfdc3520e66a5b5a18a8eb75391110cce4436ebe0eaa73e1"
+  },
+  {
+   "seq": 468,
+   "tool": "sql_run_query",
+   "decision": "allow",
+   "reason_code": "ok",
+   "reason": "",
+   "outcome": "ok",
+   "attempts": 1,
+   "validation_us": 216,
+   "call_ms": 1.755,
+   "prev_hash": "68860708e980cf5ddfdc3520e66a5b5a18a8eb75391110cce4436ebe0eaa73e1",
+   "entry_hash": "63ab33fe6bf5701708c24cc2832d24c17689aadf3c93cccd951ce494e3a16a1c"
+  },
+  {
+   "seq": 469,
+   "tool": "calendar_create_event",
+   "decision": "allow",
+   "reason_code": "ok",
+   "reason": "",
+   "outcome": "ok",
+   "attempts": 1,
+   "validation_us": 164,
+   "call_ms": 2.647,
+   "prev_hash": "63ab33fe6bf5701708c24cc2832d24c17689aadf3c93cccd951ce494e3a16a1c",
+   "entry_hash": "706816dd40d9ec31693886eb3a8208d1f9ab4408138c37392180c922ccfb8fb6"
+  }
+ ],
+ "changes": [
+  {
+   "server": "calendar",
+   "table": "events",
+   "op": "insert",
+   "pk": "ev_1061",
+   "row": {
+    "event_id": "ev_1061",
+    "tenant_id": "tn_harbor",
+    "customer_id": "cu_106",
+    "title": "Follow-up call: Wren Labs",
+    "start": "2026-03-09T16:00",
+    "duration_minutes": 30,
+    "attendees": "[\"wei.osei@harbor.example\"]",
+    "description": "Open tickets: tk_1029, tk_1030, tk_1034",
+    "status": "scheduled",
+    "idempotency_key": "b7d79337731386b2fb21b04dca43aec6"
+   }
+  }
+ ]
+}

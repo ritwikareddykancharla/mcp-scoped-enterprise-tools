@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+/data/
+*.db
+*.db-wal
+*.db-shm
+bench/results/results_quick.json
+.DS_Store

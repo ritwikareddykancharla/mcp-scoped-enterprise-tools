@@ -1,0 +1,28 @@
+# Not built or run on the development machine (Docker was not installed there). See README.
+services:
+  gateway:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      SCOPED_TOOLS_WORK_DIR: /data
+      SCOPED_TOOLS_CALL_TIMEOUT: "2.0"
+      # Only needed for model=bedrock. Credentials come from the mounted AWS config, never from the image.
+      AWS_REGION: ${AWS_REGION:-us-west-2}
+      AWS_PROFILE: ${AWS_PROFILE:-default}
+      BEDROCK_MODEL_ID: ${BEDROCK_MODEL_ID:-us.anthropic.claude-sonnet-4-6}
+    volumes:
+      - gateway-data:/data
+      - ${HOME}/.aws:/home/app/.aws:ro
+    restart: unless-stopped
+
+  # One-off: docker compose run --rm benchmark
+  benchmark:
+    build: .
+    profiles: ["bench"]
+    command: ["uv", "run", "--no-sync", "python", "bench/run_benchmark.py"]
+    volumes:
+      - ./bench/results:/app/bench/results
+
+volumes:
+  gateway-data:

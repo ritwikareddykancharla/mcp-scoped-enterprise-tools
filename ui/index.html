@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scope-checked MCP tool calls: recorded runs and measurements</title>
+<meta name="description" content="Three MCP servers behind a permission layer that validates every tool call against a JSON schema and a session scope, with an audit log. Recorded runs and benchmark results against an unchecked baseline.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=3">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-row">
+    <nav aria-label="Sections">
+      <a href="#run">Recorded run</a>
+      <a href="#design">Design</a>
+      <a href="#adversarial">Adversarial suite</a>
+      <a href="#results">Results</a>
+    </nav>
+    <button id="theme" type="button" aria-label="Switch between light and dark theme">Dark theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="intro">
+    <h1>Scope-checked tool calls for three MCP servers</h1>
+    <p class="lede">A calendar server, a ticket-tracker server and a SQL server, written with the official MCP Python SDK and backed by SQLite. An agent reaches them only through a gateway that checks each call against a JSON schema and the session's scope, then writes the decision to an audit log. The baseline is the same agent calling the same tools directly.</p>
+    <div id="headline" class="headline" aria-live="polite"></div>
+    <p id="provenance" class="provenance"></p>
+  </section>
+
+  <section id="run">
+    <h2>One recorded task, call by call</h2>
+    <p class="section-note">Each row is one tool call. The strip shows which gateway checks ran and how they ended. Select a row to see the arguments, the result and the audit entry.</p>
+    <div id="trace-tabs" class="tabs" role="tablist" aria-label="Recorded runs"></div>
+    <div id="trace" class="trace"></div>
+  </section>
+
+  <section id="design">
+    <h2>How a call travels</h2>
+    <p class="section-note">Solid lines are the checked path. The dashed line is the baseline, which skips the gateway. The lower band is what happens when a server process dies during a call.</p>
+    <div class="diagram-scroll">
+      <svg class="diagram" viewBox="0 -16 980 536" role="img" aria-labelledby="dg-title dg-desc">
+        <title id="dg-title">Architecture</title>
+        <desc id="dg-desc">The agent loop asks a model for tool calls and sends each call to the gateway. The gateway runs its checks, writes an audit entry, and calls one of three MCP servers over stdio. Each server owns one SQLite store. The baseline calls the servers directly. When a server dies the gateway returns a clean error, the task is checkpointed, the server is restarted and the task resumes with the same idempotency key.</desc>
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="dg-head"/></marker>
+          <marker id="arr-f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="dg-head-f"/></marker>
+        </defs>
+        <g class="dg-box"><rect x="20" y="40" width="180" height="150" rx="6"/></g>
+        <text x="36" y="66" class="dg-h">Agent loop</text>
+        <text x="36" y="90" class="dg-t">ask model, run calls,</text>
+        <text x="36" y="108" class="dg-t">feed results back</text>
+        <rect x="36" y="124" width="150" height="24" rx="4" class="dg-chip"/><text x="44" y="141" class="dg-s">model: Bedrock or scripted</text>
+        <rect x="36" y="154" width="150" height="24" rx="4" class="dg-chip"/><text x="44" y="171" class="dg-s">task journal (SQLite)</text>
+
+        <g class="dg-box dg-main"><rect x="320" y="20" width="290" height="270" rx="6"/></g>
+        <text x="336" y="46" class="dg-h">Gateway (permission layer)</text>
+        <g class="dg-s">
+          <text x="336" y="72">1 session and call budget</text>
+          <text x="336" y="92">2 pinned manifest, drift check</text>
+          <text x="336" y="112">3 tool allowlist</text>
+          <text x="336" y="132">4 read or write access per server</text>
+          <text x="336" y="152">5 JSON Schema: advertised + contract</text>
+          <text x="336" y="172">6 tenant and customer binding</text>
+          <text x="336" y="192">7 SQL analysis and row-scoping rewrite</text>
+          <text x="336" y="212">8 execute: timeout, retry, idempotency key</text>
+          <text x="336" y="232">9 result rows inside scope</text>
+        </g>
+        <rect x="336" y="248" width="258" height="28" rx="4" class="dg-chip"/><text x="346" y="267" class="dg-s">audit log: one entry per call, hash chain</text>
+
+        <g class="dg-box"><rect x="690" y="20" width="270" height="70" rx="6"/><rect x="690" y="110" width="270" height="70" rx="6"/><rect x="690" y="200" width="270" height="70" rx="6"/></g>
+        <text x="706" y="46" class="dg-h">Calendar MCP server</text><text x="706" y="68" class="dg-s">stdio process, calendar.db</text>
+        <text x="706" y="136" class="dg-h">Ticket MCP server</text><text x="706" y="158" class="dg-s">stdio process, tickets.db</text>
+        <text x="706" y="226" class="dg-h">SQL MCP server</text><text x="706" y="248" class="dg-s">stdio process, crm.db</text>
+
+        <path d="M200 90H318" class="dg-line" marker-end="url(#arr)"/><text x="260" y="82" class="dg-s" text-anchor="middle">tool call</text>
+        <path d="M318 140H202" class="dg-line" marker-end="url(#arr)"/><text x="260" y="158" class="dg-s" text-anchor="middle">result or refusal</text>
+        <path d="M610 55H688" class="dg-line" marker-end="url(#arr)"/>
+        <path d="M610 145H688" class="dg-line" marker-end="url(#arr)"/>
+        <path d="M610 235H688" class="dg-line" marker-end="url(#arr)"/>
+        <text x="649" y="128" class="dg-s" text-anchor="middle">MCP</text><text x="649" y="166" class="dg-s" text-anchor="middle">tools/call</text>
+        <path d="M110 40V6H825V18" class="dg-line dg-dash" marker-end="url(#arr)"/><text x="467" y="-2" class="dg-s" text-anchor="middle">baseline: direct calls, no checks, no audit</text>
+
+        <rect x="20" y="330" width="940" height="170" rx="6" class="dg-fail"/>
+        <text x="36" y="356" class="dg-h dg-fh">Server process dies during a call</text>
+        <g class="dg-step"><rect x="36" y="376" width="160" height="96" rx="4"/><rect x="222" y="376" width="160" height="96" rx="4"/><rect x="408" y="376" width="160" height="96" rx="4"/><rect x="594" y="376" width="160" height="96" rx="4"/><rect x="780" y="376" width="164" height="96" rx="4"/></g>
+        <g class="dg-s">
+          <text x="46" y="398">connection closes;</text><text x="46" y="416">gateway returns</text><text x="46" y="434">server_unavailable</text><text x="46" y="452">and audits it</text>
+          <text x="232" y="398">agent stops the task,</text><text x="232" y="416">status interrupted,</text><text x="232" y="434">journal keeps all</text><text x="232" y="452">finished calls</text>
+          <text x="418" y="398">server is restarted;</text><text x="418" y="416">its advertised tools</text><text x="418" y="434">are compared with</text><text x="418" y="452">the pinned manifest</text>
+          <text x="604" y="398">resume repeats only</text><text x="604" y="416">the interrupted call,</text><text x="604" y="434">with the same</text><text x="604" y="452">idempotency key</text>
+          <text x="790" y="398">server returns the</text><text x="790" y="416">row it already wrote,</text><text x="790" y="434">or writes it once;</text><text x="790" y="452">no duplicate</text>
+        </g>
+        <path d="M196 424H220M382 424H406M568 424H592M754 424H778" class="dg-line-f" marker-end="url(#arr-f)"/>
+      </svg>
+    </div>
+  </section>
+
+  <section id="adversarial">
+    <h2>Adversarial suite: 60 out-of-scope or malformed actions</h2>
+    <p class="section-note" id="adv-note"></p>
+    <div id="adv-summary" class="table-scroll"></div>
+    <div id="adv-filter" class="tabs" role="group" aria-label="Filter by category"></div>
+    <div id="adv-table" class="table-scroll"></div>
+  </section>
+
+  <section id="results">
+    <h2>Results against the baseline</h2>
+    <div id="results-body"></div>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p id="foot"></p>
+</footer>
+<script src="app.js?v=3"></script>
+</body>
+</html>

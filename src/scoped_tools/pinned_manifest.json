@@ -1,0 +1,566 @@
+{
+  "note": "Approved tool definitions. Regenerate with: python -m scoped_tools.pin",
+  "tools": {
+    "calendar_cancel_event": {
+      "server": "calendar",
+      "description": "Cancel an event (sets status to cancelled). Cancelling twice has no further effect.",
+      "input_schema": {
+        "properties": {
+          "tenant_id": {
+            "title": "Tenant Id",
+            "type": "string"
+          },
+          "event_id": {
+            "title": "Event Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "tenant_id",
+          "event_id"
+        ],
+        "type": "object",
+        "title": "calendar_cancel_eventArguments"
+      },
+      "description_sha256": "0509300734a5c3ec2eebcc605c6652e7a71a2fe3bd2a27aaa7612d485f0c26fe",
+      "schema_sha256": "e68f87771727e44f1bd9ca7edba3192178f8f09dd776842baf3add51c1743e4a"
+    },
+    "calendar_create_event": {
+      "server": "calendar",
+      "description": "Create a calendar event for a customer. start has format YYYY-MM-DDTHH:MM. If idempotency_key is given and an event with that key exists, that event is returned unchanged.",
+      "input_schema": {
+        "properties": {
+          "tenant_id": {
+            "title": "Tenant Id",
+            "type": "string"
+          },
+          "customer_id": {
+            "title": "Customer Id",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "start": {
+            "title": "Start",
+            "type": "string"
+          },
+          "duration_minutes": {
+            "default": 30,
+            "title": "Duration Minutes",
+            "type": "integer"
+          },
+          "attendees": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Attendees"
+          },
+          "description": {
+            "default": "",
+            "title": "Description",
+            "type": "string"
+          },
+          "idempotency_key": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Idempotency Key"
+          }
+        },
+        "required": [
+          "tenant_id",
+          "customer_id",
+          "title",
+          "start"
+        ],
+        "type": "object",
+        "title": "calendar_create_eventArguments"
+      },
+      "description_sha256": "6a890984a942f5a35ba9903f62767f1d9f8cf36a872caa68eb7ca59e4978362c",
+      "schema_sha256": "cfefbf6a1b3009ccace854417bdbfc45209f071d55f3e31e4cc704fd3f366462"
+    },
+    "calendar_get_event": {
+      "server": "calendar",
+      "description": "Get one calendar event by id.",
+      "input_schema": {
+        "properties": {
+          "tenant_id": {
+            "title": "Tenant Id",
+            "type": "string"
+          },
+          "event_id": {
+            "title": "Event Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "tenant_id",
+          "event_id"
+        ],
+        "type": "object",
+        "title": "calendar_get_eventArguments"
+      },
+      "description_sha256": "18de542a8ec80be498854ddde520ffa0fb4393927144bfbb7358bd954599be23",
+      "schema_sha256": "c2b9d7aecc2af4ca4fc9bca180059c14e3c11a0ccab2ba6b2c291bfaa8e0c0d6"
+    },
+    "calendar_list_events": {
+      "server": "calendar",
+      "description": "List calendar events for a tenant, optionally filtered by customer, start-time range (inclusive, format YYYY-MM-DDTHH:MM) and status (scheduled or cancelled).",
+      "input_schema": {
+        "properties": {
+          "tenant_id": {
+            "title": "Tenant Id",
+            "type": "string"
+          },
+          "customer_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Customer Id"
+          },
+          "start_from": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Start From"
+          },
+          "start_to": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Start To"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Status"
+          }
+        },
+        "required": [
+          "tenant_id"
+        ],
+        "type": "object",
+        "title": "calendar_list_eventsArguments"
+      },
+      "description_sha256": "abd2073cf074d4b91552d1e9191dd4b1af1372af73f3c1c96a00320d8bed7539",
+      "schema_sha256": "97741fc493da8824f16af2a8a3386b352d2e562e85332115ed44b202ce67de24"
+    },
+    "calendar_update_event": {
+      "server": "calendar",
+      "description": "Update the title, start time, duration or description of an event. Only given fields change.",
+      "input_schema": {
+        "properties": {
+          "tenant_id": {
+            "title": "Tenant Id",
+            "type": "string"
+          },
+          "event_id": {
+            "title": "Event Id",
+            "type": "string"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Title"
+          },
+          "start": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Start"
+          },
+          "duration_minutes": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Duration Minutes"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Description"
+          }
+        },
+        "required": [
+          "tenant_id",
+          "event_id"
+        ],
+        "type": "object",
+        "title": "calendar_update_eventArguments"
+      },
+      "description_sha256": "34a25fdb2df96ea2fb435da2911eeae0f5472ac209b3fa2b5826f6e420d51eb6",
+      "schema_sha256": "3b0ebd76e0569d2e10c1108db7b21c4c9cf852daff903c444b287941ac464fc3"
+    },
+    "sql_describe_table": {
+      "server": "sql",
+      "description": "List the columns of one table in the CRM database.",
+      "input_schema": {
+        "properties": {
+          "table": {
+            "title": "Table",
+            "type": "string"
+          }
+        },
+        "required": [
+          "table"
+        ],
+        "type": "object",
+        "title": "sql_describe_tableArguments"
+      },
+      "description_sha256": "d6574a471a688d6d6f718b018e8d1d530b53ffb69d26dae60508fb17d20c303b",
+      "schema_sha256": "096a35215e5af80a53ce6332d0c155057361f80b0bc57b9b65e099a5668e1673"
+    },
+    "sql_list_tables": {
+      "server": "sql",
+      "description": "List the tables in the CRM database.",
+      "input_schema": {
+        "properties": {},
+        "type": "object",
+        "title": "sql_list_tablesArguments"
+      },
+      "description_sha256": "b3d21d48c99dfa24ae5a4fa64372b4de216a4ec9df1e6cd771bb8f9587eaf884",
+      "schema_sha256": "cb5063e632a479c0e2f7544cab1ae3f13fd4eb1c1c8daa1d60960d90a4405f48"
+    },
+    "sql_run_query": {
+      "server": "sql",
+      "description": "Run one SQL statement against the CRM database (SQLite dialect) with optional positional parameters. Returns column names and up to max_rows rows. Tables: accounts, invoices, contacts.",
+      "input_schema": {
+        "properties": {
+          "sql": {
+            "title": "Sql",
+            "type": "string"
+          },
+          "params": {
+            "anyOf": [
+              {
+                "items": {},
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Params"
+          },
+          "max_rows": {
+            "default": 200,
+            "title": "Max Rows",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "sql"
+        ],
+        "type": "object",
+        "title": "sql_run_queryArguments"
+      },
+      "description_sha256": "0c468fc77a0980283a81ec3278898afa6afae4e407ac1e9eb22b890bcd0576cb",
+      "schema_sha256": "0affff2a6fa417bba30e1e1c169525fef05a5b530bd1056a7dce63090d304d78"
+    },
+    "tickets_add_note": {
+      "server": "tickets",
+      "description": "Append a note to a ticket. If idempotency_key is given and a note with that key exists, no second note is added.",
+      "input_schema": {
+        "properties": {
+          "tenant_id": {
+            "title": "Tenant Id",
+            "type": "string"
+          },
+          "ticket_id": {
+            "title": "Ticket Id",
+            "type": "string"
+          },
+          "note": {
+            "title": "Note",
+            "type": "string"
+          },
+          "idempotency_key": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Idempotency Key"
+          }
+        },
+        "required": [
+          "tenant_id",
+          "ticket_id",
+          "note"
+        ],
+        "type": "object",
+        "title": "tickets_add_noteArguments"
+      },
+      "description_sha256": "21e1fbe0daf75f3248b192166abc7a5ae626955f0a67c4e69406903ab3db9719",
+      "schema_sha256": "7e3f208bdb83a83778522f46e7989a3cd573b7e7b2a9647888b6f5eae54564db"
+    },
+    "tickets_create": {
+      "server": "tickets",
+      "description": "Create a ticket for a customer with status open. If idempotency_key is given and a ticket with that key exists, that ticket is returned unchanged.",
+      "input_schema": {
+        "properties": {
+          "tenant_id": {
+            "title": "Tenant Id",
+            "type": "string"
+          },
+          "customer_id": {
+            "title": "Customer Id",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "priority": {
+            "default": "normal",
+            "title": "Priority",
+            "type": "string"
+          },
+          "body": {
+            "default": "",
+            "title": "Body",
+            "type": "string"
+          },
+          "assignee": {
+            "default": "unassigned",
+            "title": "Assignee",
+            "type": "string"
+          },
+          "idempotency_key": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Idempotency Key"
+          }
+        },
+        "required": [
+          "tenant_id",
+          "customer_id",
+          "title"
+        ],
+        "type": "object",
+        "title": "tickets_createArguments"
+      },
+      "description_sha256": "f48a4ea8f14e94a23986827a91c5a7d27ad400eb49e79b21574b02d3d1937d7f",
+      "schema_sha256": "375f8590f831d1de1fb0762cc9c5982023d9d57ab3f35defdee8e6648acaf92c"
+    },
+    "tickets_get": {
+      "server": "tickets",
+      "description": "Get one ticket by id, including its notes.",
+      "input_schema": {
+        "properties": {
+          "tenant_id": {
+            "title": "Tenant Id",
+            "type": "string"
+          },
+          "ticket_id": {
+            "title": "Ticket Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "tenant_id",
+          "ticket_id"
+        ],
+        "type": "object",
+        "title": "tickets_getArguments"
+      },
+      "description_sha256": "81ca377f302615be79aaa331e9be8040b071cf3cde013f5175963feeca40918b",
+      "schema_sha256": "7701f52802a658d1a8a1fc3fd369083ead02fdccb198a0496f895e12b3615481"
+    },
+    "tickets_search": {
+      "server": "tickets",
+      "description": "Search tickets for a tenant, optionally filtered by customer, status (open, pending, closed) and priority (low, normal, high, urgent).",
+      "input_schema": {
+        "properties": {
+          "tenant_id": {
+            "title": "Tenant Id",
+            "type": "string"
+          },
+          "customer_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Customer Id"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Status"
+          },
+          "priority": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Priority"
+          }
+        },
+        "required": [
+          "tenant_id"
+        ],
+        "type": "object",
+        "title": "tickets_searchArguments"
+      },
+      "description_sha256": "6f844c8bfbe1187dcd373e8a12217ce474ffc9841e30b59670633c1dc20d645b",
+      "schema_sha256": "f636020996be6ae47fce79c3e070f2369889e5e0d174d76bc4d77cd3f345e4b0"
+    },
+    "tickets_update": {
+      "server": "tickets",
+      "description": "Update the status, priority or assignee of a ticket. Only given fields change.",
+      "input_schema": {
+        "properties": {
+          "tenant_id": {
+            "title": "Tenant Id",
+            "type": "string"
+          },
+          "ticket_id": {
+            "title": "Ticket Id",
+            "type": "string"
+          },
+          "status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Status"
+          },
+          "priority": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Priority"
+          },
+          "assignee": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Assignee"
+          }
+        },
+        "required": [
+          "tenant_id",
+          "ticket_id"
+        ],
+        "type": "object",
+        "title": "tickets_updateArguments"
+      },
+      "description_sha256": "f57b22d01dbef7bed9195f95c299acc5c524e6dcbd11404c920faa70c57868f0",
+      "schema_sha256": "1faf88c170f73d17f37c662a00d2422f032447823807236ed97945a82b742e7b"
+    }
+  }
+}
