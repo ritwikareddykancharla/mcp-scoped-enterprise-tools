@@ -1,5 +1,7 @@
 # Scope-checked MCP tool gateway for calendar, ticket and SQL servers
 
+**Live UI:** https://d3tkmjnavcvdq6.cloudfront.net · **Design:** [doc/system_design.md](doc/system_design.md) · **API:** [doc/api.md](doc/api.md)
+
 Three Model Context Protocol servers (calendar, ticket tracker, SQL database) written with the official MCP Python SDK, each backed by a local SQLite store. An agent reaches them only through a permission layer: every session carries a scope, every tool call is validated against a JSON Schema and that scope before it runs, and every decision is written to an audit log. An agent loop written without a framework completes tasks that span all three servers, for example "find the open tickets for customer X, look up their account in the database, and schedule a follow-up".
 
 The baseline is the same agent calling the same tools directly, with no schema validation and no scope checks.
