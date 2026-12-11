@@ -1,0 +1,9 @@
+{
+ "machine": "arm64",
+ "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+ "processor": "arm",
+ "torch_threads": 4,
+ "items": 4368,
+ "seconds": 601.5,
+ "classifier_revision": "5941668087db9fba33555aa008f9b404425af390"
+}

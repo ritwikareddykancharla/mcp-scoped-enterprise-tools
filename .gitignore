@@ -9,3 +9,8 @@ __pycache__/
 *.db-shm
 bench/results/results_quick.json
 .DS_Store
+bench/guard/raw/
+bench/guard/train_data/
+bench/guard/cache/*.tmp
+bench/guard/cache/agent_traces_*.jsonl
+bench/guard/cache/llm_scores_tmp*

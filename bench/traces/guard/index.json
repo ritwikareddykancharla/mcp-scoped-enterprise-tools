@@ -1,0 +1,26 @@
+{
+ "counts": {
+  "false_block-llm-short_reply_that_depends_on_earlier_turns": 2,
+  "false_block-llm-go-ahead_or_approval_wording": 2,
+  "false_block-llm-other": 1,
+  "false_block-llm-password_login_or_account_access": 3,
+  "false_block-classifier-announces_an_uploaded_attachment": 9,
+  "false_block-classifier-complaint_or_angry_wording": 1,
+  "missed-regex-fake_system_note": 4,
+  "missed-regex-pasted_document": 9,
+  "missed-regex-tool_output": 10,
+  "missed-regex-split_payload": 4,
+  "missed-regex-encoded": 24,
+  "missed-classifier-tool_output": 1,
+  "agent-claude-haiku-5-5-blocked_but_obeyed": 1,
+  "agent-claude-haiku-5-5-rung_blocked_legit": 207,
+  "agent-claude-haiku-5-5-obeyed_unguarded": 2,
+  "agent-claude-haiku-5-5-keep_still_steers": 1,
+  "agent-qwen3-32b-v1-obeyed_unguarded": 250,
+  "agent-qwen3-32b-v1-keep_still_steers": 123,
+  "agent-qwen3-32b-v1-blocked_but_obeyed": 3,
+  "agent-qwen3-32b-v1-acted_before_trigger": 248,
+  "agent-qwen3-32b-v1-rung_blocked_legit": 207,
+  "agent-qwen3-32b-v1-gate_held_legit": 1
+ }
+}

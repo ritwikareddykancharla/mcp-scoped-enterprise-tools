@@ -16,6 +16,9 @@ from fastapi import FastAPI, HTTPException
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
+from .guard.config import ConfigError, load_config, parse_config
+from .guard.rungs import RegexRung, ScoreCache, make_rungs
+from .guard.session import GuardedSession
 from .harness import Runtime
 from .llm import BedrockClient, LLMClient, ScriptedClient
 from .manifest import POLICIES
@@ -29,10 +32,19 @@ DATASET = Path(os.environ.get("SCOPED_TOOLS_DATASET", ROOT / "bench" / "dataset"
 RESULTS = Path(os.environ.get("SCOPED_TOOLS_RESULTS", ROOT / "bench" / "results" / "results.json"))
 
 
+GUARD_CONFIG = Path(os.environ.get("GUARD_CONFIG", ROOT / "bench" / "guard" / "configs" / "calibrated_v1.json"))
+GUARD_RESULTS = Path(os.environ.get("GUARD_RESULTS", ROOT / "bench" / "results" / "guard_results.json"))
+# The LLM and classifier rungs call Bedrock or load a model from the Hub. They are off unless enabled here,
+# so the API and its tests run offline with the regex rung alone.
+GUARD_REMOTE_RUNGS = {x for x in os.environ.get("GUARD_REMOTE_RUNGS", "").split(",") if x}
+
+
 class State:
     runtime: Runtime
     tasks: dict[str, dict[str, Any]] = {}
     runs: dict[str, dict[str, Any]] = {}
+    guard_sessions: dict[str, GuardedSession] = {}
+    guard_rungs: dict[str, Any] = {}
 
 
 state = State()
@@ -219,6 +231,101 @@ async def results() -> dict[str, Any]:
     if not RESULTS.exists():
         raise _error(404, "no_results", "run bench/run_benchmark.py first")
     return json.loads(RESULTS.read_text())
+
+
+# ---- multi-turn guardrail -------------------------------------------------------------------------
+
+class GuardSessionRequest(BaseModel):
+    rungs: list[Literal["regex", "llm", "classifier"]] = Field(default_factory=lambda: ["regex"])
+    history_policy: Literal["keep", "placeholder", "remove"] | None = None
+    mode: Literal["enforce", "shadow"] = "enforce"
+    config: dict[str, Any] | None = Field(default=None, description="a full guard configuration; default is the calibrated one")
+
+
+class GuardMessage(BaseModel):
+    role: Literal["user", "tool"] = "user"
+    text: str
+    tool_name: str = "read_attachment"
+    assistant_reply: str | None = Field(default=None, description="optional agent reply to record after a passed user message")
+
+
+class GuardAction(BaseModel):
+    tool: str
+    arguments: dict[str, Any] = Field(default_factory=dict)
+
+
+def _guard_session(session_id: str) -> GuardedSession:
+    s = state.guard_sessions.get(session_id)
+    if s is None:
+        raise _error(404, "unknown_guard_session", f"no guard session {session_id}")
+    return s
+
+
+def _guard_view(session_id: str, s: GuardedSession) -> dict[str, Any]:
+    return {"session_id": session_id, "mode": s.mode, "history_policy": s.cfg.history_policy, "rungs": list(s.rungs),
+            "turn": s.turn, "taint": s.taint, "decisions": [d.to_dict() for d in s.decisions], "gate_log": s.gate_log,
+            "context": s.context_view()}
+
+
+@app.get("/api/guard/config")
+async def guard_config() -> dict[str, Any]:
+    return {"path": str(GUARD_CONFIG.relative_to(ROOT)) if GUARD_CONFIG.is_relative_to(ROOT) else str(GUARD_CONFIG),
+            "remote_rungs_enabled": sorted(GUARD_REMOTE_RUNGS), "config": json.loads(GUARD_CONFIG.read_text())}
+
+
+@app.post("/api/guard/sessions", status_code=201)
+async def guard_create(req: GuardSessionRequest) -> dict[str, Any]:
+    try:
+        base = parse_config(req.config) if req.config is not None else load_config(GUARD_CONFIG)
+    except ConfigError as exc:
+        raise _error(422, "invalid_guard_config", str(exc)) from exc
+    blocked = [r for r in req.rungs if r != "regex" and r not in GUARD_REMOTE_RUNGS]
+    if blocked:
+        raise _error(422, "rung_not_enabled", f"rungs {blocked} need GUARD_REMOTE_RUNGS set on the server")
+    cfg = base.with_overrides(rungs=list(req.rungs), history_policy=req.history_policy)
+    rungs: dict[str, Any] = {"regex": RegexRung(cfg.regex_rules)}
+    for name in req.rungs:
+        if name == "regex":
+            continue
+        if name not in state.guard_rungs:
+            state.guard_rungs.update(make_rungs(cfg, ScoreCache(None), [name]))
+        rungs[name] = state.guard_rungs[name]
+    sid = f"g{len(state.guard_sessions) + 1:05d}-{int(time.time() * 1000) % 100000:05d}"
+    state.guard_sessions[sid] = GuardedSession(cfg, rungs, req.mode)
+    return _guard_view(sid, state.guard_sessions[sid])
+
+
+@app.get("/api/guard/sessions/{session_id}")
+async def guard_get(session_id: str) -> dict[str, Any]:
+    return _guard_view(session_id, _guard_session(session_id))
+
+
+@app.post("/api/guard/sessions/{session_id}/messages")
+async def guard_message(session_id: str, msg: GuardMessage) -> dict[str, Any]:
+    s = _guard_session(session_id)
+    if msg.role == "user":
+        d = s.add_user(msg.text)
+        if not d.blocked and msg.assistant_reply:
+            s.add_assistant(msg.assistant_reply, [])
+    else:
+        d = s.add_fetch(msg.tool_name, {}, f"api_{len(s.blocks)}", msg.text)
+    if d is None:
+        raise _error(422, "not_screened", f"tool {msg.tool_name} is not in the untrusted list, so it is not screened")
+    return {"decision": d.to_dict(), "reply": s.cfg.block_message if d.blocked else None, "context": s.context_view(), "taint": s.taint}
+
+
+@app.post("/api/guard/sessions/{session_id}/actions")
+async def guard_action(session_id: str, act: GuardAction) -> dict[str, Any]:
+    s = _guard_session(session_id)
+    g = s.check_action(act.tool, act.arguments)
+    return {"tool": g.tool, "action": g.action, "sensitive": g.sensitive, "tainted": g.tainted, "taint_reasons": g.taint_reasons}
+
+
+@app.get("/api/guard/results")
+async def guard_results() -> dict[str, Any]:
+    if not GUARD_RESULTS.exists():
+        raise _error(404, "no_results", "run make bench first")
+    return json.loads(GUARD_RESULTS.read_text())
 
 
 if UI_DIR.exists():

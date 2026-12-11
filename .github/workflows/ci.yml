@@ -11,4 +11,5 @@ jobs:
       - run: uv sync --frozen
       - run: uv run ruff check .
       - run: uv run python bench/generate_dataset.py && git diff --exit-code bench/dataset
+      - run: uv run python -m bench.guard.generate_attacks && git diff --exit-code bench/guard/dataset
       - run: uv run pytest -q
