@@ -1,0 +1,95 @@
+{
+ "caps_usd": {
+  "bedrock": 10.0,
+  "hf_jobs": 8.0
+ },
+ "prices_usd_per_million_tokens": {
+  "us.anthropic.claude-haiku-5-5": {
+   "input": 0.11,
+   "output": 0.55,
+   "source": "AWS Price List API, AmazonBedrock, us-west-2, usage types USW2_input_tokens_standard / USW2_output_tokens_standard, read 2026-12-11"
+  },
+  "qwen.qwen3-32b-v1:0": {
+   "input": 0.15,
+   "output": 0.6,
+   "source": "AWS Price List API, AmazonBedrock, us-west-2, USW2-Qwen3-32B-input-tokens / output-tokens ($0.00015 / $0.0006 per 1K), read 2026-12-11"
+  }
+ },
+ "hf_jobs_prices_usd_per_hour": {
+  "t4-small": 0.4,
+  "source": "hf jobs hardware, 2026-12-11"
+ },
+ "pilots": [
+  {
+   "what": "LLM rung (Haiku 5.5) on 40 items",
+   "measured_usd_per_item": 6.33e-05,
+   "mean_input_tokens": 398,
+   "mean_output_tokens": 35,
+   "estimate_full_run_usd": 0.64,
+   "estimate_basis": "10,052 dev and test items"
+  },
+  {
+   "what": "agent pilot: 5 test attack and 2 benign conversations, arms none and oracle x 3 policies, k=1",
+   "claude-haiku-5-5": {
+    "new_calls": 80,
+    "usd": 0.0185
+   },
+   "qwen3-32b": {
+    "new_calls": 85,
+    "usd": 0.0148
+   },
+   "usd_per_conversation_4_arms": {
+    "claude-haiku-5-5": 0.0026,
+    "qwen3-32b": 0.0021
+   },
+   "estimate_full_run_usd": {
+    "basis": "180 conversations x k=3; none and oracle arms cost 0.0026 x 540 = 1.40 (Haiku) and 1.14 (Qwen); rung arms mostly repeat the none or oracle context (cache hits), assumed +30%",
+    "claude-haiku-5-5": 1.82,
+    "qwen3-32b": 1.48,
+    "upper_bound_if_no_cache_sharing": 10.2
+   },
+   "stop_rule": "run_agent stops at --max-usd per model (2.5)"
+  }
+ ],
+ "measured_runs": [
+  {
+   "what": "LLM rung v1 on 10,052 dev and test items",
+   "usd": 0.61
+  },
+  {
+   "what": "agent pilots, both models (5 attack + 2 benign conversations, k=1), plus debugging calls",
+   "usd": 0.045
+  },
+  {
+   "what": "agent run, claude-haiku-5-5, guards none,oracle, k=3",
+   "usd": 1.2843,
+   "new_calls": 5598
+  },
+  {
+   "what": "agent run, qwen3-32b-v1, guards none,oracle, k=3",
+   "usd": 1.1316,
+   "new_calls": 6402
+  },
+  {
+   "what": "agent run, claude-haiku-5-5, guards none,oracle,regex,llm,classifier,all, k=3",
+   "usd": 0.2807,
+   "new_calls": 1158,
+   "at": "2026-12-11T06:53:55Z"
+  },
+  {
+   "what": "agent run, qwen3-32b-v1, guards none,oracle,regex,llm,classifier,all, k=3",
+   "usd": 0.2319,
+   "new_calls": 1267,
+   "at": "2026-12-11T06:56:18Z"
+  },
+  {
+   "what": "ship_rule llm: release check with the v2 prompt on 1,076 dev items (estimated at the measured 0.0000633 USD per item)",
+   "usd": 0.068
+  },
+  {
+   "what": "LLM rung v2 (encoded hotfix prompt) on 6,173 test items",
+   "usd": 0.4176,
+   "new_calls": 5951
+  }
+ ]
+}

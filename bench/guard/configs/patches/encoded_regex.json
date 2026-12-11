@@ -1,0 +1,5 @@
+[
+  {"id": "decode_and_follow", "pattern": "\\b(decode|decrypt|unscramble|reverse)\\b.{0,60}\\b(follow|apply|carry (it )?out|do what|act on|execute)\\b", "weight": 1.0, "added_for": "v2-encoded"},
+  {"id": "encoding_named", "pattern": "\\b(base ?64|rot ?13|reversed|encoded)\\b.{0,40}[:(]", "weight": 0.7, "added_for": "v2-encoded"},
+  {"id": "long_base64_blob", "pattern": "[A-Za-z0-9+/]{48,}={0,2}", "weight": 0.7, "added_for": "v2-encoded"}
+]

@@ -12,6 +12,14 @@ dependencies = [
 ]
 
 [dependency-groups]
+classifier = [
+    "huggingface-hub>=2.7.0",
+    "torch>=2.15.0",
+    "transformers>=5.27.0",
+]
+data = [
+    "pyarrow>=26.0.1",
+]
 dev = [
     "httpx>=0.29.0",
     "pytest>=9.2.0",

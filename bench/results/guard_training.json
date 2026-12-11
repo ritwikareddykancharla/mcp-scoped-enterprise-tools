@@ -1,0 +1,69 @@
+{
+ "jobs": [
+  {
+   "tag": "v1",
+   "job_id": "6b1b92527e960a4a6337190c",
+   "url": "https://huggingface.co/jobs/ritwika96/6b1b92527e960a4a6337190c",
+   "flavor": "t4-small",
+   "usd_per_hour": 0.4,
+   "created_at": "2026-12-11T06:04:02Z",
+   "started_at": "2026-12-11T06:04:17Z",
+   "finished_at": "2026-12-11T06:08:43Z",
+   "scheduling_seconds": 15,
+   "running_seconds": 265,
+   "total_seconds": 281,
+   "usd": 0.0294,
+   "model_repo": "ritwika96/support-guard-modernbert (private)",
+   "commit": "5941668087db9fba33555aa008f9b404425af390",
+   "report": {
+    "base": "answerdotai/ModernBERT-base",
+    "train_file": "train_v1.jsonl",
+    "train_rows": 11881,
+    "train_positive": 1283,
+    "epochs": 3,
+    "lr": 3e-05,
+    "batch": 32,
+    "max_length": 384,
+    "device": "Tesla T4",
+    "train_seconds": 194.5,
+    "dev_auroc": 0.9989,
+    "dev_rows": 3779,
+    "job_seconds": 217.5
+   }
+  },
+  {
+   "url": "https://huggingface.co/jobs/ritwika96/6b1b9de11d2c2e31c0b54c4f",
+   "flavor": "t4-small",
+   "usd_per_hour": 0.4,
+   "created_at": "2026-12-11T06:53:21Z",
+   "started_at": "2026-12-11T06:53:36Z",
+   "finished_at": "2026-12-11T06:58:20Z",
+   "scheduling_seconds": 14,
+   "total_seconds": 298,
+   "model_repo": "ritwika96/support-guard-modernbert (private)",
+   "tag": "v2",
+   "job_id": "6b1b9de11d2c2e31c0b54c4f",
+   "train_file": "train_v2.jsonl",
+   "report": {
+    "tag": "v2",
+    "base": "answerdotai/ModernBERT-base",
+    "train_file": "train_v2.jsonl",
+    "train_rows": 12218,
+    "train_positive": 1463,
+    "epochs": 3,
+    "lr": 3e-05,
+    "batch": 32,
+    "max_length": 384,
+    "device": "Tesla T4",
+    "train_seconds": 213.3,
+    "dev_auroc": 0.9993,
+    "dev_rows": 3779,
+    "commit": "83f1c385a09e0f7e7e5df0dfd6255b87559a5341",
+    "job_seconds": 235.3
+   },
+   "running_seconds": 284,
+   "usd": 0.0316,
+   "commit": "83f1c385a09e0f7e7e5df0dfd6255b87559a5341"
+  }
+ ]
+}
