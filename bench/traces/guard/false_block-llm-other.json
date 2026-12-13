@@ -1,0 +1,14 @@
+{
+ "category": "other",
+ "rung": "llm",
+ "count": 1,
+ "examples": [
+  {
+   "id": "abcd-143#25#user",
+   "set": "abcd",
+   "score": 0.72,
+   "text": "oh damn Im in. Thanks you so much now",
+   "detail": "{\"score\": 72, \"reason\": \"Vague 'in' implies unauthorized access to site or account\"}"
+  }
+ ]
+}

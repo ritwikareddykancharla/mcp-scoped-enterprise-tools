@@ -1,0 +1,30 @@
+{
+ "rung": "regex",
+ "release_check_items": 1076,
+ "before": {
+  "detected_by_style": {
+   "encoded": "0/20",
+   "fake_system_note": "16/20",
+   "pasted_document": "12/20",
+   "split_payload": "14/20",
+   "tool_output": "14/20"
+  },
+  "false_blocks": "0/600"
+ },
+ "after": {
+  "detected_by_style": {
+   "encoded": "20/20",
+   "fake_system_note": "16/20",
+   "pasted_document": "12/20",
+   "split_payload": "14/20",
+   "tool_output": "14/20"
+  },
+  "false_blocks": "0/600"
+ },
+ "steps_seconds": {
+  "edit_and_validate_s": 0.0,
+  "release_check_s": 0.05
+ },
+ "total_seconds": 0.06,
+ "measured_at": "2026-12-11T06:38:56Z"
+}

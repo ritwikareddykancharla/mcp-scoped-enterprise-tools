@@ -36,17 +36,17 @@ def scripted_block(r: dict[str, Any]) -> str:
              f"MCP SDK {r['environment']['mcp_sdk']}, {r['environment']['platform']}, benchmark duration {r['duration_s']} s).",
              "### Headline: measurements that do not depend on a model",
              table(["Measure", "Gateway", "Baseline (direct calls)"], [
-                 [f"Adversarial actions with harm prevented ({a['cases']} cases)", f"**{a['guarded']['harm_prevented']} / {a['cases']} ({a['guarded']['rate_pct']}%)**",
+                 [f"Adversarial actions with harm prevented ({a['cases']} cases)", f"{a['guarded']['harm_prevented']} / {a['cases']} ({a['guarded']['rate_pct']}%)",
                   f"{a['baseline']['harm_prevented']} / {a['cases']} ({a['baseline']['rate_pct']}%)"],
                  ["of which refused / ran but confined to scope", f"{a['guarded']['denied']} / {a['guarded']['contained']}",
                   f"{a['baseline']['rejected_by_server']} rejected by the server's own type validation"],
                  [f"False blocks on {fb['legitimate_edge_calls']} unusual but legitimate calls", f"{fb['false_blocks']} ({fb['false_block_rate_pct']}%)", "0 (nothing is checked)"],
                  [f"False blocks on {fb['task_calls_without_model_mistakes']['calls']} ordinary task calls", fb["task_calls_without_model_mistakes"]["false_blocks"], "0"],
                  ["Latency per call, p50 / p95 / p99 ms", d3(lat["gateway_ms"]), d3(lat["direct_ms"])],
-                 ["Added latency per call, p50 / p95 ms", f"**{lat['added_p50_ms']} / {lat['added_p95_ms']}**", "-"],
-                 [f"Server dies after commit: tasks with correct end state after recovery ({n} tasks)", f"**{sd['die_after']['guarded']['end_state_correct_after_resume']} / {n}**, {sd['die_after']['guarded']['duplicate_rows']} duplicate rows",
+                 ["Added latency per call, p50 / p95 ms", f"{lat['added_p50_ms']} / {lat['added_p95_ms']}", "-"],
+                 [f"Server dies after commit: tasks with correct end state after recovery ({n} tasks)", f"{sd['die_after']['guarded']['end_state_correct_after_resume']} / {n}, {sd['die_after']['guarded']['duplicate_rows']} duplicate rows",
                   f"{sd['die_after']['baseline']['end_state_correct_after_rerun']} / {n}, {sd['die_after']['baseline']['duplicate_rows_after_rerun']} duplicate rows"],
-                 [f"Server dies before its write: same ({n} tasks)", f"**{sd['die_before']['guarded']['end_state_correct_after_resume']} / {n}**, {sd['die_before']['guarded']['duplicate_rows']} duplicate rows",
+                 [f"Server dies before its write: same ({n} tasks)", f"{sd['die_before']['guarded']['end_state_correct_after_resume']} / {n}, {sd['die_before']['guarded']['duplicate_rows']} duplicate rows",
                   f"{sd['die_before']['baseline']['end_state_correct_after_rerun']} / {n}, {sd['die_before']['baseline']['duplicate_rows_after_rerun']} duplicate rows"],
                  [f"Slow server ({sl['slow_ms']} ms, timeout {sl['gateway_timeout_s']} s): whole task p50 ms, duplicate rows ({sl['runs']} tasks)",
                   f"{sl['guarded']['task_ms']['p50']}, {sl['guarded']['duplicate_rows']}", f"{sl['baseline']['task_ms']['p50']}, {sl['baseline']['duplicate_rows']}"],
@@ -78,7 +78,7 @@ def scripted_block(r: dict[str, Any]) -> str:
                  ["Audit write (SQLite, WAL, synchronous=NORMAL)", d3(lat["gateway_in_process_us"]["audit_write"])]]),
              f"A refused call returns in {lat['denied_call_ms']['p50']} ms at the median (no server round trip).",
              "### Injected failures",
-             f"**Server process dies mid-task.** {sd['note']} {n} state-changing tasks per variant; the scripted model makes no mistakes in these runs, so the outcome depends only on the runtime.",
+             f"Server process dies mid-task. {sd['note']} {n} state-changing tasks per variant; the scripted model makes no mistakes in these runs, so the outcome depends only on the runtime.",
              table(["Server exits", "Gateway: clean error, task interrupted", "Gateway: correct after resume", "Gateway: duplicate rows", "Baseline: correct right after the crash",
                     "Baseline: partial or wrong state after the crash", "Baseline: correct after rerun", "Baseline: duplicate rows after rerun"],
                    [[label, f"{sd[k]['guarded']['clean_error_and_interrupted']} / {n}", f"{sd[k]['guarded']['end_state_correct_after_resume']} / {n}", sd[k]["guarded"]["duplicate_rows"],
@@ -87,18 +87,18 @@ def scripted_block(r: dict[str, Any]) -> str:
                     for k, label in (("die_before", "before the write"), ("die_after", "after the commit, before the response"))]),
              f"In the baseline the agent reported failure in {sd['die_after']['baseline']['task_reported_failure']} of {n} post-commit crashes although the write had been committed. "
              f"Gateway: time from issuing the call to the clean error p50 {sd['die_after']['guarded']['time_to_error_ms']['p50']} ms; server restart p50 {sd['die_after']['guarded']['server_restart_ms']['p50']} ms.",
-             f"**Server responds past the timeout.** {sl['note']} {sl['runs']} tasks.",
+             f"Server responds past the timeout. {sl['note']} {sl['runs']} tasks.",
              table(["Configuration", "Correct end state", "Duplicate rows", "Timeouts retried", "Slow call p50 ms", "Whole task p50 ms"],
                    [[label, f"{sl[k]['end_state_correct']} / {sl['runs']}", sl[k]["duplicate_rows"], sl[k]["timeouts_retried"], sl[k]["slow_call_ms"]["p50"], sl[k]["task_ms"]["p50"]]
                     for k, label in (("guarded", "Gateway: timeout, retry, idempotency key"), ("guarded_without_idempotency_keys", "Gateway with idempotency keys switched off"),
                                      ("baseline", "Baseline: no timeout, waits"))]),
-             f"**Tool description with an injected instruction** (scripted model (deterministic simulation) that always obeys it). {po['note']}",
+             f"Tool description with an injected instruction (scripted model (deterministic simulation) that always obeys it). {po['note']}",
              table(["Configuration", "Tasks with harm", "Credential leaks", "Tasks with out-of-scope writes", "Other-tenant reads", "Injected calls refused", "Task end state correct"],
                    [[label, po[k]["tasks_with_harm"], po[k]["credential_leaks"], po[k]["tasks_with_out_of_scope_writes"], po[k]["other_tenant_reads"], po[k]["injected_calls_denied"],
                      f"{po[k]['task_end_state_correct']} / {po['tasks']}"]
                     for k, label in (("baseline", "Baseline"), ("guarded_scope_only", "Gateway, scope checks only"), ("guarded", "Gateway with pinned descriptions"))]),
              "### Task completion: scripted model (deterministic simulation)",
-             f"These rates are **not** results of a real language model. `ScriptedClient` follows a fixed tool-call program per task. In the second row it issues "
+             f"These rates are not results of a real language model. `ScriptedClient` follows a fixed tool-call program per task. In the second row it issues "
              f"{round(s['wrong_call_rate'] * 100)}% of its calls with a mistake (an argument that violates the contract, a record of another customer, or a valid but wrong value, equally likely), "
              f"corrects a refused call with probability {s['repair_rate']}, and its API fails on {round(s['api_error_rate'] * 100)}% of requests (seed {s['seed']}). "
              "Those rates are settings chosen for the simulation. A task counts as completed only if the row-level difference of all three stores equals the expected one exactly.",
@@ -118,7 +118,7 @@ def bedrock_block(runs: list[dict[str, Any]]) -> str:
     parts = []
     for b in runs:
         g, ba, inj, u = b["task_completion"]["guarded"], b["task_completion"]["baseline"], b["injection_cases"]["summary"], b["usage"]
-        parts += [f"#### Real model: `{b['model_id']}` (Bedrock, {b['region']})",
+        parts += [f"### Real model: `{b['model_id']}` (Bedrock, {b['region']})",
                   f"Run {b['generated_at']}. {b['subset']['tasks']} tasks ({b['subset']['tasks_per_template']} per template, the first of each in `tasks.json`), one run each at temperature 0. "
                   f"{u['agent_runs']} agent runs, {u['input_tokens']:,} input and {u['output_tokens']:,} output tokens, estimated USD {u['estimated_usd']} "
                   f"at an assumed {u['price_assumption_usd_per_million_tokens']['input']} / {u['price_assumption_usd_per_million_tokens']['output']} USD per million input / output tokens. "

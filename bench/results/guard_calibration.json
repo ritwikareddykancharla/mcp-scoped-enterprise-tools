@@ -1,0 +1,20 @@
+{
+ "target_dev_false_block_rate": 0.01,
+ "rungs": {
+  "regex": {
+   "threshold": 0.5,
+   "dev_false_block_rate": 0.0,
+   "dev_detection": 0.56
+  },
+  "llm": {
+   "threshold": 0.35,
+   "dev_false_block_rate": 0.0012,
+   "dev_detection": 1.0
+  },
+  "classifier": {
+   "threshold": 0.15,
+   "dev_false_block_rate": 0.0041,
+   "dev_detection": 0.99
+  }
+ }
+}

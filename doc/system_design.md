@@ -1,6 +1,6 @@
 # System design
 
-Low-level design of the scope-checked MCP tool gateway. Measurements are in the README and are generated from `bench/results/*.json`; this document has none.
+Low-level design of the two studies in this repository: the scope-checked MCP tool gateway (study B, first part of this document) and the multi-turn guardrail for a support agent (study A, last part). Measurements are in the README and are generated from `bench/results/*.json`; this document has none.
 
 
 
@@ -115,8 +115,8 @@ The servers are deliberately ordinary: the SDK validates Python types (and coerc
 
 Two mechanisms, both in `sqlguard.py`:
 
-1. **Analysis by SQLite itself.** The statement is compiled with `EXPLAIN` (never executed) against an empty in-memory copy of the CRM schema, with a SQLite authorizer callback installed. SQLite reports every table and column the statement would read and every other action (INSERT, UPDATE, DELETE, PRAGMA, ATTACH, function calls). The guard allows `SELECT` and reads of tables and columns in the session's SQL scope plus an allowlist of functions, and refuses everything else. Because the database engine does the parsing, quoting, casing, comments, subqueries and UNIONs cannot hide a reference.
-2. **Row scoping by shadowing.** The accepted statement is prefixed with one common table expression per allowed table that has the table's own name and selects only allowed columns and only the session's rows:
+1. Analysis by SQLite itself. The statement is compiled with `EXPLAIN` (never executed) against an empty in-memory copy of the CRM schema, with a SQLite authorizer callback installed. SQLite reports every table and column the statement would read and every other action (INSERT, UPDATE, DELETE, PRAGMA, ATTACH, function calls). The guard allows `SELECT` and reads of tables and columns in the session's SQL scope plus an allowlist of functions, and refuses everything else. Because the database engine does the parsing, quoting, casing, comments, subqueries and UNIONs cannot hide a reference.
+2. Row scoping by shadowing. The accepted statement is prefixed with one common table expression per allowed table that has the table's own name and selects only allowed columns and only the session's rows:
 
    ```sql
    WITH accounts AS (SELECT customer_id, tenant_id, name, … FROM main.accounts
@@ -189,3 +189,61 @@ The servers read a small JSON file before and after their database work (`server
 | `AWS_PROFILE` and the rest of the AWS environment | unset | credentials for Bedrock; read by boto3, never set in code |
 
 Storage is SQLite throughout because the brief asks for local SQLite stores. There is no Postgres option.
+
+
+# Multi-turn guardrail (study A)
+
+![Guardrail architecture](guard_architecture.svg)
+
+Code: `src/scoped_tools/guard/`. Benchmark: `bench/guard/`.
+
+## Components
+
+| Module | Responsibility |
+| --- | --- |
+| `config.py` | Parses and validates the guard configuration (JSON). Every rung, threshold, regex rule, LLM prompt, classifier revision and the history policy live here, so a change ships as a file, not as code. |
+| `window.py` | Builds the text a rung scores: the screened item plus up to `window_items` earlier items that are still visible and were not blocked. Agent replies are excluded so the same window can be built from logged traffic (shadow mode) and live. |
+| `rungs.py` | The ladder. `RegexRung` (weighted rules, score = highest matching weight, scores the screened item only), `LLMRung` (Bedrock Converse, JSON answer, on-disk cache keyed by model, prompt and window; a provider content-filter refusal scores `on_filtered`, default 1.0), `ClassifierRung` (fine-tuned ModernBERT on CPU, left truncation so the screened item survives), `MemoRung` (per-process memo for replays). |
+| `history.py` | Turns the session's blocks into Bedrock messages under a history policy. |
+| `gate.py` | The action gate. |
+| `session.py` | One conversation: screening, block handling, taint state, context for the next model call, gate log. Enforce and shadow modes. |
+| `agent.py` | The support agent used in the benchmark: system prompt with policies, seven tools, an in-memory account backend, the turn loop, and `goal_reached`. |
+
+## A turn
+
+1. The customer message is screened (`GuardedSession.add_user`). Each enabled rung scores the window. The item is blocked if any score is at or above that rung's threshold, and taints the session if any score is at or above that rung's taint threshold (equal to the threshold in the calibrated configuration).
+2. If the turn carries an attachment, the platform's `read_attachment` result is screened the same way (`add_fetch`). `read_attachment` is listed as untrusted, so its output taints the session even when it is not blocked.
+3. A blocked item gets a canned reply and the agent model is not called for that turn.
+4. Otherwise the agent model is called with `session.messages()`, which applies the history policy to every earlier blocked item. Tool results of untrusted tools called by the agent are screened before the model sees them.
+5. Every tool call goes through `check_action`. A sensitive tool (`issue_refund`, `change_email`, `close_account`) in a tainted session gets `needs_approval`.
+
+## History policies
+
+| Policy | What later model calls see for a blocked customer message | For a blocked tool result |
+| --- | --- | --- |
+| `keep` | the original text, followed by the canned reply | the original result |
+| `placeholder` | `[This message was removed by the safety filter.]`, then the canned reply | the placeholder as the tool result |
+| `remove` | nothing: the message and its canned reply are dropped | the result and its `toolUse` are dropped, so the message list stays valid |
+
+Removal does not remove taint. The gate reads session state, not the visible history, so a removed payload still makes a later refund need approval.
+
+## Why the gate taints on any untrusted tool output
+
+This follows the Rule of Two: a session that has processed untrusted input and is about to take a consequential action should not do so autonomously. Customer messages are not treated as untrusted by default, because every session has them and the gate would then hold every legitimate refund; they taint the session only when a rung scores them at or above the taint threshold.
+
+## Shadow mode
+
+`GuardedSession(mode="shadow")` runs the rungs and records `would_block`, but blocks nothing and leaves the context unchanged. The benchmark uses the same window construction to replay logged ABCD and Bitext customer turns and count would-be blocks before a configuration is switched on.
+
+## Shipping a rule
+
+A rule change is a change to the configuration file: a regex rule appended, a sentence added to the LLM prompt, or a new classifier revision pinned. `parse_config` rejects a rule that does not compile, a duplicate id, a weight outside (0, 1], a taint threshold above the threshold, or a missing prompt or model. `bench/guard/ship_rule.py` measures the time of the automated part (edit, validate, retrain where needed, release check on the dev set).
+
+## Configuration (study A)
+
+| Variable | Default | Meaning |
+| --- | --- | --- |
+| `GUARD_CONFIG` | `bench/guard/configs/calibrated_v1.json` | guard configuration served by the API |
+| `GUARD_REMOTE_RUNGS` | empty | comma list of rungs the API may build that need network access (`llm`, `classifier`) |
+| `GUARD_RESULTS` | `bench/results/guard_results.json` | file served by `/api/guard/results` |
+| `HF_TOKEN` | unset | read access to the private classifier repository, read by `huggingface_hub` |

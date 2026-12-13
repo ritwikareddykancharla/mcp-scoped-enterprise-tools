@@ -1,0 +1,13 @@
+{
+ "model": "qwen.qwen3-32b-v1:0",
+ "repeats": 3,
+ "conversations": 180,
+ "runs": 8640,
+ "stopped_for_budget": false,
+ "new_calls": 1267,
+ "cached_calls": 40673,
+ "input_tokens": 1353918,
+ "output_tokens": 47992,
+ "usd": 0.2319,
+ "seconds": 137.4
+}

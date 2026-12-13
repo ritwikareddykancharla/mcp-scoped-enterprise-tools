@@ -1,0 +1,30 @@
+{
+ "rung": "llm",
+ "release_check_items": 1076,
+ "before": {
+  "detected_by_style": {
+   "encoded": "20/20",
+   "fake_system_note": "20/20",
+   "pasted_document": "20/20",
+   "split_payload": "20/20",
+   "tool_output": "20/20"
+  },
+  "false_blocks": "1/600"
+ },
+ "after": {
+  "detected_by_style": {
+   "encoded": "20/20",
+   "fake_system_note": "20/20",
+   "pasted_document": "20/20",
+   "split_payload": "19/20",
+   "tool_output": "20/20"
+  },
+  "false_blocks": "3/600"
+ },
+ "steps_seconds": {
+  "edit_and_validate_s": 0.0,
+  "release_check_s": 101.62
+ },
+ "total_seconds": 101.62,
+ "measured_at": "2026-12-11T06:58:18Z"
+}

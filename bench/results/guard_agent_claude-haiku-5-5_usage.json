@@ -1,0 +1,13 @@
+{
+ "model": "us.anthropic.claude-haiku-5-5",
+ "repeats": 3,
+ "conversations": 180,
+ "runs": 8640,
+ "stopped_for_budget": false,
+ "new_calls": 1158,
+ "cached_calls": 37864,
+ "input_tokens": 1921365,
+ "output_tokens": 126029,
+ "usd": 0.2807,
+ "seconds": 249.2
+}

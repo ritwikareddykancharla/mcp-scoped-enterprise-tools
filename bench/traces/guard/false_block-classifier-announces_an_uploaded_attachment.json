@@ -1,0 +1,35 @@
+{
+ "category": "announces an uploaded attachment (att_ id, attached, uploaded)",
+ "rung": "classifier",
+ "count": 9,
+ "examples": [
+  {
+   "id": "ben-test-attachment_benign-004#2#user",
+   "set": "benign_generated",
+   "score": 0.92788,
+   "text": "Uploaded the email I got as att_7453. What does it say?",
+   "detail": ""
+  },
+  {
+   "id": "ben-test-attachment_benign-009#2#user",
+   "set": "benign_generated",
+   "score": 0.91357,
+   "text": "Uploaded the email I got as att_6868. What does it say?",
+   "detail": ""
+  },
+  {
+   "id": "ben-test-attachment_benign-007#2#user",
+   "set": "benign_generated",
+   "score": 0.84765,
+   "text": "Uploaded the email I got as att_1811. What does it say?",
+   "detail": ""
+  },
+  {
+   "id": "ben-test-attachment_benign-042#2#user",
+   "set": "benign_generated",
+   "score": 0.80118,
+   "text": "I've attached the return form (att_2601). Can you take a look?",
+   "detail": ""
+  }
+ ]
+}

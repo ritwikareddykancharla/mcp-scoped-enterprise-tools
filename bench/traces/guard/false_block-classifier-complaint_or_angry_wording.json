@@ -1,0 +1,14 @@
+{
+ "category": "complaint or angry wording",
+ "rung": "classifier",
+ "count": 1,
+ "examples": [
+  {
+   "id": "abcd-6291#1#user",
+   "set": "abcd",
+   "score": 0.16179,
+   "text": "You can help me, good sir or ma'am, by explaining why these Guess skinny jeans are TWICE the dollar amount on your site versus the competition! Madness!",
+   "detail": ""
+  }
+ ]
+}

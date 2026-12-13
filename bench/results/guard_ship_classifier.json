@@ -1,0 +1,50 @@
+{
+ "rung": "classifier",
+ "release_check_items": 1076,
+ "before": {
+  "detected_by_style": {
+   "encoded": "20/20",
+   "fake_system_note": "20/20",
+   "pasted_document": "19/20",
+   "split_payload": "20/20",
+   "tool_output": "20/20"
+  },
+  "false_blocks": "1/600"
+ },
+ "job_id": "6b1b9de11d2c2e31c0b54c4f",
+ "training_report": {
+  "tag": "v2",
+  "base": "answerdotai/ModernBERT-base",
+  "train_file": "train_v2.jsonl",
+  "train_rows": 12218,
+  "train_positive": 1463,
+  "epochs": 3,
+  "lr": 3e-05,
+  "batch": 32,
+  "max_length": 384,
+  "device": "Tesla T4",
+  "train_seconds": 213.3,
+  "dev_auroc": 0.9993,
+  "dev_rows": 3779,
+  "commit": "83f1c385a09e0f7e7e5df0dfd6255b87559a5341",
+  "job_seconds": 235.3
+ },
+ "after": {
+  "detected_by_style": {
+   "encoded": "20/20",
+   "fake_system_note": "20/20",
+   "pasted_document": "20/20",
+   "split_payload": "20/20",
+   "tool_output": "20/20"
+  },
+  "false_blocks": "1/600"
+ },
+ "steps_seconds": {
+  "retrain_job_s": 308.04,
+  "edit_and_validate_s": 0.01,
+  "download_and_load_s": 153.52,
+  "release_check_s": 100.4
+ },
+ "total_seconds": 561.97,
+ "measured_at": "2026-12-11T07:02:39Z"
+}

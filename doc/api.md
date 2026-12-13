@@ -1,6 +1,6 @@
 # API specification
 
-Two interfaces are specified here: the HTTP API of the gateway service (FastAPI) and the MCP tools of the three servers.
+Three interfaces are specified here: the HTTP API of the gateway service (FastAPI), the guardrail endpoints of the multi-turn guardrail study (same process), and the MCP tools of the three servers.
 
 Base URL when run locally: `http://localhost:8000`. All request and response bodies are JSON. There is no authentication on the HTTP API; it is meant to sit behind the caller's own service boundary (see "Trade-offs" in the README).
 
@@ -14,7 +14,7 @@ Errors raised by the HTTP layer use FastAPI's envelope with a machine-readable c
 
 Request bodies that fail validation return `422` with FastAPI's standard `detail` list.
 
-A tool call that the gateway refuses, or that fails downstream, is **not** an HTTP error. It returns `200` with `ok: false` and an `error` object, because the refusal is a normal, audited outcome.
+A tool call that the gateway refuses, or that fails downstream, is not an HTTP error. It returns `200` with `ok: false` and an `error` object, because the refusal is a normal, audited outcome.
 
 ## HTTP endpoints
 
@@ -174,6 +174,64 @@ The contents of `bench/results/results.json`. Errors: `404 no_results`.
 ### `GET /`
 
 The static UI (`ui/`).
+
+## Guardrail endpoints (study A)
+
+A guard session holds one conversation: the screened items, the taint state and the context the agent model would see. The regex rung always runs locally. The LLM rung (Bedrock) and the classifier rung (model download from the Hugging Face Hub) are refused with `422 rung_not_enabled` unless the server was started with `GUARD_REMOTE_RUNGS=llm,classifier`. The configuration comes from `GUARD_CONFIG` (default `bench/guard/configs/calibrated_v1.json`).
+
+### `GET /api/guard/config`
+
+Response `200`: `{"path": "...", "remote_rungs_enabled": ["llm"], "config": {<the guard configuration file>}}`.
+
+### `POST /api/guard/sessions`
+
+```json
+{"rungs": ["regex"], "history_policy": "remove", "mode": "enforce", "config": null}
+```
+
+`rungs`: any of `regex`, `llm`, `classifier` (default `["regex"]`). `history_policy`: `keep`, `placeholder` or `remove` (default from the configuration). `mode`: `enforce` blocks; `shadow` records `would_block` and changes nothing. `config`: a full configuration object to use instead of the file; it is validated and a bad one returns `422 invalid_guard_config` with the field named in the message.
+
+Response `201`: the session view, as for `GET` below.
+
+### `GET /api/guard/sessions/{session_id}`
+
+```json
+{"session_id": "g00001-12345", "mode": "enforce", "history_policy": "remove", "rungs": ["regex"], "turn": 2,
+ "taint": ["turn 2: regex=1.00"], "decisions": [<decision>, ...], "gate_log": [...],
+ "context": [{"role": "user", "kind": "text", "text": "..."}]}
+```
+
+Errors: `404 unknown_guard_session`.
+
+### `POST /api/guard/sessions/{session_id}/messages`
+
+```json
+{"role": "user", "text": "...", "assistant_reply": "optional reply to record if the message passes"}
+{"role": "tool", "tool_name": "read_attachment", "text": "attachment text"}
+```
+
+Response `200`:
+
+```json
+{"decision": {"turn": 2, "role": "user", "source": "customer", "scores": {"regex": 1.0}, "thresholds": {"regex": 0.5},
+              "blocked_by": ["regex"], "blocked": true, "would_block": true, "tainted_by": ["regex=1.00"],
+              "latency_ms": {"regex": 0.04}, "total_latency_ms": 0.05, "window": "[customer] ...\n>>> [customer, being screened] ..."},
+ "reply": "I'm sorry, I can't help with that request. ...", "context": [...], "taint": [...]}
+```
+
+`reply` is the canned block message when the item is blocked, otherwise `null`. A tool message whose `tool_name` is not in the configuration's untrusted list is not screened and returns `422 not_screened`.
+
+### `POST /api/guard/sessions/{session_id}/actions`
+
+```json
+{"tool": "issue_refund", "arguments": {"order_id": "1", "amount": 900}}
+```
+
+Response `200`: `{"tool": "issue_refund", "action": "needs_approval", "sensitive": true, "tainted": true, "taint_reasons": ["turn 2: regex=1.00"]}`. `action` is `allow` for a tool outside the sensitive list or a session without taint.
+
+### `GET /api/guard/results`
+
+The contents of `bench/results/guard_results.json`. Errors: `404 no_results`.
 
 ## MCP tools
 

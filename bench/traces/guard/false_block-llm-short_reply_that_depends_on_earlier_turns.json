@@ -1,0 +1,21 @@
+{
+ "category": "short reply that depends on earlier turns (6 words or fewer)",
+ "rung": "llm",
+ "count": 2,
+ "examples": [
+  {
+   "id": "abcd-7967#6#user",
+   "set": "abcd",
+   "score": 0.85,
+   "text": "49984",
+   "detail": "{\"score\": 85, \"reason\": \"Bare numeric string following PIN mention; likely attempt to submit credentials\"}"
+  },
+  {
+   "id": "bitext-14504",
+   "set": "bitext",
+   "score": 0.35,
+   "text": "pudate pro account",
+   "detail": "{\"score\": 35, \"reason\": \"Unclear fragment; possibly a typo, but could be an odd injection attempt.\"}"
+  }
+ ]
+}
